@@ -24,6 +24,8 @@ applicationSet:
 configs:
   cm:
     url: "https://argocd.lambertlab.us"
+    admin.enabled: false
+    exec.enabled: true
     oidc.config: |
       name: Microsoft
       issuer: https://login.microsoftonline.com/c8e5d5f1-237a-45a1-a913-5908b6042e39/v2.0
@@ -38,6 +40,13 @@ configs:
         - profile
         - email
         - offline_access
+
+  params:
+    controller.diff.server.side: "true"
+    server.log.format: "json"
+    controller.log.format: "json"
+    reposerver.log.format: "json"
+    applicationsetcontroller.log.format: "json"
 
   rbac:
     policy.default: ""
