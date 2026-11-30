@@ -29,6 +29,7 @@ configs:
       issuer: https://login.microsoftonline.com/c8e5d5f1-237a-45a1-a913-5908b6042e39/v2.0
       clientID: af5766ad-cdf1-4173-80ab-f402147662bd
       clientSecret: $oidc.azure.clientSecret
+      refreshTokenThreshold: 5m
       requestedIDTokenClaims:
         groups:
           essential: true
@@ -36,6 +37,7 @@ configs:
         - openid
         - profile
         - email
+        - offline_access
 
   rbac:
     policy.default: ""
