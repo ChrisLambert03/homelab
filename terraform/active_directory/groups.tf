@@ -62,4 +62,13 @@ resource "ad_group" "gpo_pbirs_servers" {
   description      = "Security group for Power BI Report Server HTTP/HTTPS firewall GPO targeting"
 }
 
+resource "ad_group" "gpo_bitlocker_workstations" {
+  name             = "GPO-BitLocker-Workstations"
+  sam_account_name = "GPO-BitLocker-Workstations"
+  scope            = "global"
+  category         = "security"
+  container        = ad_ou.groups.dn
+  description      = "Security group for BitLocker AD backup GPO targeting on workstations"
+}
+
 
