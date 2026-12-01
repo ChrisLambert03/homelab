@@ -66,7 +66,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1754,7 +1754,7 @@
 <h3 id="2-traefik-edge-ingress-controller">2. Traefik Edge Ingress Controller</h3>
 <ul>
 <li><strong>Namespace:</strong> <code>kube-system</code></li>
-<li><strong>Version:</strong> Helm <code>42.3.0</code></li>
+<li><strong>Version:</strong> Helm <code>43.0.0</code></li>
 <li><strong>Sync Waves:</strong> <code>Wave 5</code> (DaemonSet Controller), <code>Wave 6</code> (Middlewares &amp; TLSStore)</li>
 <li><strong>Endpoints:</strong> Ports 80 (HTTP redirect), 443 (HTTPS termination)</li>
 <li><strong>Architectural Role:</strong> Cluster edge reverse proxy terminating external client TLS and enforcing security middlewares.</li>
@@ -1779,7 +1779,7 @@
 <h3 id="4-kube-ovn-software-defined-l2-vpc-ovn-ad-vpc">4. Kube-OVN Software-Defined L2 VPC (<code>ovn-ad-vpc</code>)</h3>
 <ul>
 <li><strong>Namespace:</strong> <code>kube-system</code> (Engine) &amp; <code>vms</code> (Networks)</li>
-<li><strong>Version:</strong> Helm <code>v1.16.17</code> (Secondary CNI)</li>
+<li><strong>Version:</strong> Helm <code>v1.17.2</code> (Secondary CNI)</li>
 <li><strong>Sync Waves:</strong> <code>Wave 3</code> (Operator &amp; Engine), <code>Wave 4</code> (Subnets &amp; NADs)</li>
 <li><strong>Architectural Role:</strong> Software-Defined Networking (SDN) overlay providing isolated Layer 2 VPCs, embedded IPAM, and Geneve UDP encapsulation.</li>
 <li><strong>Key Configuration:</strong></li>
@@ -1852,7 +1852,7 @@
 <h3 id="10-kubevirt-operator-containerized-data-importer-cdi">10. KubeVirt Operator &amp; Containerized Data Importer (CDI)</h3>
 <ul>
 <li><strong>Namespaces:</strong> <code>kubevirt</code>, <code>cdi</code></li>
-<li><strong>Versions:</strong> KubeVirt <code>v1.9.0</code>, CDI <code>v1.66.1</code></li>
+<li><strong>Versions:</strong> KubeVirt <code>v1.10.0</code>, CDI <code>v1.66.1</code></li>
 <li><strong>Sync Wave:</strong> Decoupled into <code>Wave 5</code> (Operators &amp; CRDs) and <code>Wave 6</code> (Runtime Config &amp; Ingress)</li>
 <li><strong>Ingress Endpoint:</strong> <code>https://cdi.lambertlab.us</code> (CDI uploadproxy)</li>
 <li><strong>Architectural Role:</strong> Bare-metal virtualization management and virtual disk ingestion engine.</li>
@@ -1902,7 +1902,7 @@
 <h3 id="14-cilium-ebpf-cni-l2-announcement">14. Cilium eBPF CNI &amp; L2 Announcement</h3>
 <ul>
 <li><strong>Namespace:</strong> <code>kube-system</code></li>
-<li><strong>Version:</strong> Helm <code>1.20.4</code></li>
+<li><strong>Version:</strong> Helm <code>1.20.5</code></li>
 <li><strong>Sync Waves:</strong> <code>Wave 1</code> (eBPF CNI &amp; IPAM), <code>Wave 2</code> (<code>cilium-config</code> L2 pools &amp; announcement policies)</li>
 <li><strong>Architectural Role:</strong> Primary cluster CNI providing eBPF kube-proxy replacement, pod IPAM, network policies, and Layer 2 service load balancing.</li>
 <li><strong>Key Configuration:</strong></li>
