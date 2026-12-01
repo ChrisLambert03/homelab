@@ -50,7 +50,7 @@ This section details the foundational control plane components, software-defined
 * **Sync Waves:** `Wave 3` (Operator & Engine), `Wave 4` (Subnets & NADs)
 * **Architectural Role:** Software-Defined Networking (SDN) overlay providing isolated Layer 2 VPCs, embedded IPAM, and Geneve UDP encapsulation.
 * **Key Configuration:**
-  * Replaces legacy NMState Linux host bridge (`br-lab0`) with Geneve UDP encapsulation, bypassing Wi-Fi multicast restrictions and host iptables `FORWARD` drops.
+  * Replaces legacy NMState Linux host bridge (`br-lab0`) with Geneve UDP encapsulation, eliminating host bridge boot-race lockouts, multicast VXLAN limits, and host `iptables` `FORWARD` drops.
   * VPC Subnet `ovn-ad-vpc` (`10.10.0.0/24`) configured with placeholder gateway `10.10.0.254` and `disableGatewayCheck: true` to bypass ARP reachability probes and allow the virtualized OPNsense firewall to claim `10.10.0.1`.
   * High-Availability OVN central databases: Deploys a 3-node OVSDB Raft cluster for OVN Northbound & Southbound databases across control-plane nodes (`opti74`, `opti76`, `optiplex`).
   * Embedded DHCP server delivering Active Directory DNS (`10.10.0.10`) and default gateway (`10.10.0.1`) directly to virtual machines and secondary pod interfaces.
@@ -181,7 +181,7 @@ This section details the foundational control plane components, software-defined
 
 ### 15. etcd Automated Defragmentation (`etcd-defrag`)
 * **Namespace:** `kube-system`
-* **Version:** Helm `1.7.2` (upstream `christianhuth/etcd-defrag`)
+* **Version:** Helm `1.7.3` (upstream `christianhuth/etcd-defrag`, `etcd` `v3.7.4`)
 * **Sync Wave:** `Wave 2`
 * **Architectural Role:** Twice-daily scheduled database hygiene job to prevent bbolt freelist bloat and eliminate control-plane peer snapshot storms across control-plane nodes.
 * **Key Configuration:**

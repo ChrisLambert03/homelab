@@ -18,7 +18,7 @@ This section documents the virtual machines, edge routing firewalls, and remote 
 * **Key Configuration:**
   * Red Hat VirtIO paravirtualized SCSI storage (`viostor`) and network (`NetKVM`) drivers.
   * VirtIO USB tablet device for pixel-perfect VNC mouse coordination.
-  * Hosts the **Microsoft Entra Cloud Sync Agent** running under `provAgentgMSA$` with Password Hash Sync (PHS) to Entra ID.
+  * Hosts the **Microsoft Entra Cloud Sync Agent** isolated under a Windows Group Managed Service Account with Password Hash Sync (PHS) to Entra ID.
   * Internal Enterprise CA (`lambertlab-DC01-CA`) providing certificates for domain-joined services.
 
 ---
@@ -36,7 +36,7 @@ This section documents the virtual machines, edge routing firewalls, and remote 
   * Hardware-enforced OVMF UEFI Secure Boot and persistent virtual TPM 2.0 (`swtpm`) backed by Longhorn storage.
   * Full KVM Hyper-V enlightened hypercall suite (`tlbflush`, `ipi`, `synictimer`, `frequencies`, `relaxed`, `vapic`, `spinlocks`).
   * Automated Sysprep specialization via declarative `unattend.xml` answer file mounted via Kubernetes Secret (`win11-unattend-secret`).
-  * Dynamic machine naming (`WIN-*`) and automated domain join via restricted service account `svc_domainjoin`.
+  * Dynamic machine naming (`WIN-*`) and automated domain join via a least-privilege delegated directory join account.
 
 ---
 
