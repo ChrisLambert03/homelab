@@ -64,7 +64,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -83,7 +83,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#lambertlab-infrastructure-documentation" class="md-skip">
+        <a href="#lambertlab-enterprise-infrastructure-platform-engineering" class="md-skip">
           Skip to content
         </a>
       
@@ -258,7 +258,31 @@
           
   
   
+    
+  
   Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="reliability/disaster-recovery/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reliability & Case Studies
 
         </a>
       </li>
@@ -278,27 +302,9 @@
           
   
   
+    
+  
   Service Catalog
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="runbooks/opnsense-iso-bootstrap/" class="md-tabs__link">
-          
-  
-  
-  Operational Runbooks
 
         </a>
       </li>
@@ -424,10 +430,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#core-architectural-highlights" class="md-nav__link">
+  <a href="#platform-at-a-glance" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🚀 Core Architectural Highlights
+        🎯 Platform at a Glance
       
     </span>
   </a>
@@ -435,60 +441,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#complete-documentation-index" class="md-nav__link">
+  <a href="#end-to-end-architecture" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📖 Complete Documentation Index
+        🌐 End-to-End Architecture
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="📖 Complete Documentation Index">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#architecture-deep-dives" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🏛️ Architecture Deep-Dives
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#application-service-catalog" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📦 Application Service Catalog
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#operational-runbooks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🛠️ Operational Runbooks
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#architecture-topology" class="md-nav__link">
+  <a href="#architecture-portfolio-guide" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⚡ Architecture Topology
+        🧭 Architecture &amp; Portfolio Guide
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#repository-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📂 Repository Map
       
     </span>
   </a>
@@ -510,6 +488,24 @@
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -571,147 +567,7 @@
   <span class="md-ellipsis">
     
   
-    Hardware & Node Fleet
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="architecture/networking/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Software-Defined L2 VPC & CoreDNS Fabric
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="architecture/storage/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Storage Hierarchy & SAN
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="architecture/identity/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Hybrid Identity & Entra ID
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="architecture/guacamole/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Apache Guacamole Gateway
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="architecture/virtualization/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    KubeVirt & Virtualization
+    Hardware & Quorum Topology
   
 
     
@@ -739,7 +595,147 @@
   <span class="md-ellipsis">
     
   
-    GitOps Engine & Sync Waves
+    GitOps & Infrastructure as Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="architecture/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking & Zero-Trust Ingress
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="architecture/storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tiered Storage & SAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="architecture/identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hybrid Identity & Endpoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="architecture/virtualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtualization (KubeVirt)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="architecture/guacamole/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clientless Access (Guacamole)
   
 
     
@@ -767,7 +763,7 @@
   <span class="md-ellipsis">
     
   
-    Security Information & Event Management (SIEM)
+    Observability, SIEM & EDR
   
 
     
@@ -796,6 +792,12 @@
   
     
     
+      
+        
+      
+        
+      
+    
     
     
       
@@ -820,7 +822,7 @@
   <span class="md-ellipsis">
     
   
-    Service Catalog
+    Reliability & Case Studies
   
 
     
@@ -836,7 +838,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Service Catalog
+    Reliability & Case Studies
   
 
           </label>
@@ -849,14 +851,14 @@
   
   
     <li class="md-nav__item">
-      <a href="catalog/" class="md-nav__link">
+      <a href="reliability/disaster-recovery/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Overview & Master Matrix
+    Disaster Recovery & Quorum
   
 
     
@@ -868,6 +870,118 @@
     </li>
   
 
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="reliability/platform-migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform Migrations & Evolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="catalog/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service Catalog
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Service Catalog
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
               
             
               
@@ -989,403 +1103,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Operational Runbooks
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Operational Runbooks
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="runbooks/opnsense-iso-bootstrap/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    OPNsense KubeVirt ISO Bootstrap & State Recovery SOP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="runbooks/windows-vm-provisioning/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Windows 11 Workstation Provisioning & Sysprep Automation SOP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="runbooks/kubeadm-control-plane-upgrade/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Kubernetes HA Control Plane & Node Upgrade SOP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="runbooks/control-plane-node-retirement/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Control Plane Node Decommissioning & Retirement SOP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="runbooks/bridge-watchdog/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Bridge Self-Healing Watchdog (Legacy)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="runbooks/iscsi-flashing/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Direct iSCSI Line-Rate Flashing
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="runbooks/elk-ilm-maintenance/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Elastic Stack & Index Lifecycle Management (ILM)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="runbooks/elk-eck-migration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ECK Migration & AutoOps Runbook
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="runbooks/opnsense-elk-siem-integration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    OPNsense Firewall & Unbound DNS SIEM Integration
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="runbooks/active-directory-siem-integration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Active Directory & Windows SIEM Integration
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="runbooks/disaster-recovery/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Disaster Recovery & Quorum
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="runbooks/kubeadm-migration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    K3s to Vanilla Kubeadm HA Migration SOP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1413,10 +1130,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#core-architectural-highlights" class="md-nav__link">
+  <a href="#platform-at-a-glance" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🚀 Core Architectural Highlights
+        🎯 Platform at a Glance
       
     </span>
   </a>
@@ -1424,60 +1141,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#complete-documentation-index" class="md-nav__link">
+  <a href="#end-to-end-architecture" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📖 Complete Documentation Index
+        🌐 End-to-End Architecture
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="📖 Complete Documentation Index">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#architecture-deep-dives" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🏛️ Architecture Deep-Dives
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#application-service-catalog" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📦 Application Service Catalog
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#operational-runbooks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🛠️ Operational Runbooks
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#architecture-topology" class="md-nav__link">
+  <a href="#architecture-portfolio-guide" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⚡ Architecture Topology
+        🧭 Architecture &amp; Portfolio Guide
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#repository-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📂 Repository Map
       
     </span>
   </a>
@@ -1501,99 +1190,61 @@
 
 
   
-    <a href="https://github.com/ChrisLambert03/homelab/blob/main/docs/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
-      
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
-    </a>
-  
   
 
 
-<h1 id="lambertlab-infrastructure-documentation">LambertLab Infrastructure Documentation</h1>
-<p>Welcome to the central technical documentation and operational engineering knowledge base for the <strong>LambertLab</strong> hybrid cloud-native infrastructure.</p>
+<h1 id="lambertlab-enterprise-infrastructure-platform-engineering">LambertLab Enterprise Infrastructure &amp; Platform Engineering</h1>
+<p><a href="https://github.com/ChrisLambert03/homelab/actions/workflows/ci.yaml"><img alt="Homelab CI" src="https://github.com/ChrisLambert03/homelab/actions/workflows/ci.yaml/badge.svg" /></a>
+<a href="https://github.com/ChrisLambert03/homelab/actions/workflows/docs.yml"><img alt="Deploy Documentation" src="https://github.com/ChrisLambert03/homelab/actions/workflows/docs.yml/badge.svg" /></a>
+<img alt="Kubernetes" src="https://img.shields.io/badge/Kubernetes-kubeadm_v1.37-326CE5?logo=kubernetes&amp;logoColor=white" />
+<img alt="GitOps" src="https://img.shields.io/badge/GitOps-ArgoCD_HA-EF6036?logo=argo&amp;logoColor=white" />
+<img alt="Cilium" src="https://img.shields.io/badge/CNI-Cilium_eBPF-F8C517?logo=cilium&amp;logoColor=black" /></p>
+<p>Welcome to <strong>LambertLab</strong>—a self-hosted, bare-metal production cloud and <strong>Zero-Trust enterprise infrastructure portfolio</strong> orchestrated declaratively through <strong>10-Wave GitOps</strong>, <strong>Kubernetes High Availability</strong>, <strong>Software-Defined Networking</strong>, and <strong>Full-Stack Security Telemetry</strong>.</p>
 <hr />
-<h2 id="core-architectural-highlights">🚀 Core Architectural Highlights</h2>
-<p><strong>LambertLab</strong> operates as a bare-metal, high-availability Kubernetes cluster running upstream vanilla <strong>Kubernetes v1.37.2</strong>. While initially bootstrapped as a lightweight K3s distribution during early platform iterations, the infrastructure was subsequently reconstructed into an enterprise-grade pure vanilla Kubernetes cluster initialized and joined via <strong><code>kubeadm</code></strong>.</p>
-<p>The cluster topology is engineered around clean, modular infrastructure layers:</p>
-<ul>
-<li><strong>Control Plane Quorum &amp; Virtual IP:</strong> Stacked <strong>etcd</strong> consensus distributed across a 3-node control plane quorum (<code>opti74</code>, <code>opti76</code>, <code>optiplex</code>) with <strong><code>kube-vip</code></strong> providing virtual IP failover (<code>10.0.0.201:6443</code>).</li>
-<li><strong>Primary eBPF CNI &amp; Routing:</strong> <strong>Cilium</strong> running in pure eBPF mode, replacing <code>kube-proxy</code> for high-throughput pod routing, kernel-level network policies, and Layer 2 service IP announcement pools (<code>10.0.0.202-215</code>).</li>
-<li><strong>Edge Ingress Controller:</strong> <strong>Traefik</strong> deployed as a cluster-wide DaemonSet handling HTTP/HTTPS edge ingress with automated wildcard TLS (<code>*.lambertlab.us</code>) and two-tier zero-trust IP allowlisting middlewares.</li>
-<li><strong>Secondary Virtualization CNI:</strong> <strong>Kube-OVN</strong> operating via <strong>Multus</strong> meta-CNI as a dedicated secondary network, providing an isolated Software-Defined Layer 2 Geneve overlay VPC (<code>ovn-ad-vpc</code>, <code>10.10.0.0/24</code>) for KubeVirt virtual machines and dual-homed containers.</li>
-<li><strong>Multi-Tiered Storage Engine:</strong> Distributed block storage with synchronous replication via <strong>Longhorn</strong>, lightweight node storage via <strong>Local Path Provisioner</strong>, low-latency SAN block storage via <strong>TerraMaster iSCSI LUNs</strong>, and bulk media via <strong>NFS</strong>.</li>
-<li><strong>Cluster Diagnostics &amp; Acceleration:</strong> In-cluster <strong>Metrics Server</strong> enabling resource tracking and <code>kubectl top</code> CLI commands, hardware GPU pass-through via the <strong>NVIDIA GPU Operator</strong>, and centralized logging via the <strong>Elastic Stack</strong> with <strong>Elastic Agent</strong>.</li>
-</ul>
-<p><em>(For the complete visual layout of the control plane, storage, SDN VPC, and ingress data paths, see the <a href="#architecture-topology">Architecture Topology Diagram</a> at the bottom of this page).</em></p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">GitOps &amp; Multi-Tier Storage</label><label for="__tabbed_1_2">Hybrid Identity &amp; Remote Access</label><label for="__tabbed_1_3">Software-Defined Networking</label><label for="__tabbed_1_4">Virtualization (KubeVirt)</label><label for="__tabbed_1_5">Security Information and Event Management (SIEM) &amp; Telemetry</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<ul>
-<li><strong>High-Availability GitOps:</strong> ArgoCD HA with Redis Sentinel, controller sharding, and dedicated AppProjects reconciling 40+ services across deterministic synchronization waves (0 to 9).</li>
-<li><strong>Multi-Tiered Storage Matrix:</strong> Dedicated TerraMaster SAN iSCSI block LUNs for low-latency VM disks, distributed Longhorn block storage with synchronous cross-node replication for databases, 14TB high-capacity NFS pools for bulk media, and dedicated local NVMe storage for real-time SIEM indexing.</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<ul>
-<li><strong>Dual Directory Model:</strong> Seamless identity federation combining on-premises Active Directory (<code>ad.lambertlab.us</code>, NetBIOS <code>LAMBERTLAB</code>) with Microsoft Entra ID.</li>
-<li><strong>Entra Cloud Sync:</strong> Zero-touch Password Hash Synchronization (PHS) running under an Active Directory Group Managed Service Account (<code>provAgentgMSA$</code>).</li>
-<li><strong>Clientless Remote Gateway:</strong> Apache Guacamole provides browser-based HTML5 RDP/SSH access with Entra ID OIDC SSO, on-premises LDAPS authentication with custom Root CA JVM truststore injection, and native Multus secondary pod networking directly into the Kube-OVN VPC.</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<ul>
-<li><strong>Kube-OVN Software-Defined L2 VPC (<code>ovn-ad-vpc</code>):</strong> Enterprise SDN overlay powered by Geneve UDP encapsulation, decoupling virtual machine Layer 2 broadcast domains from host network interfaces and physical Wi-Fi restrictions.</li>
-<li><strong>Direct Pod Bridging (Multus CNI):</strong> Apache Guacamole pod attaches a secondary interface (<code>net1</code>) directly into <code>ovn-ad-vpc</code> with dynamic DHCP allocation, communicating with domain controllers and desktops at wire speed with zero NAT overhead.</li>
-<li><strong>CoreDNS Direct VPC Integration:</strong> In-cluster CoreDNS attaches a secondary Multus interface (<code>vms/ovn-ad-vpc</code>) directly into the VPC, conditionally routing <code>*.ad.lambertlab.us</code> to DC01 (<code>10.10.0.10</code>) with automated health checks (<code>health_check 5s</code>, <code>max_fails 2</code>).</li>
-<li><strong>Subnet IPAM Quirk Mitigation:</strong> Subnet manifest declares a dummy gateway (<code>10.10.0.254</code>), preventing Kube-OVN's mutating webhook from reserving and excluding <code>10.10.0.1</code>, allowing the virtualized OPNsense firewall to claim the <code>.1</code> gateway IP.</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<ul>
-<li><strong>Bare-Metal Virtualization:</strong> High-performance Windows Server 2025 and Windows 11 Enterprise LTSC virtual machines managed natively alongside containerized microservices via KubeVirt v1.10.0.</li>
-<li><strong>Hardware-Enforced Security:</strong> OVMF UEFI Secure Boot paired with persistent virtual TPM 2.0 (<code>swtpm</code>) state volumes backed by Longhorn.</li>
-<li><strong>Direct Line-Rate iSCSI Flashing:</strong> Template images are converted directly from compressed QCOW2 into raw iSCSI block LUNs via <code>qemu-img convert</code> (<code>libiscsi</code>), completely bypassing HTTP ingress proxy idle timeouts and Longhorn 64GB scratch volume overhead.</li>
-<li><strong>Automated Sysprep Specialization:</strong> Dynamic <code>WIN-*</code> machine naming, zero-touch OOBE regional bypass, and least-privilege domain join automation via declarative <code>unattend.xml</code> answer files.</li>
-</ul>
-</div>
-<div class="tabbed-block">
-<ul>
-<li><strong>Centralized Log Ingestion (Elastic Stack):</strong> Cross-node Docker container logs streamed directly to Logstash in the Elastic Stack (ELK: Elasticsearch, Logstash, Kibana) via Docker GELF drivers over Tailscale on port 12201.</li>
-<li><strong>Strict Index Lifecycle Management (ILM) Retention Rule:</strong> Single-node Elasticsearch configurations enforce <code>number_of_replicas: 0</code> across index templates to ensure green cluster health and prevent automated ILM rollover and pruning stalls.</li>
-<li><strong>Workstation Compute Isolation:</strong> Strict memory and CPU resource caps (<code>guacd</code> capped at 2 cores) preserve 30 Xeon threads and 20GB RTX compute for real-time Elasticsearch pipelines and machine learning workloads.</li>
-</ul>
-</div>
-</div>
-</div>
+<h2 id="platform-at-a-glance">🎯 Platform at a Glance</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Engineering Domain</th>
+<th style="text-align: left;">Core Stack &amp; Architecture</th>
+<th style="text-align: left;">Key Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Control Plane &amp; Compute</strong></td>
+<td style="text-align: left;">4-Node Bare-Metal Cluster · Upstream <code>kubeadm</code> (<code>v1.37</code>) · 3-Node Stacked <code>etcd</code> · <code>kube-vip</code> · NVIDIA RTX A4500 GPU</td>
+<td style="text-align: left;">Single-node failure resilience with isolated dual-socket ECC compute for SIEM &amp; VMs</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GitOps &amp; Automation</strong></td>
+<td style="text-align: left;">ArgoCD HA · 10-Wave App-of-Apps (<code>40+</code> Apps) · Terraform · Ansible · Vault + ESO · <code>kubeconform</code> CI</td>
+<td style="text-align: left;">100% declarative cluster, DNS, directory, and bare-metal state with zero plaintext secrets in Git</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Networking &amp; Zero-Trust</strong></td>
+<td style="text-align: left;">Cilium eBPF (<code>kube-proxy</code>-less + L2 LB) · Kube-OVN Geneve L2 VPC · Multus · CoreDNS Split-Horizon · Traefik · Tailscale</td>
+<td style="text-align: left;">O(1) eBPF kernel service routing, Default-Deny microsegmentation, isolated Geneve L2 VM VPCs with embedded IPAM/DHCP, and two-tier IP + SSO ingress</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hybrid Identity (Active Directory / Entra ID)</strong></td>
+<td style="text-align: left;">Windows Server 2025 Active Directory · Microsoft Entra Cloud Sync · AD CS PKI · Native K8s OIDC RBAC · GPO (BitLocker vTPM + LAPS)</td>
+<td style="text-align: left;">Hybrid cloud/on-prem SSO &amp; directory sync, instant token-expiry RBAC revocation, and automated GPO endpoint hardening</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Virtualization &amp; Storage</strong></td>
+<td style="text-align: left;">KubeVirt (<code>v1.10</code>) · OVMF Secure Boot + vTPM 2.0 · TerraMaster SAN iSCSI · Longhorn CSI · NFSv4</td>
+<td style="text-align: left;">Side-by-side Windows/OPNsense VMs &amp; containers sharing unified Kubernetes scheduling &amp; retention guarantees</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Security Information &amp; Event Management (SIEM) &amp; EDR</strong></td>
+<td style="text-align: left;">ECK Operator (<code>9.x</code>) · Elasticsearch · Kibana · Logstash · Elastic Fleet &amp; Defend EDR · AutoOps Cloud</td>
+<td style="text-align: left;">Multi-tier correlation across firewall flows, recursive DNS, AD security logs, kernel EDR, and container metrics</td>
+</tr>
+</tbody>
+</table>
 <hr />
-<h2 id="complete-documentation-index">📖 Complete Documentation Index</h2>
-<h3 id="architecture-deep-dives">🏛️ Architecture Deep-Dives</h3>
-<ul>
-<li><a href="architecture/hardware/">Hardware Architecture &amp; Fleet Topology</a>: Node hardware specifications, 3-node etcd Raft quorum, and fleet topology.</li>
-<li><a href="architecture/networking/">Software-Defined L2 VPC &amp; CoreDNS Fabric</a>: Kube-OVN Geneve overlay, Multus pod attachment, and CoreDNS health-checked forwarders.</li>
-<li><a href="architecture/storage/">Storage Hierarchy &amp; SAN Architecture</a>: When and why to use SAN iSCSI vs Longhorn vs NFS vs local NVMe.</li>
-<li><a href="architecture/identity/">Hybrid Identity &amp; Entra ID Federation</a>: Dual-directory identity, Cloud Sync gMSA, PHS, and RBAC security groups.</li>
-<li><a href="architecture/guacamole/">Apache Guacamole Gateway</a>: Clientless remote desktop, LDAPS Root CA JVM truststore injection, and OIDC SSO.</li>
-<li><a href="architecture/virtualization/">KubeVirt &amp; Virtual Machine Lifecycle</a>: Bare-metal virtualization, Hyper-V enlightenments, Sysprep automation, and direct iSCSI flashing.</li>
-<li><a href="architecture/gitops/">GitOps Engine &amp; Synchronization Waves</a>: ArgoCD HA architecture, AppProjects, sync wave topology, and self-healing.</li>
-<li><a href="architecture/logging/">Security Information and Event Management (SIEM) &amp; Telemetry</a>: Centralized Elastic Stack (ELK: Elasticsearch, Logstash, Kibana), Docker GELF over Tailscale, local NVMe isolation, and single-node Index Lifecycle Management (ILM) policies.</li>
-</ul>
-<h3 id="application-service-catalog">📦 Application Service Catalog</h3>
-<ul>
-<li><a href="catalog/">Catalog Overview &amp; Master Matrix</a>: Complete directory, cluster namespaces, Docker contexts, and ingress endpoints.</li>
-<li><a href="catalog/infrastructure/">Core Infrastructure &amp; Networking</a>: ArgoCD, Traefik, Cert-Manager, Kube-OVN, Multus, CoreDNS, Tailscale, Longhorn, KubeVirt, and TerraMaster TOS.</li>
-<li><a href="catalog/workstations-vms/">Virtual Machines &amp; Identity</a>: DC01, Windows 11 Workstation, OPNsense Gateway, KubeVirt Manager, and Apache Guacamole.</li>
-<li><a href="catalog/media-automation/">Media &amp; Home Automation</a>: Jellyfin, Sonarr, Radarr, Prowlarr, Tdarr, and Palworld Dedicated Server.</li>
-<li><a href="catalog/security-tools/">Security &amp; Productivity Tools</a>: HashiCorp Vault, External Secrets, Elastic Stack (ELK: Elasticsearch, Logstash, Kibana), Homarr, Ntfy, Beszel, Pi-hole, Portainer, Firefox Sandbox, and developer tools.</li>
-</ul>
-<h3 id="operational-runbooks">🛠️ Operational Runbooks</h3>
-<ul>
-<li><a href="runbooks/bridge-watchdog/">Bridge Self-Healing Watchdog (Legacy)</a>: Background, diagnosis, and automated recovery for USB NIC boot latency on <code>br-lab0</code>.</li>
-<li><a href="runbooks/iscsi-flashing/">Direct iSCSI Line-Rate Flashing</a>: Step-by-step user-space <code>qemu-img convert</code> flashing guide bypassing CDI and ingress timeouts.</li>
-<li><a href="runbooks/elk-ilm-maintenance/">Elastic Stack &amp; Index Lifecycle Management (ILM) Maintenance</a>: Managing single-node index templates, troubleshooting unassigned replica shards, and testing GELF pipelines.</li>
-<li><a href="runbooks/disaster-recovery/">Disaster Recovery &amp; Cluster Quorum</a>: Host reboot sequence, etcd Raft recovery, KubeVirt VM restoration, and break-glass administrative procedures.</li>
-</ul>
-<hr />
-<h2 id="architecture-topology">⚡ Architecture Topology</h2>
+<h2 id="end-to-end-architecture">🌐 End-to-End Architecture</h2>
 <div class="panzoom-box" data-key="alt" id="panzoom0" oncontextmenu="return false;">
     <div class="panzoom-info-box panzoom-info-box-top">
 Hold "Alt" / "Option" to enable pan &amp; zoom
@@ -1614,40 +1265,102 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 </button>
     </nav>
     <pre class="mermaid"><code>graph TD
-    User["User / External Client"] --&gt; CF["Cloudflare Multi-A DNS&lt;br/&gt;*.lambertlab.us"]
-    CF --&gt; TS["Tailscale Mesh Ingress&lt;br/&gt;WireGuard Point-to-Point"]
-    TS --&gt; Traefik["Traefik Edge Ingress :443&lt;br/&gt;Wildcard TLSStore + Middlewares"]
+    User["Platform Engineer / Remote Client"] --&gt;|HTTPS over Tailscale WireGuard| CF["Cloudflare Edge DNS&lt;br/&gt;(*.lambertlab.us)"]
+    CF --&gt; Traefik["Traefik Edge Ingress&lt;br/&gt;Wildcard TLS + IP Allowlists + ForwardAuth"]
 
-    subgraph K8sCluster["Kubernetes Hybrid Cluster (ArgoCD GitOps HA)"]
-        Traefik --&gt; Guac["Apache Guacamole Gateway"]
-        Traefik --&gt; KubeVirtMgr["KubeVirt Manager Web UI"]
-        Traefik --&gt; Catalog["30+ App Workloads"]
-
-        subgraph OVNVPC["Software-Defined L2 VPC Overlay (ovn-ad-vpc: 10.10.0.0/24)"]
-            OVNSwitch["Kube-OVN Logical Switch&lt;br/&gt;Geneve Encap &amp; OVN IPAM"]
-            OPNsense["OPNsense Firewall VM&lt;br/&gt;Gateway: 10.10.0.1"] &lt;--&gt; OVNSwitch
-            Guac -.-&gt;|"Multus (Dynamic DHCP)"| OVNSwitch
-            OVNSwitch --&gt; DC01["DC01 Active Directory&lt;br/&gt;Windows Server 2025: 10.10.0.10"]
-            OVNSwitch --&gt; Win11["Win11 Admin Workstation&lt;br/&gt;Dynamic DHCP (Sysprep Specialized)"]
-            CoreDNS["CoreDNS&lt;br/&gt;Multus net1: ovn-ad-vpc"] --&gt;|"Conditional Forward *.ad"| DC01
-        end
+    subgraph EdgeGate["Zero-Trust Auth &amp; Bastion"]
+        Traefik --&gt; Entra["Microsoft Entra ID&lt;br/&gt;(OIDC SSO + MFA)"]
+        Traefik --&gt; Guac["Apache Guacamole&lt;br/&gt;(HTML5 RDP/SSH Bastion)"]
+        Traefik --&gt; Argo["ArgoCD HA&lt;br/&gt;(10-Wave GitOps)"]
+        Traefik --&gt; Vault["HashiCorp Vault + ESO&lt;br/&gt;(Dynamic Secrets)"]
     end
 
-    subgraph StorageSAN["Centralized Storage (TerraMaster F4-425 Plus)"]
-        DC01 --&gt;|"Raw Block 80GB iSCSI LUN"| iSCSITarget[("SAN iSCSI Target LUNs")]
-        Win11 --&gt;|"Raw Block 64GB iSCSI LUN"| iSCSITarget
-        Catalog --&gt;|"Media &amp; ISOs /Volume4/isos-store"| NFSPool[("14TB Bulk NFS Pool")]
+    subgraph K8s["Bare-Metal Kubernetes HA (kubeadm v1.37 / Cilium eBPF)"]
+        ControlPlane["3-Node Stacked etcd Quorum&lt;br/&gt;(optiplex, opti74, opti76 + kube-vip VIP)"]
+        CoreDNS["CoreDNS Forwarder &amp; Split-Horizon&lt;br/&gt;(Dual-Homed Multus AD Lookup)"]
+        Workstation["Heavy Compute Worker (workstation)&lt;br/&gt;Dual Xeon 16c/32t · 128 GB ECC · RTX A4500"]
     end
 
-    subgraph Observability["Heavy Compute &amp; Security Information and Event Management (SIEM)"]
-        Logstash["Logstash Pipeline :12201 GELF"]
-        Catalog -.-&gt;|"GELF over Tailscale"| Logstash
-        Logstash --&gt; ES[("Elasticsearch 8.x&lt;br/&gt;Local NVMe / ILM Single-Node")]
-        ES --&gt; Kibana["Kibana Dashboard :5601"]
-        Traefik --&gt;|"Ingress Route"| Kibana
-    end</code></pre> 
+    subgraph SDN["Kube-OVN Geneve L2 VPC (ovn-ad-vpc · 10.10.0.0/24)"]
+        OPNsense["OPNsense Virtual Firewall&lt;br/&gt;Gateway + Unbound DNS"]
+        DC01["Windows Server 2025 (DC01)&lt;br/&gt;AD DS · LDAPS :636 · AD CS · Entra Sync"]
+        Win11["Windows 11 / Power BI / SQL Server&lt;br/&gt;Zero-Touch Sysprep · BitLocker · LAPS · EDR"]
+        Guac -.-&gt;|Multus Geneve Overlay| Win11
+        CoreDNS -.-&gt;|Active Health-Checked DNS| DC01
+    end
+
+    subgraph SIEM["Centralized SIEM &amp; Storage Fabric"]
+        ECK["ECK Elastic Stack 9.x (Workstation NVMe)&lt;br/&gt;Elasticsearch · Kibana · Logstash · Fleet + AutoOps"]
+        Storage["TerraMaster SAN iSCSI LUNs + Longhorn CSI + NFSv4"]
+    end
+
+    OPNsense --&gt;|RFC 5424 Syslog via Cilium VIP| ECK
+    DC01 --&gt;|Security Logs + LDAPS Entities| ECK
+    Win11 --&gt;|Elastic Defend Kernel EDR| ECK
+    K8s --&gt;|Host, Audit &amp; Container Metrics| ECK
+    Workstation --&gt; Storage</code></pre> 
     
 </div>
+<hr />
+<h2 id="architecture-portfolio-guide">🧭 Architecture &amp; Portfolio Guide</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Architecture Deep-Dives</label><label for="__tabbed_1_2">Platform Catalog &amp; Case Studies</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Explore visual diagrams, system boundaries, and architectural trade-offs across each infrastructure layer:</p>
+<ul>
+<li><strong><a href="architecture/hardware/">Hardware &amp; Quorum Topology</a></strong> — Heterogeneous bare-metal fleet, 2/3 stacked <code>etcd</code> HA, and dual-socket GPU workload isolation.</li>
+<li><strong><a href="architecture/gitops/">GitOps &amp; Infrastructure as Code</a></strong> — ArgoCD 10-wave dependency orchestration, Terraform/Ansible automation, and pre-merge CI validation.</li>
+<li><strong><a href="architecture/networking/">Networking &amp; Zero-Trust Ingress</a></strong> — Cilium eBPF, Kube-OVN Geneve L2 VPC, Split-Horizon DNS, and two-tier Traefik ingress filtering.</li>
+<li><strong><a href="architecture/storage/">Tiered Storage &amp; SAN</a></strong> — Matching iSCSI SAN LUNs, replicated Longhorn CSI, NFSv4 pools, and node-pinned NVMe to workload I/O profiles.</li>
+<li><strong><a href="architecture/identity/">Hybrid Identity &amp; Endpoints</a></strong> — Windows Server 2025 AD + Entra Cloud Sync, native Kubernetes Entra RBAC, LAPS, and vTPM BitLocker.</li>
+<li><strong><a href="architecture/virtualization/">KubeVirt Virtualization</a></strong> — Secure Boot + vTPM 2.0 Windows VMs, automated Sysprep pipelines, line-rate SAN flashing, and <code>managedTap</code> SDN.</li>
+<li><strong><a href="architecture/guacamole/">Guacamole Zero-Client Bastion</a></strong> — Multi-provider OIDC/LDAPS auth chaining, dynamic JVM PKI injection, and direct VPC access.</li>
+<li><strong><a href="architecture/logging/">Enterprise SIEM, EDR &amp; Telemetry</a></strong> — 4-tier ECK telemetry pipelines (OPNsense, AD, EDR, K8s), AutoOps diagnostics, and single-node ILM stability.</li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p>Inspect every deployed application and how the platform evolved to solve real production engineering constraints:</p>
+<ul>
+<li><strong><a href="catalog/">Platform Service Catalog</a></strong> — Unified Sync Wave <code>0–9</code> deployment matrix across infrastructure, virtualization, security, and media workloads.</li>
+<li><strong><a href="reliability/disaster-recovery/">Disaster Recovery &amp; Resilience</a></strong> — Deterministic cold-boot recovery chain, quorum preservation rules, and dual-identity break-glass safeguards.</li>
+<li><strong><a href="reliability/platform-migrations/">Platform Evolution &amp; Migrations</a></strong> — Architectural case studies covering <code>K3s → kubeadm HA</code>, <code>Docker → ECK Operator + AutoOps</code>, and <code>VXLAN → Kube-OVN SDN</code>.</li>
+</ul>
+</div>
+</div>
+</div>
+<hr />
+<h2 id="repository-map">📂 Repository Map</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Directory</th>
+<th style="text-align: left;">Contents</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>kubernetes/</code></strong></td>
+<td style="text-align: left;">ArgoCD Wave <code>0–9</code> apps, Cilium, Kube-OVN, ECK SIEM, Vault, KubeVirt VMs &amp; workloads</td>
+<td style="text-align: left;"><a href="https://github.com/ChrisLambert03/homelab/tree/main/kubernetes"><code>kubernetes/</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>terraform/</code></strong></td>
+<td style="text-align: left;">Cloudflare DNS, Active Directory OUs/groups/accounts, Tailscale &amp; Docker stacks</td>
+<td style="text-align: left;"><a href="https://github.com/ChrisLambert03/homelab/tree/main/terraform"><code>terraform/</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>ansible/</code></strong></td>
+<td style="text-align: left;">Bare-metal host preparation, iSCSI timeouts, multipath safety &amp; NIC offload tuning</td>
+<td style="text-align: left;"><a href="https://github.com/ChrisLambert03/homelab/tree/main/ansible"><code>ansible/</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>.github/workflows/</code></strong></td>
+<td style="text-align: left;">Continuous validation (<code>yamllint</code>, <code>ansible-lint</code>, <code>kubeconform</code>, <code>terraform</code>, <code>mkdocs</code>)</td>
+<td style="text-align: left;"><a href="https://github.com/ChrisLambert03/homelab/tree/main/.github/workflows"><code>.github/workflows/</code></a></td>
+</tr>
+</tbody>
+</table>
 
 
 
@@ -1682,10 +1395,27 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Chris Lambert
+    </div>
+  
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
       Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/ChrisLambert03/homelab" target="_blank" rel="noopener" title="LambertLab GitHub Repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
     </a>
   
 </div>
@@ -1703,7 +1433,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.instant", "search.highlight", "search.share", "search.suggest", "content.code.copy", "content.action.edit"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.expand", "navigation.top", "navigation.instant", "search.highlight", "search.share", "search.suggest", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="assets/javascripts/bundle.c21346df.min.js"></script>

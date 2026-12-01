@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://docs.lambertlab.us/catalog/">
       
       
-        <link rel="prev" href="../architecture/logging/">
+        <link rel="prev" href="../reliability/platform-migrations/">
       
       
         <link rel="next" href="infrastructure/">
@@ -29,7 +29,7 @@
     
     
       
-        <title>Overview & Master Matrix - LambertLab Infrastructure Docs</title>
+        <title>Application & Service Catalog - LambertLab Infrastructure Docs</title>
       
     
     
@@ -66,7 +66,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -121,7 +121,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Overview & Master Matrix
+              Application &amp; Service Catalog
             
           </span>
         </div>
@@ -258,7 +258,31 @@
           
   
   
+    
+  
   Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reliability/disaster-recovery/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reliability & Case Studies
 
         </a>
       </li>
@@ -280,27 +304,9 @@
           
   
   
+    
+  
   Service Catalog
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../runbooks/opnsense-iso-bootstrap/" class="md-tabs__link">
-          
-  
-  
-  Operational Runbooks
 
         </a>
       </li>
@@ -394,6 +400,24 @@
   
     
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
     
     
       
@@ -454,147 +478,7 @@
   <span class="md-ellipsis">
     
   
-    Hardware & Node Fleet
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../architecture/networking/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Software-Defined L2 VPC & CoreDNS Fabric
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../architecture/storage/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Storage Hierarchy & SAN
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../architecture/identity/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Hybrid Identity & Entra ID
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../architecture/guacamole/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Apache Guacamole Gateway
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../architecture/virtualization/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    KubeVirt & Virtualization
+    Hardware & Quorum Topology
   
 
     
@@ -622,7 +506,147 @@
   <span class="md-ellipsis">
     
   
-    GitOps Engine & Sync Waves
+    GitOps & Infrastructure as Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking & Zero-Trust Ingress
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tiered Storage & SAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hybrid Identity & Endpoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/virtualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtualization (KubeVirt)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/guacamole/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clientless Access (Guacamole)
   
 
     
@@ -650,7 +674,130 @@
   <span class="md-ellipsis">
     
   
-    Security Information & Event Management (SIEM)
+    Observability, SIEM & EDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reliability & Case Studies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reliability & Case Studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reliability/disaster-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Disaster Recovery & Quorum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reliability/platform-migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform Migrations & Evolution
   
 
     
@@ -681,6 +828,20 @@
   
     
     
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
     
     
       
@@ -696,11 +857,12 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="./" class="md-nav__link md-nav__link--active">
+              
   
   
   <span class="md-ellipsis">
@@ -714,11 +876,17 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -728,101 +896,6 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview & Master Matrix
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview & Master Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#catalog-architecture-organization" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🧭 Catalog Architecture &amp; Organization
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#master-service-matrix" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📊 Master Service Matrix
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
               
             
               
@@ -944,403 +1017,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Operational Runbooks
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Operational Runbooks
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../runbooks/opnsense-iso-bootstrap/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    OPNsense KubeVirt ISO Bootstrap & State Recovery SOP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../runbooks/windows-vm-provisioning/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Windows 11 Workstation Provisioning & Sysprep Automation SOP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../runbooks/kubeadm-control-plane-upgrade/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Kubernetes HA Control Plane & Node Upgrade SOP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../runbooks/control-plane-node-retirement/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Control Plane Node Decommissioning & Retirement SOP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../runbooks/bridge-watchdog/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Bridge Self-Healing Watchdog (Legacy)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../runbooks/iscsi-flashing/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Direct iSCSI Line-Rate Flashing
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../runbooks/elk-ilm-maintenance/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Elastic Stack & Index Lifecycle Management (ILM)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../runbooks/elk-eck-migration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ECK Migration & AutoOps Runbook
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../runbooks/opnsense-elk-siem-integration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    OPNsense Firewall & Unbound DNS SIEM Integration
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../runbooks/active-directory-siem-integration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Active Directory & Windows SIEM Integration
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../runbooks/disaster-recovery/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Disaster Recovery & Quorum
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../runbooks/kubeadm-migration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    K3s to Vanilla Kubeadm HA Migration SOP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1406,11 +1082,6 @@
 
 
   
-    <a href="https://github.com/ChrisLambert03/homelab/blob/main/docs/catalog/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
-      
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
-    </a>
-  
   
 
 
@@ -1440,243 +1111,11 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>ArgoCD HA</strong></td>
-<td style="text-align: left;">Infrastructure</td>
-<td style="text-align: left;"><code>argocd</code></td>
-<td style="text-align: left;">ArgoCD Helm (Wave 2)</td>
-<td style="text-align: left;"><code>argocd.lambertlab.us</code></td>
-<td style="text-align: left;">Stateless / In-Memory</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Traefik Ingress</strong></td>
-<td style="text-align: left;">Infrastructure</td>
-<td style="text-align: left;"><code>kube-system</code></td>
-<td style="text-align: left;">Upstream DaemonSet / Helm (Wave 2)</td>
-<td style="text-align: left;">Ports 80, 443 (Edge)</td>
-<td style="text-align: left;">Ephemeral</td>
-</tr>
-<tr>
 <td style="text-align: left;"><strong>Cilium &amp; Hubble UI</strong></td>
 <td style="text-align: left;">Networking / Observability</td>
 <td style="text-align: left;"><code>kube-system</code></td>
 <td style="text-align: left;">ArgoCD Helm (Wave 1)</td>
 <td style="text-align: left;"><code>hubble.lambertlab.us</code></td>
-<td style="text-align: left;">Ephemeral</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Cert-Manager</strong></td>
-<td style="text-align: left;">Infrastructure</td>
-<td style="text-align: left;"><code>cert-manager</code></td>
-<td style="text-align: left;">ArgoCD Helm (Wave 1)</td>
-<td style="text-align: left;">In-Cluster API</td>
-<td style="text-align: left;">Ephemeral</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>KubeVirt Operator</strong></td>
-<td style="text-align: left;">Infrastructure</td>
-<td style="text-align: left;"><code>kubevirt</code></td>
-<td style="text-align: left;">ArgoCD Manifest (Wave 1)</td>
-<td style="text-align: left;">In-Cluster API</td>
-<td style="text-align: left;">Ephemeral</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>KubeVirt Runtime Config</strong></td>
-<td style="text-align: left;">Infrastructure</td>
-<td style="text-align: left;"><code>kubevirt</code></td>
-<td style="text-align: left;">ArgoCD Manifest (Wave 2)</td>
-<td style="text-align: left;">In-Cluster API</td>
-<td style="text-align: left;">Ephemeral</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Containerized Data Importer (CDI) Operator</strong></td>
-<td style="text-align: left;">Infrastructure</td>
-<td style="text-align: left;"><code>cdi</code></td>
-<td style="text-align: left;">ArgoCD Manifest (Wave 1)</td>
-<td style="text-align: left;">In-Cluster API</td>
-<td style="text-align: left;">Ephemeral</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Containerized Data Importer (CDI) Config</strong></td>
-<td style="text-align: left;">Infrastructure</td>
-<td style="text-align: left;"><code>cdi</code></td>
-<td style="text-align: left;">ArgoCD Manifest (Wave 2)</td>
-<td style="text-align: left;"><code>cdi.lambertlab.us</code></td>
-<td style="text-align: left;">Longhorn Scratch</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Kube-OVN</strong></td>
-<td style="text-align: left;">Infrastructure</td>
-<td style="text-align: left;"><code>kube-system</code></td>
-<td style="text-align: left;">ArgoCD Helm (Wave 1)</td>
-<td style="text-align: left;">In-Cluster SDN Engine</td>
-<td style="text-align: left;">Ephemeral</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Kube-OVN Networks</strong></td>
-<td style="text-align: left;">Infrastructure</td>
-<td style="text-align: left;"><code>vms</code></td>
-<td style="text-align: left;">ArgoCD Manifest (Wave 2)</td>
-<td style="text-align: left;">L2 VPC Subnet (<code>ovn-ad-vpc</code>)</td>
-<td style="text-align: left;">Ephemeral</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>NMState Operator (Archived)</strong></td>
-<td style="text-align: left;">Infrastructure</td>
-<td style="text-align: left;"><code>nmstate</code></td>
-<td style="text-align: left;">Pruned (Wave 1)</td>
-<td style="text-align: left;">Decommissioned (Replaced by Kube-OVN)</td>
-<td style="text-align: left;">Ephemeral</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Multus CNI</strong></td>
-<td style="text-align: left;">Infrastructure</td>
-<td style="text-align: left;"><code>kube-system</code></td>
-<td style="text-align: left;">ArgoCD Manifest (Wave 1)</td>
-<td style="text-align: left;">Host CNI Plugins</td>
-<td style="text-align: left;">Ephemeral</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>CoreDNS Forwarder</strong></td>
-<td style="text-align: left;">Infrastructure</td>
-<td style="text-align: left;"><code>kube-system</code></td>
-<td style="text-align: left;">ArgoCD Manifest (Wave 2)</td>
-<td style="text-align: left;">Port 53 (ClusterIP)</td>
-<td style="text-align: left;">Ephemeral</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>NVIDIA GPU Operator</strong></td>
-<td style="text-align: left;">Infrastructure</td>
-<td style="text-align: left;"><code>gpu-operator</code></td>
-<td style="text-align: left;">ArgoCD Helm (Wave 1)</td>
-<td style="text-align: left;"><code>workstation</code> Host</td>
-<td style="text-align: left;">Host Driver / Passthrough</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Metrics Server</strong></td>
-<td style="text-align: left;">Infrastructure</td>
-<td style="text-align: left;"><code>kube-system</code></td>
-<td style="text-align: left;">ArgoCD Helm (Wave 1)</td>
-<td style="text-align: left;">In-Cluster API (<code>metrics.k8s.io</code>)</td>
-<td style="text-align: left;">Ephemeral</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>TerraMaster TOS</strong></td>
-<td style="text-align: left;">Infrastructure</td>
-<td style="text-align: left;"><code>external</code> / Appliance</td>
-<td style="text-align: left;">ExternalName &amp; Ingress</td>
-<td style="text-align: left;"><code>nas.lambertlab.us</code></td>
-<td style="text-align: left;">Appliance OS</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Tailscale Operator &amp; Subnet</strong></td>
-<td style="text-align: left;">Infrastructure</td>
-<td style="text-align: left;"><code>tailscale</code></td>
-<td style="text-align: left;">ArgoCD Helm / Host</td>
-<td style="text-align: left;"><code>*.lambertlab.us</code> Mesh</td>
-<td style="text-align: left;">Ephemeral</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>DC01 Active Directory</strong></td>
-<td style="text-align: left;">Virtualization</td>
-<td style="text-align: left;"><code>vms</code> (KubeVirt)</td>
-<td style="text-align: left;">ArgoCD Manifest (Wave 3)</td>
-<td style="text-align: left;"><code>dc01.ad.lambertlab.us</code></td>
-<td style="text-align: left;">80 GB SAN iSCSI LUN</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Windows 11 Workstation</strong></td>
-<td style="text-align: left;">Virtualization</td>
-<td style="text-align: left;"><code>vms</code> (KubeVirt)</td>
-<td style="text-align: left;">ArgoCD Manifest (Wave 3)</td>
-<td style="text-align: left;"><code>win11.ad.lambertlab.us</code></td>
-<td style="text-align: left;">64 GB SAN iSCSI LUN</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>OPNsense Firewall</strong></td>
-<td style="text-align: left;">Virtualization</td>
-<td style="text-align: left;"><code>vms</code> (KubeVirt)</td>
-<td style="text-align: left;">ArgoCD Manifest (Wave 3)</td>
-<td style="text-align: left;"><code>opnsense.lambertlab.us</code></td>
-<td style="text-align: left;">40 GB SAN iSCSI LUN</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>KubeVirt Manager</strong></td>
-<td style="text-align: left;">Virtualization</td>
-<td style="text-align: left;"><code>kubevirt-manager</code></td>
-<td style="text-align: left;">ArgoCD Helm (Wave 2)</td>
-<td style="text-align: left;"><code>kubevirt-manager.lambertlab.us</code></td>
-<td style="text-align: left;">Ephemeral</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Apache Guacamole</strong></td>
-<td style="text-align: left;">Remote Access</td>
-<td style="text-align: left;"><code>guacamole</code></td>
-<td style="text-align: left;">ArgoCD Helm (Wave 2)</td>
-<td style="text-align: left;"><code>guacamole.lambertlab.us</code></td>
-<td style="text-align: left;">6 GB Longhorn PostgreSQL</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Jellyfin</strong></td>
-<td style="text-align: left;">Media</td>
-<td style="text-align: left;"><code>media</code></td>
-<td style="text-align: left;">ArgoCD Multi-Source (Wave 3)</td>
-<td style="text-align: left;"><code>jellyfin.lambertlab.us</code></td>
-<td style="text-align: left;">Host NVMe (15Gi) + 14TB Bulk NFS</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Sonarr</strong></td>
-<td style="text-align: left;">Media</td>
-<td style="text-align: left;"><code>media</code></td>
-<td style="text-align: left;">ArgoCD Manifest (Wave 3)</td>
-<td style="text-align: left;"><code>sonarr.lambertlab.us</code></td>
-<td style="text-align: left;">20 GB SAN iSCSI LUN + Bulk NFS</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Radarr</strong></td>
-<td style="text-align: left;">Media</td>
-<td style="text-align: left;"><code>media</code></td>
-<td style="text-align: left;">ArgoCD Manifest (Wave 3)</td>
-<td style="text-align: left;"><code>radarr.lambertlab.us</code></td>
-<td style="text-align: left;">20 GB SAN iSCSI LUN + Bulk NFS</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Prowlarr</strong></td>
-<td style="text-align: left;">Media</td>
-<td style="text-align: left;"><code>media</code></td>
-<td style="text-align: left;">ArgoCD Manifest (Wave 3)</td>
-<td style="text-align: left;"><code>prowlarr.lambertlab.us</code></td>
-<td style="text-align: left;">2 GB SAN iSCSI LUN</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Tdarr (Transcoder)</strong></td>
-<td style="text-align: left;">Media</td>
-<td style="text-align: left;"><code>workstation</code> (Docker)</td>
-<td style="text-align: left;">Terraform Docker</td>
-<td style="text-align: left;"><code>tdarr.lambertlab.us</code></td>
-<td style="text-align: left;">14TB TerraMaster NFS Pool</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Palworld Dedicated</strong></td>
-<td style="text-align: left;">Gaming</td>
-<td style="text-align: left;"><code>gaming</code></td>
-<td style="text-align: left;">ArgoCD Manifest (Wave 3)</td>
-<td style="text-align: left;"><code>10.0.0.205:8211</code> (<code>opti74</code>)</td>
-<td style="text-align: left;">Longhorn 1-Replica Volume (25Gi)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>HashiCorp Vault</strong></td>
-<td style="text-align: left;">Security</td>
-<td style="text-align: left;"><code>security</code></td>
-<td style="text-align: left;">ArgoCD Manifest (Wave 2)</td>
-<td style="text-align: left;"><code>vault.lambertlab.us</code></td>
-<td style="text-align: left;">1 GiB Longhorn Retained</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>External Secrets Operator</strong></td>
-<td style="text-align: left;">Security</td>
-<td style="text-align: left;"><code>security</code></td>
-<td style="text-align: left;">ArgoCD Helm (Wave 2)</td>
-<td style="text-align: left;">In-Cluster API</td>
 <td style="text-align: left;">Ephemeral</td>
 </tr>
 <tr>
@@ -1688,68 +1127,276 @@
 <td style="text-align: left;">Ephemeral</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Elasticsearch</strong></td>
-<td style="text-align: left;">SIEM / Logging</td>
-<td style="text-align: left;"><code>observability</code></td>
-<td style="text-align: left;">ECK Operator (Wave 2)</td>
-<td style="text-align: left;">Port 9200 (Internal)</td>
-<td style="text-align: left;">Dedicated Local NVMe (<code>workstation</code>)</td>
+<td style="text-align: left;"><strong>Multus CNI</strong></td>
+<td style="text-align: left;">Infrastructure</td>
+<td style="text-align: left;"><code>kube-system</code></td>
+<td style="text-align: left;">ArgoCD Manifest (Wave 2)</td>
+<td style="text-align: left;">Host CNI Plugins</td>
+<td style="text-align: left;">Ephemeral</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Logstash</strong></td>
-<td style="text-align: left;">SIEM / Logging</td>
-<td style="text-align: left;"><code>observability</code></td>
-<td style="text-align: left;">ECK Operator (Wave 3)</td>
-<td style="text-align: left;">Port 12201 (GELF UDP/TCP)</td>
-<td style="text-align: left;">Ephemeral Pipeline (<code>workstation</code>)</td>
+<td style="text-align: left;"><strong>Metrics Server</strong></td>
+<td style="text-align: left;">Infrastructure</td>
+<td style="text-align: left;"><code>kube-system</code></td>
+<td style="text-align: left;">ArgoCD Helm (Wave 2)</td>
+<td style="text-align: left;">In-Cluster API (<code>metrics.k8s.io</code>)</td>
+<td style="text-align: left;">Ephemeral</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Kibana</strong></td>
-<td style="text-align: left;">SIEM / Logging</td>
-<td style="text-align: left;"><code>observability</code></td>
-<td style="text-align: left;">ECK Operator (Wave 3)</td>
-<td style="text-align: left;"><code>kibana.lambertlab.us</code></td>
-<td style="text-align: left;">Ephemeral (<code>workstation</code>)</td>
+<td style="text-align: left;"><strong>etcd-defrag</strong></td>
+<td style="text-align: left;">Infrastructure</td>
+<td style="text-align: left;"><code>kube-system</code></td>
+<td style="text-align: left;">ArgoCD Helm CronJob (Wave 2)</td>
+<td style="text-align: left;">In-Cluster <code>etcd</code> Cluster</td>
+<td style="text-align: left;">Host <code>/etc/kubernetes/pki/etcd</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Fleet Server</strong></td>
-<td style="text-align: left;">SIEM / Logging</td>
-<td style="text-align: left;"><code>observability</code></td>
-<td style="text-align: left;">ECK Operator (Wave 4)</td>
-<td style="text-align: left;"><code>fleet.lambertlab.us</code></td>
-<td style="text-align: left;">Ephemeral (Cluster Scheduled)</td>
+<td style="text-align: left;"><strong>Kube-OVN</strong></td>
+<td style="text-align: left;">Infrastructure</td>
+<td style="text-align: left;"><code>kube-system</code></td>
+<td style="text-align: left;">ArgoCD Helm (Wave 3)</td>
+<td style="text-align: left;">In-Cluster SDN Engine</td>
+<td style="text-align: left;">Ephemeral</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Elastic Agent (Cluster DaemonSet)</strong></td>
-<td style="text-align: left;">SIEM / Logging</td>
-<td style="text-align: left;"><code>observability</code></td>
+<td style="text-align: left;"><strong>Longhorn</strong></td>
+<td style="text-align: left;">Storage</td>
+<td style="text-align: left;"><code>longhorn-system</code></td>
+<td style="text-align: left;">ArgoCD Helm (Wave 3)</td>
+<td style="text-align: left;"><code>longhorn.lambertlab.us</code></td>
+<td style="text-align: left;">Distributed Replicated Block</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Kube-OVN Networks</strong></td>
+<td style="text-align: left;">Infrastructure</td>
+<td style="text-align: left;"><code>vms</code></td>
+<td style="text-align: left;">ArgoCD Manifest (Wave 4)</td>
+<td style="text-align: left;">L2 VPC Subnet (<code>ovn-ad-vpc</code>)</td>
+<td style="text-align: left;">Ephemeral</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CoreDNS Forwarder</strong></td>
+<td style="text-align: left;">Infrastructure</td>
+<td style="text-align: left;"><code>kube-system</code></td>
+<td style="text-align: left;">ArgoCD Manifest (Wave 4)</td>
+<td style="text-align: left;">Port 53 (ClusterIP)</td>
+<td style="text-align: left;">Ephemeral</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Traefik Ingress</strong></td>
+<td style="text-align: left;">Infrastructure</td>
+<td style="text-align: left;"><code>kube-system</code></td>
+<td style="text-align: left;">ArgoCD Helm DaemonSet (Wave 5/6)</td>
+<td style="text-align: left;">Ports 80, 443 (Edge)</td>
+<td style="text-align: left;">Ephemeral</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cert-Manager</strong></td>
+<td style="text-align: left;">Infrastructure</td>
+<td style="text-align: left;"><code>cert-manager</code></td>
+<td style="text-align: left;">ArgoCD Helm (Wave 5/6)</td>
+<td style="text-align: left;">In-Cluster API</td>
+<td style="text-align: left;">Ephemeral</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>External Secrets Operator</strong></td>
+<td style="text-align: left;">Security</td>
+<td style="text-align: left;"><code>external-secrets</code></td>
+<td style="text-align: left;">ArgoCD Helm (Wave 5/6)</td>
+<td style="text-align: left;">In-Cluster API (<code>vault-backend</code>)</td>
+<td style="text-align: left;">Ephemeral</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>HashiCorp Vault</strong></td>
+<td style="text-align: left;">Security</td>
+<td style="text-align: left;"><code>security</code></td>
+<td style="text-align: left;">ArgoCD Manifest (Wave 5)</td>
+<td style="text-align: left;"><code>vault.lambertlab.us</code></td>
+<td style="text-align: left;">1 GiB Longhorn Retained</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>KubeVirt Operator &amp; Config</strong></td>
+<td style="text-align: left;">Infrastructure</td>
+<td style="text-align: left;"><code>kubevirt</code></td>
+<td style="text-align: left;">ArgoCD Kustomize (Wave 5/6)</td>
+<td style="text-align: left;">In-Cluster API</td>
+<td style="text-align: left;">Ephemeral</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CDI Operator &amp; Config</strong></td>
+<td style="text-align: left;">Infrastructure</td>
+<td style="text-align: left;"><code>cdi</code></td>
+<td style="text-align: left;">ArgoCD Kustomize (Wave 5/6)</td>
+<td style="text-align: left;"><code>cdi.lambertlab.us</code></td>
+<td style="text-align: left;">Longhorn Scratch</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NVIDIA GPU Operator</strong></td>
+<td style="text-align: left;">Infrastructure</td>
+<td style="text-align: left;"><code>gpu-operator</code></td>
 <td style="text-align: left;">ArgoCD Helm (Wave 5)</td>
-<td style="text-align: left;">In-Cluster Host DaemonSet</td>
-<td style="text-align: left;">Ephemeral DaemonSet</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Elastic Agent (Windows DC01)</strong></td>
-<td style="text-align: left;">SIEM / Identity</td>
-<td style="text-align: left;"><code>vms</code> (<code>dc01</code>)</td>
-<td style="text-align: left;">Native Windows Service</td>
-<td style="text-align: left;"><code>10.10.0.10</code> (LDAPS :636)</td>
-<td style="text-align: left;">Windows Host Service</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Elastic Agent Syslog VIP</strong></td>
-<td style="text-align: left;">SIEM / Logging</td>
-<td style="text-align: left;"><code>observability</code></td>
-<td style="text-align: left;">ArgoCD Manifest (Wave 9)</td>
-<td style="text-align: left;"><code>10.0.0.210:5514</code> (UDP/TCP)</td>
-<td style="text-align: left;">Cilium LoadBalancer (<code>lan-pool</code>)</td>
+<td style="text-align: left;"><code>workstation</code> Host</td>
+<td style="text-align: left;">Host Driver / Passthrough</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>ECK Operator</strong></td>
 <td style="text-align: left;">Infrastructure</td>
 <td style="text-align: left;"><code>observability</code></td>
-<td style="text-align: left;">ArgoCD Helm (Wave 1)</td>
+<td style="text-align: left;">ArgoCD Helm (Wave 5)</td>
 <td style="text-align: left;">In-Cluster Operator API</td>
 <td style="text-align: left;">Ephemeral Controller</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Elasticsearch</strong></td>
+<td style="text-align: left;">SIEM / Logging</td>
+<td style="text-align: left;"><code>observability</code></td>
+<td style="text-align: left;">ECK Operator (Wave 6)</td>
+<td style="text-align: left;"><code>es.lambertlab.us</code> / <code>:9200</code></td>
+<td style="text-align: left;">Dedicated Local NVMe (<code>workstation</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OAuth2-Proxy</strong></td>
+<td style="text-align: left;">Security</td>
+<td style="text-align: left;"><code>security</code></td>
+<td style="text-align: left;">ArgoCD Helm (Wave 6)</td>
+<td style="text-align: left;"><code>auth.lambertlab.us</code></td>
+<td style="text-align: left;">Ephemeral (<code>static://202</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ArgoCD HA</strong></td>
+<td style="text-align: left;">Infrastructure</td>
+<td style="text-align: left;"><code>argocd</code></td>
+<td style="text-align: left;">ArgoCD Helm (Wave 7)</td>
+<td style="text-align: left;"><code>argocd.lambertlab.us</code></td>
+<td style="text-align: left;">Redis HA Sentinel</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>KubeVirt Manager</strong></td>
+<td style="text-align: left;">Virtualization</td>
+<td style="text-align: left;"><code>kubevirt-manager</code></td>
+<td style="text-align: left;">ArgoCD Helm (Wave 7)</td>
+<td style="text-align: left;"><code>kubevirt-manager.lambertlab.us</code></td>
+<td style="text-align: left;">Ephemeral</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Apache Guacamole</strong></td>
+<td style="text-align: left;">Remote Access</td>
+<td style="text-align: left;"><code>guacamole</code></td>
+<td style="text-align: left;">ArgoCD Helm (Wave 7)</td>
+<td style="text-align: left;"><code>guacamole.lambertlab.us</code></td>
+<td style="text-align: left;">6 GiB Longhorn PostgreSQL</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Kibana</strong></td>
+<td style="text-align: left;">SIEM / Logging</td>
+<td style="text-align: left;"><code>observability</code></td>
+<td style="text-align: left;">ECK Operator (Wave 7)</td>
+<td style="text-align: left;"><code>kibana.lambertlab.us</code></td>
+<td style="text-align: left;">Ephemeral (<code>workstation</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Logstash</strong></td>
+<td style="text-align: left;">SIEM / Logging</td>
+<td style="text-align: left;"><code>observability</code></td>
+<td style="text-align: left;">ECK Operator (Wave 7)</td>
+<td style="text-align: left;">Port 12201 (GELF UDP/TCP)</td>
+<td style="text-align: left;">Ephemeral Pipeline (<code>workstation</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fleet Server</strong></td>
+<td style="text-align: left;">SIEM / Logging</td>
+<td style="text-align: left;"><code>observability</code></td>
+<td style="text-align: left;">ECK Operator (Wave 7)</td>
+<td style="text-align: left;"><code>fleet.lambertlab.us</code></td>
+<td style="text-align: left;">Ephemeral (Cluster Scheduled)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TerraMaster TOS</strong></td>
+<td style="text-align: left;">Infrastructure</td>
+<td style="text-align: left;"><code>external</code> / Appliance</td>
+<td style="text-align: left;">ExternalName &amp; Ingress (Wave 7)</td>
+<td style="text-align: left;"><code>nas.lambertlab.us</code></td>
+<td style="text-align: left;">Appliance OS</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DC01 Active Directory</strong></td>
+<td style="text-align: left;">Virtualization</td>
+<td style="text-align: left;"><code>vms</code> (KubeVirt)</td>
+<td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
+<td style="text-align: left;"><code>dc01.ad.lambertlab.us</code></td>
+<td style="text-align: left;">80 GB SAN iSCSI LUN</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Windows 11 Workstation</strong></td>
+<td style="text-align: left;">Virtualization</td>
+<td style="text-align: left;"><code>vms</code> (KubeVirt)</td>
+<td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
+<td style="text-align: left;"><code>win11.ad.lambertlab.us</code></td>
+<td style="text-align: left;">64 GB SAN iSCSI LUN</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Power BI Report Server (<code>pbirs01</code>)</strong></td>
+<td style="text-align: left;">Virtualization</td>
+<td style="text-align: left;"><code>vms</code> (KubeVirt)</td>
+<td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
+<td style="text-align: left;"><code>pbirs01.ad.lambertlab.us</code></td>
+<td style="text-align: left;">80 GB SAN iSCSI LUN</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SQL Server 2022 (<code>sql01</code>)</strong></td>
+<td style="text-align: left;">Database</td>
+<td style="text-align: left;"><code>vms</code> (<code>StatefulSet</code>)</td>
+<td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
+<td style="text-align: left;"><code>sql01.ad.lambertlab.us</code></td>
+<td style="text-align: left;">50 GB SAN iSCSI LUN</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OPNsense Firewall</strong></td>
+<td style="text-align: left;">Virtualization</td>
+<td style="text-align: left;"><code>vms</code> (KubeVirt)</td>
+<td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
+<td style="text-align: left;"><code>opnsense.lambertlab.us</code></td>
+<td style="text-align: left;">40 GB SAN iSCSI LUN</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Jellyfin</strong></td>
+<td style="text-align: left;">Media</td>
+<td style="text-align: left;"><code>media</code></td>
+<td style="text-align: left;">ArgoCD Multi-Source (Wave 8)</td>
+<td style="text-align: left;"><code>jellyfin.lambertlab.us</code></td>
+<td style="text-align: left;">Host NVMe (15Gi) + 14TB Bulk NFS</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sonarr</strong></td>
+<td style="text-align: left;">Media</td>
+<td style="text-align: left;"><code>media</code></td>
+<td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
+<td style="text-align: left;"><code>sonarr.lambertlab.us</code></td>
+<td style="text-align: left;">20 GB SAN iSCSI LUN + Bulk NFS</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Radarr</strong></td>
+<td style="text-align: left;">Media</td>
+<td style="text-align: left;"><code>media</code></td>
+<td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
+<td style="text-align: left;"><code>radarr.lambertlab.us</code></td>
+<td style="text-align: left;">20 GB SAN iSCSI LUN + Bulk NFS</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Prowlarr</strong></td>
+<td style="text-align: left;">Media</td>
+<td style="text-align: left;"><code>media</code></td>
+<td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
+<td style="text-align: left;"><code>prowlarr.lambertlab.us</code></td>
+<td style="text-align: left;">2 GB SAN iSCSI LUN</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Palworld Dedicated</strong></td>
+<td style="text-align: left;">Gaming</td>
+<td style="text-align: left;"><code>gaming</code></td>
+<td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
+<td style="text-align: left;"><code>10.0.0.205:8211</code> (<code>opti74</code>)</td>
+<td style="text-align: left;">Longhorn 1-Replica Volume (25Gi)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Homarr Dashboard</strong></td>
@@ -1763,9 +1410,57 @@
 <td style="text-align: left;"><strong>Ntfy Notifications</strong></td>
 <td style="text-align: left;">Observability</td>
 <td style="text-align: left;"><code>observability</code></td>
-<td style="text-align: left;">ArgoCD Manifest (Wave 3)</td>
+<td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
 <td style="text-align: left;"><code>ntfy.lambertlab.us</code></td>
 <td style="text-align: left;">Longhorn Retained Volume (1Gi)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Elastic Agent (Cluster DaemonSet)</strong></td>
+<td style="text-align: left;">SIEM / Logging</td>
+<td style="text-align: left;"><code>kube-system</code></td>
+<td style="text-align: left;">ArgoCD Helm (Wave 9)</td>
+<td style="text-align: left;">In-Cluster Host DaemonSet</td>
+<td style="text-align: left;">Ephemeral DaemonSet</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Elastic Agent Syslog VIP</strong></td>
+<td style="text-align: left;">SIEM / Logging</td>
+<td style="text-align: left;"><code>observability</code></td>
+<td style="text-align: left;">ArgoCD Manifest (Wave 9)</td>
+<td style="text-align: left;"><code>10.0.0.210:5514</code> (UDP/TCP)</td>
+<td style="text-align: left;">Cilium LoadBalancer (<code>lan-pool</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Elastic Agent (Windows AD)</strong></td>
+<td style="text-align: left;">SIEM / Identity</td>
+<td style="text-align: left;"><code>vms</code> (<code>dc01</code>, <code>win11</code>, <code>pbirs01</code>)</td>
+<td style="text-align: left;">Native Windows Service (GPO)</td>
+<td style="text-align: left;"><code>fleet.lambertlab.us</code> / LDAPS <code>:636</code></td>
+<td style="text-align: left;">Windows Host Service</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Elastic AutoOps</strong></td>
+<td style="text-align: left;">Observability</td>
+<td style="text-align: left;"><code>autoops-agents</code></td>
+<td style="text-align: left;">ArgoCD Manifest (Wave 9)</td>
+<td style="text-align: left;">Elastic Cloud AutoOps</td>
+<td style="text-align: left;">Ephemeral Agent</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tailscale Subnet Router</strong></td>
+<td style="text-align: left;">Infrastructure</td>
+<td style="text-align: left;"><code>optiplex</code> (Host)</td>
+<td style="text-align: left;">Ansible / Host Daemon</td>
+<td style="text-align: left;"><code>*.lambertlab.us</code> Mesh</td>
+<td style="text-align: left;">Host System</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tdarr (Transcoder)</strong></td>
+<td style="text-align: left;">Media</td>
+<td style="text-align: left;"><code>workstation</code> (Docker)</td>
+<td style="text-align: left;">Terraform Docker</td>
+<td style="text-align: left;"><code>tdarr.lambertlab.us</code></td>
+<td style="text-align: left;">14TB TerraMaster NFS Pool</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Beszel Hub &amp; Agents</strong></td>
@@ -1851,10 +1546,27 @@
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Chris Lambert
+    </div>
+  
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
       Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/ChrisLambert03/homelab" target="_blank" rel="noopener" title="LambertLab GitHub Repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
     </a>
   
 </div>
@@ -1872,7 +1584,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.instant", "search.highlight", "search.share", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.expand", "navigation.top", "navigation.instant", "search.highlight", "search.share", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.c21346df.min.js"></script>

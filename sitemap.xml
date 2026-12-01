@@ -57,51 +57,11 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://docs.lambertlab.us/runbooks/active-directory-siem-integration/</loc>
+         <loc>https://docs.lambertlab.us/reliability/disaster-recovery/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://docs.lambertlab.us/runbooks/bridge-watchdog/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://docs.lambertlab.us/runbooks/control-plane-node-retirement/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://docs.lambertlab.us/runbooks/disaster-recovery/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://docs.lambertlab.us/runbooks/elk-eck-migration/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://docs.lambertlab.us/runbooks/elk-ilm-maintenance/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://docs.lambertlab.us/runbooks/iscsi-flashing/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://docs.lambertlab.us/runbooks/kubeadm-control-plane-upgrade/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://docs.lambertlab.us/runbooks/kubeadm-migration/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://docs.lambertlab.us/runbooks/opnsense-elk-siem-integration/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://docs.lambertlab.us/runbooks/opnsense-iso-bootstrap/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://docs.lambertlab.us/runbooks/windows-vm-provisioning/</loc>
+         <loc>https://docs.lambertlab.us/reliability/platform-migrations/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
 </urlset>
