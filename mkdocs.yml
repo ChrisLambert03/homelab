@@ -29,6 +29,7 @@ theme:
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.sections
+    - navigation.indexes
     - navigation.expand
     - navigation.top
     - navigation.instant
@@ -36,7 +37,6 @@ theme:
     - search.share
     - search.suggest
     - content.code.copy
-    - content.action.edit
 
 markdown_extensions:
   - admonition
@@ -72,30 +72,28 @@ extra_css:
 nav:
   - Overview: index.md
   - Architecture:
-      - Hardware & Node Fleet: architecture/hardware.md
-      - Software-Defined L2 VPC & CoreDNS Fabric: architecture/networking.md
-      - Storage Hierarchy & SAN: architecture/storage.md
-      - Hybrid Identity & Entra ID: architecture/identity.md
-      - Apache Guacamole Gateway: architecture/guacamole.md
-      - KubeVirt & Virtualization: architecture/virtualization.md
-      - GitOps Engine & Sync Waves: architecture/gitops.md
-      - Security Information & Event Management (SIEM): architecture/logging.md
+      - Hardware & Quorum Topology: architecture/hardware.md
+      - GitOps & Infrastructure as Code: architecture/gitops.md
+      - Networking & Zero-Trust Ingress: architecture/networking.md
+      - Tiered Storage & SAN: architecture/storage.md
+      - Hybrid Identity & Endpoints: architecture/identity.md
+      - Virtualization (KubeVirt): architecture/virtualization.md
+      - Clientless Access (Guacamole): architecture/guacamole.md
+      - Observability, SIEM & EDR: architecture/logging.md
+  - Reliability & Case Studies:
+      - Disaster Recovery & Quorum: reliability/disaster-recovery.md
+      - Platform Migrations & Evolution: reliability/platform-migrations.md
   - Service Catalog:
-      - Overview & Master Matrix: catalog/index.md
+      - catalog/index.md
       - Core Infrastructure & Networking: catalog/infrastructure.md
       - Virtual Machines & Identity: catalog/workstations-vms.md
       - Media & Home Automation: catalog/media-automation.md
       - Security & Productivity Tools: catalog/security-tools.md
-  - Operational Runbooks:
-      - OPNsense KubeVirt ISO Bootstrap & State Recovery SOP: runbooks/opnsense-iso-bootstrap.md
-      - Windows 11 Workstation Provisioning & Sysprep Automation SOP: runbooks/windows-vm-provisioning.md
-      - Kubernetes HA Control Plane & Node Upgrade SOP: runbooks/kubeadm-control-plane-upgrade.md
-      - Control Plane Node Decommissioning & Retirement SOP: runbooks/control-plane-node-retirement.md
-      - Bridge Self-Healing Watchdog (Legacy): runbooks/bridge-watchdog.md
-      - Direct iSCSI Line-Rate Flashing: runbooks/iscsi-flashing.md
-      - Elastic Stack & Index Lifecycle Management (ILM): runbooks/elk-ilm-maintenance.md
-      - ECK Migration & AutoOps Runbook: runbooks/elk-eck-migration.md
-      - OPNsense Firewall & Unbound DNS SIEM Integration: runbooks/opnsense-elk-siem-integration.md
-      - Active Directory & Windows SIEM Integration: runbooks/active-directory-siem-integration.md
-      - Disaster Recovery & Quorum: runbooks/disaster-recovery.md
-      - K3s to Vanilla Kubeadm HA Migration SOP: runbooks/kubeadm-migration.md
+
+copyright: Copyright &copy; 2026 Chris Lambert
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/ChrisLambert03/homelab
+      name: LambertLab GitHub Repository

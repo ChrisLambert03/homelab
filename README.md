@@ -1,16 +1,16 @@
-# Homelab Automation Infrastructure
+# LambertLab Hybrid Cloud & Platform Infrastructure
 
 <div align="center">
 
 [![Documentation](https://img.shields.io/badge/Documentation-Live-526CFE?style=for-the-badge&logo=materialformkdocs&logoColor=white)](https://docs.lambertlab.us/)
-[![Kubernetes](https://img.shields.io/badge/Kubernetes-K3s_v1.36-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://kubernetes.io)
-[![KubeVirt](https://img.shields.io/badge/KubeVirt-Virtualization-purple?style=for-the-badge&logo=redhatopenshift&logoColor=white)](https://kubevirt.io)
+[![Homelab CI](https://img.shields.io/github/actions/workflow/status/ChrisLambert03/homelab/ci.yaml?branch=main&label=Homelab%20CI&style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/ChrisLambert03/homelab/actions/workflows/ci.yaml)
+[![Deploy Docs](https://img.shields.io/github/actions/workflow/status/ChrisLambert03/homelab/docs.yml?branch=main&label=Docs%20Build&style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/ChrisLambert03/homelab/actions/workflows/docs.yml)
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-kubeadm_v1.37-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://kubernetes.io)
 [![ArgoCD](https://img.shields.io/badge/ArgoCD-GitOps_HA-EF6036?style=for-the-badge&logo=argo&logoColor=white)](https://argoproj.github.io)
-[![OPNsense](https://img.shields.io/badge/OPNsense-Gateway-D94A38?style=for-the-badge&logo=opnsense&logoColor=white)](https://opnsense.org)
-[![Active Directory](https://img.shields.io/badge/Active_Directory-Windows_Server_2025-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://www.microsoft.com/windows-server)
-[![Entra ID](https://img.shields.io/badge/Entra_ID-OIDC_SSO-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://learn.microsoft.com/en-us/entra/identity/)
-[![Guacamole](https://img.shields.io/badge/Guacamole-Remote_Desktop-5382A1?style=for-the-badge&logo=apache&logoColor=white)](https://guacamole.apache.org)
-[![ELK Stack](https://img.shields.io/badge/ELK_Stack-Security_Information_%26_Event_Management-005571?style=for-the-badge&logo=elastic&logoColor=white)](https://www.elastic.co)
+[![Cilium](https://img.shields.io/badge/CNI-Cilium_eBPF-F8C517?style=for-the-badge&logo=cilium&logoColor=black)](https://cilium.io)
+[![KubeVirt](https://img.shields.io/badge/KubeVirt-v1.10-purple?style=for-the-badge&logo=redhatopenshift&logoColor=white)](https://kubevirt.io)
+[![Elastic Stack](https://img.shields.io/badge/Elastic_ECK-9.x_SIEM_%26_EDR-005571?style=for-the-badge&logo=elastic&logoColor=white)](https://www.elastic.co)
+[![Active Directory](https://img.shields.io/badge/Hybrid_Identity-AD_%2B_Entra_ID-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://learn.microsoft.com/en-us/entra/identity/)
 [![Terraform](https://img.shields.io/badge/Terraform-v1.x-blueviolet?style=for-the-badge&logo=terraform&logoColor=white)](https://www.terraform.io)
 [![Vault](https://img.shields.io/badge/Vault-Secured-000000?style=for-the-badge&logo=vault&logoColor=white)](https://www.vaultproject.io)
 
@@ -20,26 +20,26 @@
 
 ## ⚡ Overview
 
-A production-level hybrid infrastructure bridging bare-metal physical compute, cloud-native virtualization via **KubeVirt**, and dual-directory identity across **Active Directory** and **Microsoft Entra ID**. The environment is fully automated using **GitOps (ArgoCD HA)** and **Infrastructure as Code (Terraform)**, featuring zero-touch Windows 11 VM provisioning, line-rate iSCSI SAN storage, and clientless remote desktop access via **Apache Guacamole** directly bridged to a software-defined L2 VPC network fabric (Kube-OVN).
+**LambertLab** is a bare-metal production cloud and zero-trust hybrid infrastructure platform orchestrated declaratively with **10-Wave GitOps (ArgoCD HA)**, **Terraform**, and **Ansible**. It runs upstream **Kubernetes (`kubeadm v1.37`)**, virtualized **Windows Server 2025 / Windows 11 / OPNsense (`KubeVirt`)**, **Hybrid Identity (Active Directory + Microsoft Entra ID)**, and an **Elastic ECK Security Information & Event Management (SIEM) + EDR** pipeline on dedicated compute and SAN storage.
 
-Full architectural specifications, network topologies, storage design, service catalogs, and operational runbooks are published on the **[Homelab Documentation Site](https://docs.lambertlab.us/)**.
+Full architecture diagrams, design rationales, case studies, and service catalogs live on **[docs.lambertlab.us](https://docs.lambertlab.us/)**.
 
 ---
 
 ## 🛠️ Key Technical Highlights
 
-* **Automated VM Lifecycle & Sysprep Specialization**: KubeVirt runs virtualized core infrastructure (OPNsense firewall, Windows Server 2025 DC, and Windows 11 Enterprise). Reference VM templates are generalized with Microsoft Sysprep and paired with declarative `unattend.xml` answer files mounted via Kubernetes secrets for dynamic machine naming (`WIN-*`), automated regional bypass, least-privilege domain joins (`svc_domainjoin`), and direct line-rate iSCSI flashing via `qemu-img` (`libiscsi`). *(See [unattend.xml.example](kubernetes/vms/win11/unattend.xml.example) for the answer file).*
-* **Active Directory CoreDNS Conditional Forwarding**: Engineered cluster-wide domain resolution routing `*.ad.lambertlab.us` from Kubernetes workloads directly to the Domain Controller (`10.10.0.10`). Supported by a secondary Multus interface attaching CoreDNS into the Kube-OVN overlay (`ovn-ad-vpc`), cluster pods dynamically resolve domain-joined VMs (`win11.ad.lambertlab.us`) and services with sub-millisecond latency and zero OPNsense NAT port-forwards.
-* **High-Availability GitOps & IaC Engine**: Multi-replica ArgoCD (HA) with Redis Sentinel and controller sharding reconciles cluster state with strict default-deny RBAC across deterministic sync waves. Terraform drives Cloudflare DNS, Tailscale mesh devices, Docker host workloads, and Active Directory objects.
-* **Hybrid Identity & Clientless Remote Access**: Bidirectional identity federation between on-premises Active Directory (`ad.lambertlab.us`) and Microsoft Entra ID using Entra Cloud Sync under a gMSA. Clientless HTML5 remote desktop gateway (Apache Guacamole) integrates Entra ID OIDC SSO with Active Directory LDAPS (`dc01.ad.lambertlab.us`) and native Multus secondary pod networking into Kube-OVN for wire-speed VM access.
-* **Software-Defined Networking & Storage**: Cluster-wide Software-Defined Networking (SDN) overlay (`ovn-ad-vpc` via Kube-OVN) delivers Geneve UDP encapsulated Layer 2 VM connectivity across physical nodes without physical switch VLAN trunking or Wi-Fi multicast drop issues, backed by a TerraMaster SAN (F4-425 Plus) delivering dedicated iSCSI block LUNs and NFS pools alongside distributed Longhorn storage.
-* **Security Information and Event Management (SIEM) & Telemetry (ELK Stack)**: A production-level observability and security operations pipeline hosted on `workstation` high-speed NVMe storage (Elasticsearch 8.x, Logstash, Kibana). Aggregates cluster-wide Kubernetes pod logs, cross-node Docker container logs via GELF over Tailscale, Windows Security Event logs (Active Directory Kerberos/NTLM authentication, privilege escalation, logon tracking), and OPNsense firewall packet drops for unified threat detection with single-node Index Lifecycle Management (ILM) retention policies.
+* **High-Availability Control Plane & GPU Compute**: Upstream `kubeadm` 3-node stacked `etcd` HA quorum (`kube-vip` failover) paired with a dual-socket ECC compute node (`workstation`, RTX A4500 GPU) for VMs, SIEM indexing, and hardware transcoding.
+* **10-Wave GitOps & Full-Stack IaC**: ArgoCD HA reconciles 40+ workloads across deterministic Sync Waves (`0–9`), backed by HashiCorp Vault + External Secrets Operator, Terraform (Cloudflare DNS, AD DS, Docker), Ansible, and automated PR CI gates (`kubeconform`, `yamllint`, `ansible-lint`, `terraform`, `mkdocs --strict`).
+* **Cilium eBPF & Kube-OVN SDN**: `kube-proxy`-less Cilium eBPF primary CNI with native L2 LoadBalancer VIPs and Default-Deny `NetworkPolicies`, layered with Kube-OVN Geneve L2 VPCs over Multus and CoreDNS split-horizon / conditional AD DNS forwarding.
+* **Hybrid Identity & Endpoint Governance**: Bidirectional federation between on-premises Windows Server 2025 Active Directory (`dc01`) and Microsoft Entra ID via Entra Cloud Sync (Password Hash Sync), native Kubernetes API Entra RBAC, GPO-enforced BitLocker vTPM encryption, Windows LAPS, AD CS auto-enrollment, and clientless HTML5 access via Apache Guacamole (OIDC + LDAPS).
+* **KubeVirt Virtualization & Tiered Storage**: Declarative VMs (`dc01`, `opnsense`, `win11`, `pbirs01`) paired with automated Sysprep provisioning, backed by raw TerraMaster SAN iSCSI LUNs, distributed Longhorn CSI (`Retain` policies), bulk NFSv4 pools, and node-pinned NVMe.
+* **Centralized SIEM & Endpoint Detection (Elastic ECK 9.x)**: Kubernetes-orchestrated Elasticsearch, Kibana, Logstash, Elastic Fleet, Elastic Defend kernel EDR, and AutoOps Cloud Connect—correlating OPNsense firewall/DNS logs, AD security telemetry, container logs, and host metrics.
 
 ---
 
-## 🖥️ Topology & Technical Architecture
+## 🖥️ Cluster Architecture at a Glance
 
-The cluster is anchored by a high-availability 3-node K3s control plane (**`lenovo`**, **`optiplex`**, **`opti74`**) running an embedded `etcd` Raft quorum for seamless master failover and zero-downtime operations. A dedicated bare-metal GPU worker (**`workstation`**) powers compute-heavy containerized workloads, hardware transcoding (NVIDIA RTX A4500 20GB VRAM), and hosts the centralized **ELK Security Information and Event Management (SIEM) stack** (Elasticsearch, Logstash, Kibana) on local high-speed NVMe storage for rapid Kubernetes pod and container log aggregation, infrastructure telemetry, and security indexing. Perimeter routing and firewall policies are handled by a virtualized **OPNsense** instance on KubeVirt, operating as the default gateway (`10.10.0.1`) on the in-cluster Kube-OVN Geneve overlay network (`10.10.0.0/24`) connecting the virtual machines (**DC01** Domain Controller pinned to static IP `10.10.0.10`, **`win11`** workstations via dynamic DHCP). CoreDNS attaches directly to the VPC via a secondary Multus interface, enabling transparent cluster-wide Active Directory hostname resolution. Storage is centralized on a **TerraMaster F4-425 Plus SAN**, supplying dedicated raw iSCSI block LUNs for low-latency VM root disks and database state alongside a 14TB NFS pool for bulk data, complemented by distributed **Longhorn** block storage across nodes. External ingress is secured via a **Tailscale** direct mesh and **Cloudflare** round-robin DNS, routing client traffic directly into **Traefik** while preserving client source IPs.
+A **3-node HA control plane** (`optiplex`, `opti74`, `opti76`) runs stacked `etcd` and API services behind a floating `kube-vip` endpoint, scheduling heavy SIEM, GPU, and **KubeVirt** workloads onto a 128 GB ECC **`workstation`** node. Virtual machines connect to an isolated **`ovn-ad-vpc`** (`10.10.0.0/24`) Geneve L2 overlay routed by a virtualized **OPNsense** firewall (`10.10.0.1`), with **Active Directory (`dc01`)** providing identity, DNS, and internal AD CS certificates across domain-joined Windows workloads and Kubernetes pods. Remote access terminates cleanly over **Tailscale WireGuard** and **Cloudflare DNS** into **Traefik** edge ingress with two-tier IP allowlists and wildcard TLS.
 
 ---
 
@@ -47,39 +47,31 @@ The cluster is anchored by a high-availability 3-node K3s control plane (**`leno
 
 ```text
 .
-├── kubernetes/                  # GitOps Domain-Driven Manifests & Helm Charts
-│   ├── apps/                    # ArgoCD Root App & App-of-Apps Sync Waves (1–5)
-│   ├── config/                  # Cluster Configuration (Traefik Middlewares, CoreDNS, Certs)
-│   ├── gaming/                  # Dedicated Game Servers (Palworld, RetroArch)
-│   ├── infrastructure/          # Core Operators, Storage (Longhorn/NAS), Kube-OVN & Guacamole
-│   ├── media/                   # Media Automation Suite (Jellyfin, *Arrs, Tdarr)
-│   ├── observability/           # SIEM Agents, Telemetry & Dashboards (Elastic Agent, Homarr, Ntfy)
-│   ├── security/                # HashiCorp Vault & Secret Orchestration
-│   └── vms/                     # KubeVirt Definitions (OPNsense, DC01, Win11 Sysprep)
-├── terraform/                   # Declarative Infrastructure as Code
-│   ├── active_directory/        # Active Directory Module (OUs, Groups, Users, Service Accounts)
-│   ├── cloudflare.tf            # Cloudflare DNS Automation
-│   ├── main.tf                  # Multi-Node Docker Engine & AD Module Orchestrator
-│   ├── tailscale.tf             # Tailscale Mesh Ingress Configuration
-│   └── vault.tf                 # HashiCorp Vault Secret Orchestration
-├── docker/                      # Standalone Host Engine Stacks (Lenovo, Optiplex, Workstation)
-│   └── workstation/elk-stack.tf # Docker ELK Stack, Logstash Pipelines & ILM Policies
-├── ansible/                     # Host Configuration Playbooks & Hardware Tuning
-└── docs/                        # Material for MkDocs Architecture, Runbooks & Catalog
+├── kubernetes/                  # GitOps Manifests, Kustomizations & Helm Values (Waves 0–9)
+│   ├── apps/                    # ArgoCD Root App, AppProjects & App-of-Apps Waves 0–9
+│   ├── config/                  # Cluster Configs (Traefik Middlewares, CoreDNS, Vault/ESO)
+│   ├── gaming/                  # Dedicated Game Servers (Palworld)
+│   ├── infrastructure/          # Cilium, Kube-OVN, Multus, Longhorn, KubeVirt, Guacamole, Traefik
+│   ├── media/                   # Media Pipeline (Jellyfin NVENC, Sonarr, Radarr, Prowlarr)
+│   ├── network-policies/        # Centralized Default-Deny Cilium NetworkPolicies
+│   ├── observability/           # ECK Elastic Stack (ES, Kibana, Logstash, Fleet, AutoOps), Homarr, Ntfy
+│   ├── security/                # HashiCorp Vault & OAuth2-Proxy ForwardAuth
+│   └── vms/                     # KubeVirt Guests (DC01, OPNsense, Win11, PBIRS01) & SQL Server
+├── terraform/                   # Declarative IaC (Active Directory, Cloudflare DNS, Docker, Vault)
+├── ansible/                     # Bare-Metal Host Prep, iSCSI Timers, Multipath & NIC Offload Tuning
+├── docker/                      # Standalone Docker Stacks on Dedicated Hosts
+├── schemas/                     # Version-Pinned Cluster CRD Schemas for kubeconform CI
+├── .github/workflows/           # CI Verification & GitHub Pages Deployment Pipelines
+└── docs/                        # Portfolio Docs Portal (docs.lambertlab.us)
 ```
 
 ---
 
-## 🎯 Active Focus
+## 🎯 Platform Status & Engineering Roadmap
 
-- [ ] **Zero-Trust ForwardAuth**: Integrate Traefik ForwardAuth with Microsoft Entra ID for centralized SSO and MFA across internal services.
-- [ ] **Security Information and Event Management (SIEM) & Centralized Log Analytics (ELK Stack)**:
-  - Aggregate and index Kubernetes pod logs across all cluster namespaces and host container logs via Docker GELF over Tailscale into Logstash.
-  - Stream Windows Security Event logs (Event IDs: 4624 logon, 4625 failed auth, 4672 admin privileges) from DC01 and Win11 via Winlogbeat.
-  - Forward OPNsense firewall state tables and packet drop telemetry via syslog to Logstash for real-time threat analysis and geo-tagging.
-  - Implement automated hot-warm-cold Index Lifecycle Management (ILM) retention policies and build unified Kibana security monitoring dashboards.
-- [ ] **Documentation as Code & Architectural Transparency**:
-  - Deploy a centralized, searchable documentation portal using **Material for MkDocs** covering disaster recovery runbooks, physical hardware topology, and storage tiers.
-  - Automate parameter documentation for Helm chart releases (`values.yaml`) using **`helm-docs`** in CI to eliminate configuration drift.
-  - Implement programmatic architecture and network diagrams using **`diagrams` (Python as Code)** to keep topology graphics continuously synchronized with cluster state.
-  - Generate an automated inventory and service catalog covering all 30+ ArgoCD workloads and KubeVirt virtual machines.
+- [x] **Centralized SIEM, EDR & Elastic Fleet Telemetry:** ECK 9.x stack on NVMe with single-node ILM (`GREEN`), OPNsense firewall/Unbound DNS ingestion, AD Entity Analytics (`dc01`), Elastic Defend kernel EDR (`win11`), and Elastic AutoOps Cloud Connect.
+- [x] **Zero-Trust Ingress & Hybrid Identity:** Traefik two-tier IP ACLs, OAuth2-Proxy (`ForwardAuth`), Entra ID OIDC RBAC for Kubernetes, Windows LAPS, AD CS auto-enrollment, and vTPM BitLocker.
+- [x] **High-Availability Control Plane & SDN Evolution:** Migrated cleanly from K3s/VXLAN/Docker-ELK to upstream `kubeadm v1.37` HA, Cilium `kube-proxy`-less eBPF, and Kube-OVN Geneve VPCs.
+- [ ] **Kernel eBPF Runtime Threat Detection:** Deploy Cilium Tetragon DaemonSet to stream syscall & process-escape telemetry into Elastic SIEM.
+- [ ] **Automated Cluster DR Orchestration:** Add Velero + S3-compatible object storage for scheduled manifest/CSI backup drills and HA OPNsense (`CARP` + `pfsync`).
+- [ ] **Policy Guardrails & GPU Telemetry:** Introduce Kyverno admission policies, Trivy continuous CVE scanning, and NVIDIA DCGM exporter metrics.
