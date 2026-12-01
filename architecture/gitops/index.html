@@ -1343,7 +1343,11 @@
 <h3 id="terraform-ansible-provisioning">Terraform &amp; Ansible Provisioning</h3>
 <ul>
 <li><strong>Terraform (<code>terraform/</code>):</strong> Declaratively manages <strong>Cloudflare</strong> edge DNS records, <strong>Active Directory</strong> OUs/security groups/service accounts over WinRM, and auxiliary <strong>Docker</strong> workloads with secrets injected from <strong>HashiCorp Vault</strong>.</li>
-<li><strong>Ansible (<code>ansible/</code>):</strong> Automates idempotent bare-metal host readiness across cluster nodes (iSCSI initiator timeouts, storage multipath safety, NIC hardware offload tuning, and system patching).</li>
+<li><strong>Ansible (<code>ansible/</code>):</strong> Automates idempotent bare-metal host readiness and day-2 configuration across cluster and management nodes:</li>
+<li><strong>Storage &amp; SAN Readiness:</strong> Configures <code>open-iscsi</code> initiator resilience timers and <code>multipathd</code> blacklists for Longhorn and SAN LUN stability.</li>
+<li><strong>Kernel Driver &amp; Host Networking:</strong> Applies deterministic <code>ethtool</code> offload fixes for Intel I219-LM (<code>e1000e</code>) NICs, host bridge/routing alignment, and static IP configuration.</li>
+<li><strong>Docker PKI &amp; Centralized Logging:</strong> Generates and deploys mutual TLS daemon certificates and configures cross-node Docker GELF log shipping over Tailscale to Logstash.</li>
+<li><strong>Fleet Maintenance:</strong> Executes coordinated OS patching and administrative CLI/runtime tooling updates across Linux hosts.</li>
 </ul>
 <h3 id="automated-drift-pre-merge-validation">Automated Drift &amp; Pre-Merge Validation</h3>
 <ul>
@@ -1371,90 +1375,28 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     </svg>
 </button>
     </nav>
-    <pre class="mermaid"><code>graph TD
-    Root["root-apps Application&lt;br/&gt;(App-of-Apps Pattern)"]
-
-    subgraph W0["Sync Wave 0: Bootstrap Scaffolding &amp; Credentials"]
-        Wave0["AppProjects &amp; cluster-base"]
-        P["AppProjects Scaffolding"]
-        CB["cluster-base (Secrets &amp; Admin RBAC)"]
+    <pre class="mermaid"><code>flowchart TB
+    subgraph Row1["Waves 0–3: Bootstrap, CNI &amp; Storage (Left → Right)"]
+        direction LR
+        Root["root-apps&lt;br/&gt;(App-of-Apps)"] --&gt; W0["Wave 0: Bootstrap&lt;br/&gt;AppProjects &amp; cluster-base&lt;br/&gt;(Secrets, Entra RBAC)"]
+        W0 --&gt; W1["Wave 1: Primary CNI&lt;br/&gt;Cilium eBPF &amp;&lt;br/&gt;NetworkPolicies"]
+        W1 --&gt; W2["Wave 2: Meta-CNI &amp; Ops&lt;br/&gt;Multus, Cilium L2 Pools,&lt;br/&gt;Metrics &amp; etcd-defrag"]
+        W2 --&gt; W3["Wave 3: SDN &amp; Storage&lt;br/&gt;Kube-OVN, Longhorn CSI,&lt;br/&gt;Local Path &amp; Media PVs"]
     end
 
-    subgraph W1["Sync Wave 1: Primary CNI Fabric"]
-        Wave1["Cilium &amp; Policies"]
-        Cilium["Cilium eBPF CNI"]
-        NetPol["Network Policies"]
+    subgraph Row2["Waves 4–6: VPCs, Core Operators &amp; Runtimes (Right → Left)"]
+        direction RL
+        W4["Wave 4: VPCs &amp; DNS&lt;br/&gt;ovn-ad-vpc &amp;&lt;br/&gt;Dual-Homed CoreDNS"] --&gt; W5["Wave 5: Core Operators&lt;br/&gt;Traefik, Cert-Manager, Vault,&lt;br/&gt;ESO, KubeVirt, GPU &amp; ECK"]
+        W5 --&gt; W6["Wave 6: Configs &amp; Stores&lt;br/&gt;TLSStore, vault-backend,&lt;br/&gt;Elasticsearch &amp; OAuth2-Proxy"]
     end
 
-    subgraph W2["Sync Wave 2: Secondary CNI, Metrics &amp; Quorum"]
-        Wave2["Multus, Metrics &amp; etcd"]
-        Multus["Multus Meta-CNI"]
-        CiliumCfg["cilium-config (L2 Pools)"]
-        Metrics["Metrics Server &amp; etcd-defrag"]
+    subgraph Row3["Waves 7–9: Platforms, VMs &amp; Telemetry (Left → Right)"]
+        direction LR
+        W7["Wave 7: Control &amp; UIs&lt;br/&gt;ArgoCD HA, Guacamole,&lt;br/&gt;KubeVirt Mgr, Kibana &amp; Fleet"] --&gt; W8["Wave 8: VMs &amp; Workloads&lt;br/&gt;DC01, Win11, OPNsense, SQL/BI,&lt;br/&gt;Media Stack, Homarr &amp; Palworld"]
+        W8 --&gt; W9["Wave 9: Day-2 Telemetry&lt;br/&gt;Elastic Agent DaemonSet &amp;&lt;br/&gt;Elastic AutoOps Cloud"]
     end
 
-    subgraph W3["Sync Wave 3: SDN Engine &amp; Storage"]
-        Wave3["Overlay SDN &amp; PVs"]
-        KubeOVN["Kube-OVN Engine"]
-        LocalPath["Local Path Provisioner"]
-        Longhorn["Longhorn Storage"]
-        MediaStorage["Media Storage PVs"]
-    end
-
-    subgraph W4["Sync Wave 4: SDN Networks &amp; Dual-Homed DNS"]
-        Wave4["VPCs &amp; CoreDNS"]
-        OVNNet["kube-ovn-networks (ovn-ad-vpc)"]
-        CoreDNS["coredns (AD Forwarder &amp; Multus Patch)"]
-    end
-
-    subgraph W5["Sync Wave 5: Ingress &amp; Compute Operators"]
-        Wave5["Foundational Operators"]
-        Traefik["Traefik Ingress DaemonSet"]
-        CertMgr["Cert-Manager Operator"]
-        ESO["External Secrets Operator"]
-        Vault["HashiCorp Vault"]
-        KubeVirt["KubeVirt &amp; CDI Operators"]
-        GPU["NVIDIA GPU Operator"]
-        ECK["ECK Operator"]
-    end
-
-    subgraph W6["Sync Wave 6: Ingress Config, Certs &amp; Runtimes"]
-        Wave6["Runtimes &amp; Configs"]
-        TraefikCfg["traefik-config (Middlewares &amp; TLSStore)"]
-        CertMgrCfg["cert-manager-config (Issuer &amp; Wildcard)"]
-        ESOCfg["external-secrets-config (vault-backend)"]
-        KubeVirtCfg["KubeVirt &amp; CDI Configs"]
-        ES["Elasticsearch Cluster"]
-        OAuth2Proxy["OAuth2-Proxy"]
-    end
-
-    subgraph W7["Sync Wave 7: Management Platforms &amp; Observability"]
-        Wave7["Platform Gateways"]
-        ArgoHA["ArgoCD HA &amp; Ingress"]
-        KVMgr["KubeVirt Manager"]
-        ExtSvc["External Services"]
-        Guac["Apache Guacamole (ovn-ad-vpc)"]
-        Kibana["Kibana &amp; Logstash"]
-        Fleet["Fleet Server"]
-    end
-
-    subgraph W8["Sync Wave 8: Workloads, VMs &amp; Consumer Apps"]
-        Wave8["Workloads &amp; Guests"]
-        DC01VM["DC01 Active Directory"]
-        Win11VM["Win11 Workstation"]
-        OPNsenseVM["OPNsense Firewall"]
-        DataVMs["SQL Server &amp; Power BI RS"]
-        Workloads["Media Stack, Homarr, Ntfy, Palworld"]
-    end
-
-    subgraph W9["Sync Wave 9: Host Telemetry &amp; Day-2 Operations"]
-        Wave9["Host Telemetry"]
-        ElasticAgent["Elastic Agent DaemonSet"]
-        AutoOps["Elastic AutoOps Cloud Connect"]
-    end
-
-    Root --&gt; W0
-    W0 --&gt; W1 --&gt; W2 --&gt; W3 --&gt; W4 --&gt; W5 --&gt; W6 --&gt; W7 --&gt; W8 --&gt; W9</code></pre> 
+    Row1 --&gt; Row2 --&gt; Row3</code></pre> 
     
 </div>
 
