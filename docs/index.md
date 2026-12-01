@@ -6,7 +6,7 @@
 ![GitOps](https://img.shields.io/badge/GitOps-ArgoCD_HA-EF6036?logo=argo&logoColor=white)
 ![Cilium](https://img.shields.io/badge/CNI-Cilium_eBPF-F8C517?logo=cilium&logoColor=black)
 
-Welcome to **LambertLab**—a self-hosted, bare-metal production cloud and **Zero-Trust enterprise infrastructure portfolio** orchestrated declaratively through **10-Wave GitOps**, **Kubernetes High Availability**, **Software-Defined Networking**, and **Full-Stack Security Telemetry**.
+Welcome to **LambertLab**, a self-hosted, bare-metal production cloud and **Zero-Trust enterprise infrastructure portfolio** orchestrated declaratively through **10-Wave GitOps**, **Kubernetes High Availability**, **Software-Defined Networking**, and **Full-Stack Security Telemetry**.
 
 ---
 
@@ -15,7 +15,7 @@ Welcome to **LambertLab**—a self-hosted, bare-metal production cloud and **Zer
 | Engineering Domain | Core Stack & Architecture | Key Outcome |
 | :--- | :--- | :--- |
 | **Control Plane & Compute** | 4-Node Bare-Metal Cluster · Upstream `kubeadm` (`v1.37`) · 3-Node Stacked `etcd` · `kube-vip` · NVIDIA RTX A4500 GPU | Single-node failure resilience with isolated dual-socket ECC compute for SIEM & VMs |
-| **GitOps & Automation** | ArgoCD HA · 10-Wave App-of-Apps (`40+` Apps) · Terraform · Ansible · Vault + ESO · `kubeconform` CI | 100% declarative cluster, DNS, directory, and bare-metal state with zero plaintext secrets in Git |
+| **GitOps & Infrastructure as Code (IaC)** | ArgoCD HA (40+ Apps, 10 Waves) · Terraform (Cloudflare DNS, Active Directory, Docker) · Ansible (Bare-Metal Nodes) · Vault + ESO · `kubeconform` CI | 100% declarative Kubernetes, cloud DNS, directory, and bare-metal host state with zero plaintext secrets in Git |
 | **Networking & Zero-Trust** | Cilium eBPF (`kube-proxy`-less + L2 LB) · Kube-OVN Geneve L2 VPC · Multus · CoreDNS Split-Horizon · Traefik · Tailscale | O(1) eBPF kernel service routing, Default-Deny microsegmentation, isolated Geneve L2 VM VPCs with embedded IPAM/DHCP, and two-tier IP + SSO ingress |
 | **Hybrid Identity (Active Directory / Entra ID)** | Windows Server 2025 Active Directory · Microsoft Entra Cloud Sync · AD CS PKI · Native K8s OIDC RBAC · GPO (BitLocker vTPM + LAPS) | Hybrid cloud/on-prem SSO & directory sync, instant token-expiry RBAC revocation, and automated GPO endpoint hardening |
 | **Virtualization & Storage** | KubeVirt (`v1.10`) · OVMF Secure Boot + vTPM 2.0 · TerraMaster SAN iSCSI · Longhorn CSI · NFSv4 | Side-by-side Windows/OPNsense VMs & containers sharing unified Kubernetes scheduling & retention guarantees |
