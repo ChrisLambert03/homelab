@@ -21,7 +21,7 @@ This section details the foundational control plane components, software-defined
 
 ### 2. Traefik Edge Ingress Controller
 * **Namespace:** `kube-system`
-* **Version:** Helm `42.3.0`
+* **Version:** Helm `43.0.0`
 * **Sync Waves:** `Wave 5` (DaemonSet Controller), `Wave 6` (Middlewares & TLSStore)
 * **Endpoints:** Ports 80 (HTTP redirect), 443 (HTTPS termination)
 * **Architectural Role:** Cluster edge reverse proxy terminating external client TLS and enforcing security middlewares.
@@ -46,7 +46,7 @@ This section details the foundational control plane components, software-defined
 
 ### 4. Kube-OVN Software-Defined L2 VPC (`ovn-ad-vpc`)
 * **Namespace:** `kube-system` (Engine) & `vms` (Networks)
-* **Version:** Helm `v1.16.17` (Secondary CNI)
+* **Version:** Helm `v1.17.2` (Secondary CNI)
 * **Sync Waves:** `Wave 3` (Operator & Engine), `Wave 4` (Subnets & NADs)
 * **Architectural Role:** Software-Defined Networking (SDN) overlay providing isolated Layer 2 VPCs, embedded IPAM, and Geneve UDP encapsulation.
 * **Key Configuration:**
@@ -119,7 +119,7 @@ This section details the foundational control plane components, software-defined
 
 ### 10. KubeVirt Operator & Containerized Data Importer (CDI)
 * **Namespaces:** `kubevirt`, `cdi`
-* **Versions:** KubeVirt `v1.9.0`, CDI `v1.66.1`
+* **Versions:** KubeVirt `v1.10.0`, CDI `v1.66.1`
 * **Sync Wave:** Decoupled into `Wave 5` (Operators & CRDs) and `Wave 6` (Runtime Config & Ingress)
 * **Ingress Endpoint:** `https://cdi.lambertlab.us` (CDI uploadproxy)
 * **Architectural Role:** Bare-metal virtualization management and virtual disk ingestion engine.
@@ -169,7 +169,7 @@ This section details the foundational control plane components, software-defined
 
 ### 14. Cilium eBPF CNI & L2 Announcement
 * **Namespace:** `kube-system`
-* **Version:** Helm `1.20.4`
+* **Version:** Helm `1.20.5`
 * **Sync Waves:** `Wave 1` (eBPF CNI & IPAM), `Wave 2` (`cilium-config` L2 pools & announcement policies)
 * **Architectural Role:** Primary cluster CNI providing eBPF kube-proxy replacement, pod IPAM, network policies, and Layer 2 service load balancing.
 * **Key Configuration:**

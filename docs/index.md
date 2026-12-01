@@ -36,7 +36,7 @@ The cluster topology is engineered around clean, modular infrastructure layers:
     - **Subnet IPAM Quirk Mitigation:** Subnet manifest declares a dummy gateway (`10.10.0.254`), preventing Kube-OVN's mutating webhook from reserving and excluding `10.10.0.1`, allowing the virtualized OPNsense firewall to claim the `.1` gateway IP.
 
 === "Virtualization (KubeVirt)"
-    - **Bare-Metal Virtualization:** High-performance Windows Server 2025 and Windows 11 Enterprise LTSC virtual machines managed natively alongside containerized microservices via KubeVirt v1.9.0.
+    - **Bare-Metal Virtualization:** High-performance Windows Server 2025 and Windows 11 Enterprise LTSC virtual machines managed natively alongside containerized microservices via KubeVirt v1.10.0.
     - **Hardware-Enforced Security:** OVMF UEFI Secure Boot paired with persistent virtual TPM 2.0 (`swtpm`) state volumes backed by Longhorn.
     - **Direct Line-Rate iSCSI Flashing:** Template images are converted directly from compressed QCOW2 into raw iSCSI block LUNs via `qemu-img convert` (`libiscsi`), completely bypassing HTTP ingress proxy idle timeouts and Longhorn 64GB scratch volume overhead.
     - **Automated Sysprep Specialization:** Dynamic `WIN-*` machine naming, zero-touch OOBE regional bypass, and least-privilege domain join automation via declarative `unattend.xml` answer files.

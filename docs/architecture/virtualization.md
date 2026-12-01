@@ -1,6 +1,6 @@
 # Cloud-Native Virtualization Architecture (KubeVirt)
 
-The **LambertLab** virtualization architecture leverages **KubeVirt v1.9.0** and the **Containerized Data Importer (CDI v1.66.0)** to converge traditional monolithic operating systems (Windows Server 2025, Windows 11 Enterprise, FreeBSD/OPNsense) and cloud-native container workloads into a **single, unified declarative control plane**.
+The **LambertLab** virtualization architecture leverages **KubeVirt v1.10.0** and the **Containerized Data Importer (CDI v1.66.1)** to converge traditional monolithic operating systems (Windows Server 2025, Windows 11 Enterprise, FreeBSD/OPNsense) and cloud-native container workloads into a **single, unified declarative control plane**.
 
 ---
 
