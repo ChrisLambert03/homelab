@@ -71,4 +71,13 @@ resource "ad_group" "gpo_bitlocker_workstations" {
   description      = "Security group for BitLocker AD backup GPO targeting on workstations"
 }
 
+resource "ad_group" "gpo_elastic_agent_workstations" {
+  name             = "GPO-Elastic-Agent-Workstations"
+  sam_account_name = "GPO-Elastic-Agent-Workstations"
+  scope            = "global"
+  category         = "security"
+  container        = ad_ou.groups.dn
+  description      = "Security group for Elastic Agent enrollment and hardening GPO targeting on workstations"
+}
+
 

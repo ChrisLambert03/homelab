@@ -194,7 +194,7 @@ Elastic Agent configurations are managed centrally in Kibana via Fleet Agent Pol
 | :--- | :--- | :--- | :--- |
 | **`Elastic Agent on ECK Policy`** | 4-Node Kubernetes Cluster (`optiplex`, `opti74`, `opti76`, `workstation`) | • **`pfsense`**: Port `5514` UDP syslog input<br>• **`system`**: Host OS logs (`auth`, `syslog`) & metrics<br>• **`kubernetes`**: Pod container logs & `kube-state-metrics` | `elasticsearch` (In-Cluster ECK mTLS) |
 | **`Windows - Active Directory Domain Controller Policy`** | `dc01` (Windows Server 2025 Datacenter - `10.10.0.10`) | • **`windows`**: Event logs (`Security`, `System`, `Application`)<br>• **`system`**: Windows system performance metrics<br>• **`entityanalytics_ad`**: LDAPS entity sync via `svc_elastic` | `elasticsearch` (Traefik Ingress HTTPS) |
-| **`Windows - Workstation Policy`** | `win11-01` (Windows 11 Pro Desktop) | • **`endpoint` (Elastic Defend)**: Kernel EDR telemetry, malware prevention, SIEM process trees<br>• **`windows`**: Event logs (`Security`, `System`, `PowerShell Operational`, `Defender`, `AppLocker`)<br>• **`system`**: Host performance & resource metrics | `elasticsearch` (Traefik Ingress HTTPS) |
+| **`Windows - Workstation Policy`** | `win11-01` (Windows 11 Pro Desktop), `pbirs01` (Windows Server 2025, enrolled via AD GPO) | • **`endpoint` (Elastic Defend)**: Kernel EDR telemetry, malware prevention, SIEM process trees<br>• **`windows`**: Event logs (`Security`, `System`, `PowerShell Operational`, `Defender`, `AppLocker`)<br>• **`system`**: Host performance & resource metrics | `elasticsearch` (Traefik Ingress HTTPS) |
 
 ---
 
