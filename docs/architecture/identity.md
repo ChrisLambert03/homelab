@@ -1,6 +1,6 @@
-# Hybrid Identity Architecture & Active Directory Federation
+# Hybrid Identity & Zero-Trust Endpoint Architecture
 
-The **LambertLab** identity architecture unifies on-premises Windows Active Directory Domain Services with **Microsoft Entra ID** (formerly Azure AD), providing a zero-trust dual-directory security model with centralized Role-Based Access Control (RBAC).
+**LambertLab** implements an enterprise hybrid identity model unifying on-premises **Windows Server 2025 Active Directory (AD DS)** with **Microsoft Entra ID** for cloud SSO, native Kubernetes API RBAC, and automated endpoint security posture.
 
 ---
 
@@ -15,143 +15,72 @@ graph TD
         BreakGlass["Break-Glass Global Admin<br/>Emergency Cloud Account"]
     end
 
-    subgraph DC01VM["Windows Server 2025 (dc01-ad.vms / 10.10.0.10)"]
+    subgraph DC01VM["Windows Server 2025 Domain Controller (dc01)"]
         ADDS["Active Directory Domain Services<br/>ad.lambertlab.us"]
-        CloudSync["Microsoft Entra Cloud Sync Agent<br/>gMSA: provAgentgMSA$"]
-        LDAPS["LDAPS Server :636<br/>ad-root-ca.crt"]
+        CloudSync["Microsoft Entra Cloud Sync<br/>Group Managed Service Account"]
+        LDAPS["LDAPS :636 & AD CS Internal PKI"]
         DNS["Active Directory DDNS :53"]
     end
 
-    subgraph IaC["Declarative Infrastructure as Code (Terraform)"]
-        TFModule["terraform/active_directory/ Module"]
-        SvcTF["svc_terraform Service Account"]
+    subgraph IaC["Declarative Identity as Code (Terraform)"]
+        TFModule["Terraform AD Module<br/>OUs, Groups, Vault-Backed Service Accounts"]
     end
 
-    TFModule -->|"WinRM Remote Management"| ADDS
-    ADDS -->|"Outbound HTTPS 443 / PHS HMAC-SHA256"| CloudSync
-    CloudSync -->|"Push Users & Groups"| EntraUsers
-    CloudSync -->|"Push Security Groups"| EntraGroups
-    OIDCApps -->|"Entra ID OIDC SSO"| EntraUsers
-    LDAPS -.->|"In-Cluster LDAPS Authentication"| OIDCApps
+    TFModule -->|"WinRM Management"| ADDS
+    ADDS -->|"Password Hash Sync (TLS)"| CloudSync
+    CloudSync -->|"Scoped OU Sync (< 2m latency)"| EntraUsers
+    CloudSync -->|"Scoped RBAC Groups"| EntraGroups
+    OIDCApps -->|"Entra ID OIDC SSO + MFA"| EntraUsers
+    LDAPS -.->|"In-Cluster LDAPS Auth & Entity Sync"| OIDCApps
 ```
 
 ---
 
-## 🏛️ Domain Architecture & Forest Design
+## 🏛️ Directory Design & Architectural Decisions
 
-| Parameter | Configuration Value | Architectural Rationale |
+| Design Element | Implementation | Architectural Rationale |
 | :--- | :--- | :--- |
-| **Active Directory Domain (FQDN)** | `ad.lambertlab.us` | Dedicated sub-domain isolating internal AD infrastructure from apex public DNS records. |
-| **NetBIOS Name** | `LAMBERTLAB` | Legacy compatibility for Windows 11 domain logins (`LAMBERTLAB\username`). |
-| **Primary Cloud Domain** | `lambertlab.us` | Custom domain verified via Cloudflare DNS TXT record. |
-| **Alternative UPN Suffix** | `lambertlab.us` | Configured on AD root domain so users log in seamlessly as `user@lambertlab.us`. |
-| **Domain Controller Hostname** | `dc01-ad.vms` | KubeVirt VM pinned to static IP `10.10.0.10` on software-defined `ovn-ad-vpc` (Kube-OVN). |
-| **Directory Functional Level** | Windows Server 2025 | Enables modern Kerberos cryptographic suites and enhanced gMSA policies. |
+| **Directory Topology** | Separate `ad.lambertlab.us` forest with `lambertlab.us` UPN suffix | Isolates internal AD DNS zones from public apex records while enabling seamless `user@lambertlab.us` cloud/on-prem sign-ins. |
+| **Cloud Sync Architecture** | Lightweight **Entra Cloud Sync Agent** (Group Managed Service Account) | Eliminates heavyweight legacy AD Connect VMs and local SQL databases; automatically rotates service credentials every 30 days with zero manual intervention. |
+| **Credential Synchronization** | Salted HMAC-SHA256 Password Hash Sync over TLS 1.3 | Delivers sub-2-minute cloud password sync without ever exposing cleartext credentials or requiring exposed on-prem federation endpoints. |
+| **Least-Privilege OU Scoping** | Explicit Cloud Sync scoping filters on Users & Security Groups | Prevents internal service accounts and infrastructure machine objects from synchronizing to the cloud tenant. |
+| **Identity as Code** | Declarative Terraform (`active_directory` module) + HashiCorp Vault | Version-controls OUs, security groups, users, and integration bind accounts with credentials sourced securely from Vault rather than plaintext HCL. |
 
 ---
 
-## 🔄 Microsoft Entra Cloud Sync & Password Hash Sync (PHS)
+## 🛡️ Dual-Identity Resilience (Break-Glass Pattern)
 
-Instead of running heavyweight legacy Azure AD Connect servers with local SQL Server Express databases, LambertLab deploys the lightweight **Microsoft Entra Cloud Sync Agent** directly on `dc01`:
-
-### 1. Group Managed Service Account (`gMSA`)
-The sync agent executes under a native Windows Group Managed Service Account (`provAgentgMSA$`):
-* **Zero-Touch Maintenance:** Active Directory automatically negotiates and rotates a 128-character cryptographically random password every 30 days.
-* **Service Principal Isolation:** Eliminates static plaintext service account credentials from registry hives or memory dumps.
-
-### 2. Password Hash Synchronization Security
-* Passwords never traverse the network in cleartext or standard NTLM format.
-* The Cloud Sync agent extracts the user's NTLM hash from the AD database (`ntds.dit`), salts it, and hashes it through **1,000 rounds of HMAC-SHA256** before transmitting it over TLS 1.3 to Microsoft Entra ID.
-* Synchronization latency is deterministic (< 2 minutes from on-prem password update to cloud availability).
-
-### 3. Scoping Filter Configuration
-To ensure tight security hygiene and prevent syncing unnecessary system accounts, the Cloud Sync configuration enforces explicit Organizational Unit (OU) scoping:
-
-```text
-OU=Users,OU=LambertLab,DC=ad,DC=lambertlab,DC=us
-OU=Security Groups,OU=LambertLab,DC=ad,DC=lambertlab,DC=us
-```
-
-> [!IMPORTANT]
-> Both the `Users` OU and `Security Groups` OU must be included in the Cloud Sync scoping filter. If security group memberships do not reflect in Entra ID, verify that the `Security Groups` OU is explicitly selected in the Entra admin center sync rules.
+To eliminate single points of administrative failure across hybrid cloud and on-premises infrastructure:
+1. **Cloud Break-Glass Administrator:** A dedicated, MFA-enforced cloud-only Global Administrator in Microsoft Entra ID preserves full cloud tenant recovery even if the on-premises hypervisor or domain controller is offline.
+2. **Unified Hybrid Operator Identity:** Daily engineering workflows synchronize seamlessly from AD DS to Entra ID, providing one auditable identity across Windows administration, OpenID Connect SSO applications, and the Kubernetes control plane.
 
 ---
 
-## 🛡️ The Dual Identity Principle
+## 🔐 Native Kubernetes API Entra ID RBAC
 
-To prevent total administrative lockout in the event of an on-premises virtualization or network outage:
-
-1. **Cloud Break-Glass Administrator (Dedicated Emergency Cloud Admin):**
-   - Pure cloud-only Global Administrator in Microsoft Entra ID.
-   - Independent of on-premises AD, LDAP, or local Kerberos.
-   - Enforced with FIDO2 / Authenticator MFA.
-2. **Daily Hybrid Administrator (`chris@lambertlab.us`):**
-   - Synchronized daily operational account (`LAMBERTLAB\chris`).
-   - Inherits on-premises Enterprise Admin and Domain Admin rights.
-   - Synchronized to Entra ID for unified SSO across ArgoCD, Guacamole, and future cloud services.
-
----
-
-## 📂 Declarative Organizational Unit (OU) Structure
-
-The on-premises directory structure is managed 100% declaratively via Terraform (`terraform/active_directory/` module) executing over WinRM:
-
-```text
-DC=ad,DC=lambertlab,DC=us
-└── OU=LambertLab
-    ├── OU=Admins               # Privileged administrative accounts
-    ├── OU=Servers              # Infrastructure servers, K8s nodes, and storage
-    ├── OU=Desktops             # Domain-joined virtual machines (win11) and client workstations
-    ├── OU=Users                # Standard human user accounts (chris)
-    ├── OU=Security Groups      # Centralized RBAC groups (OPNsense-Admins, Guacamole-Admins, GPO-Remote-Desktop-Users)
-    └── OU=Service Accounts     # Scoped integration identities (svc_terraform, svc_guacamole, svc_domainjoin)
-```
-
-### Dedicated Service Accounts
-* **`svc_terraform`:** Scoped service account utilized by the Terraform AD provider to manage directory objects with least privilege.
-* **`svc_guacamole`:** Dedicated read-only LDAP service account bound to `CN=svc_guacamole,OU=Service Accounts,...` for Guacamole user queries over LDAPS (Port 636).
-* **`svc_domainjoin`:** Restricted service account granted delegated rights specifically to join new computer objects under `OU=Desktops` (enforced in `win11` declarative `unattend.xml`).
-* **`svc_elastic`:** Dedicated read-only LDAP bind service account for Elastic Fleet's Active Directory Entity Analytics integration.
-
-### Service Account Creation & Password Complexity Standard
-All service accounts are declared via Terraform in `terraform/active_directory/service_accounts.tf` and backed by HashiCorp Vault (`secret/data/homelab` with key `ad_svc_<name>_password`):
-* **Complexity Requirements:** Active Directory enforces default domain password complexity rules (`passfilt.dll`). Passwords must be at least 20–24 characters and satisfy all 4 character pools (Uppercase, Lowercase, Numbers, and Symbols like `#`, `!`, `*`, `%`).
-* **WinRM Shell Safety:** Passwords must strictly avoid shell-evaluating characters (`$`, `"`, and backticks) to prevent WinRM interpolation corruption during remote PowerShell execution.
-* **Minimum Password Age Consideration:** If an account creation fails midway, Active Directory's Minimum Password Age may prevent subsequent `Set-ADUser` modifications on the same calendar day. Always destroy the incomplete object and recreate it cleanly in a single pass with `New-ADUser`.
-
----
-
-## 🔐 Kubernetes API Native Entra ID RBAC
-
-Beyond application-level OIDC SSO (ArgoCD, Guacamole), the cluster control plane itself is tied directly into Microsoft Entra ID Role-Based Access Control (`kubernetes/config/entra-admin-rbac.yaml`).
+Rather than distributing long-lived, static `kubeconfig` client certificates, Kubernetes control-plane authorization binds directly to **Microsoft Entra ID security groups** via OIDC claims:
 
 ```mermaid
 graph LR
-    User["Admin User (chris@lambertlab.us)"] -->|"Member Of"| EntraGroup["Entra ID Security Group<br/>(Cluster Admins Group)"]
+    User["Platform Engineer"] -->|"Member Of"| EntraGroup["Entra ID Security Group<br/>(Cluster Admins)"]
     EntraGroup -->|"OIDC Token Claims"| APIServer["Kubernetes API Server"]
-    APIServer -->|"ClusterRoleBinding: entra-cluster-admins"| ClusterAdmin["ClusterRole: cluster-admin"]
-    ClusterAdmin -->|"Full RBAC Authorization"| ClusterResources["All Cluster Resources & Namespaces"]
+    APIServer -->|"ClusterRoleBinding"| ClusterAdmin["ClusterRole: cluster-admin"]
+    ClusterAdmin -->|"Auditable RBAC"| ClusterResources["Cluster Resources & Namespaces"]
 ```
 
-### Direct Security Group to `cluster-admin` Binding
-Instead of distributing static administrative `kubeconfig` client certificates that cannot be easily revoked, administrative access is mediated via Microsoft Entra ID:
+* **Instant Access Revocation:** Disabling a user or removing group membership in Entra ID immediately revokes API access upon short-lived token expiration.
+* **Unified Governance:** Group membership governs on-premises AD privileges, GitOps deployments (ArgoCD), remote gateways (Guacamole), and Kubernetes `cluster-admin` authorization from one source of truth.
 
-```yaml
-# kubernetes/config/entra-admin-rbac.yaml
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
-metadata:
-  name: entra-cluster-admins
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: ClusterRole
-  name: cluster-admin
-subjects:
-  - kind: Group
-    name: "<entra-admin-group-object-id>"
-    apiGroup: rbac.authorization.k8s.io
-```
+---
 
-### Identity Federation Benefits
-* **Instant Revocation:** If an administrator account is disabled or removed from the Entra ID security group, their Kubernetes API access is invalidated immediately upon token expiry.
-* **Unified Governance:** A single directory membership simultaneously grants access to on-premises Active Directory Domain Admin rights, Microsoft Entra Cloud Global Admin privileges, ArgoCD admin capabilities, Guacamole RDP/SSH gateways, and native Kubernetes `cluster-admin` authority.
+## 🛡️ Active Directory Group Policy & Endpoint Governance
+
+Rather than modifying `Default Domain Policy`, **LambertLab** follows enterprise GPO hygiene—linking modular Group Policy Objects across separated `Servers` and `Desktops` Organizational Units and scoping policies dynamically through **Terraform-managed AD security groups**:
+
+| Policy Domain | Target Scope | Architectural Outcome |
+| :--- | :--- | :--- |
+| **Internal PKI Auto-Enrollment (AD CS)** | All Domain-Joined Nodes (`Servers` & `Desktops`) | Automatically issues, renews, and trusts enterprise x509 certificates for internal services (e.g., Power BI Report Server HTTPS) with zero manual cert handling. |
+| **Windows LAPS Rotation** | Workstations (`Desktops` OU) | Automatically rotates unique local administrator credentials across endpoints with encrypted directory escrow inside Active Directory. |
+| **vTPM-Backed BitLocker Encryption** | Security-Group Targeted Workstations | Enforces full-disk OS encryption bound to persistent KubeVirt vTPM 2.0 chips for unattended boot, paired with automatic AD recovery key escrow. |
+| **Zero-Touch EDR & Agent Hardening** | Security-Group Targeted Workstations | Idempotently installs and enrolls endpoints into **Elastic Defend (EDR)** at startup while hardening agent service and filesystem ACLs against local tampering. |
+| **Delegated RDP & Firewall Rules** | Role-Based Server & Admin Groups | Enforces least-privilege Remote Desktop entitlements and scopes host firewall exceptions strictly to designated workloads (e.g., internal BI web portals). |

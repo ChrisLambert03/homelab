@@ -1,99 +1,48 @@
-# GitOps Engine & ArgoCD High-Availability Architecture
+# GitOps Engine & Infrastructure-as-Code Architecture
 
-In **LambertLab**, Git is the absolute single source of truth for all Kubernetes cluster state. Cluster workloads, operators, Custom Resource Definitions (CRDs), and virtual machines are reconciled declaratively by **ArgoCD High Availability (HA)**.
+In **LambertLab**, Git serves as the single declarative source of truth across Kubernetes workloads, cloud DNS, identity directories, and bare-metal host configuration. Cluster state is reconciled automatically by **ArgoCD High Availability (HA)** using a 10-wave App-of-Apps dependency graph.
+
+*(Jump to the [App-of-Apps Topology & Sync Waves Diagram](#app-of-apps-topology-sync-waves) below.)*
 
 ---
-
-Root application orchestration follows the **App-of-Apps** pattern (`root-apps`), which recursively discovers and reconciles 40+ child applications across a graduated **10-wave synchronization topology (Waves 0–9)**. *(See the comprehensive [App-of-Apps Topology & Sync Waves Architecture Diagram](#app-of-apps-topology-sync-waves) at the bottom of this page for the complete dependency flow).*
 
 ## ⚡ High-Availability Controller Architecture
 
-ArgoCD is deployed in full **High Availability (HA)** mode across the 3-node control plane quorum (`opti74`, `opti76`, `optiplex`):
-
-1. **Redis Sentinel Clustering:** Multi-replica Redis state cache with automated master failover.
-2. **Controller Sharding:** Active-active application controller replicas distribute sync loops and health evaluation pipelines evenly across nodes.
-3. **Internal Backend TLS (`server.insecure: true`):** Traefik terminates client TLS at the edge using the wildcard `*.lambertlab.us` certificate, then communicates with `argocd-server` via an internal `ServersTransport` with insecure verification disabled.
-4. **Strict Default-Deny RBAC:** Unauthorized users logging in via Microsoft Entra ID OIDC receive zero application view permissions by default (`policy.default: role:''`). Only members of the configured administrator directory group inherit `role:admin`.
+ArgoCD runs in HA mode across the 3-node control-plane quorum (`optiplex`, `opti74`, `opti76`):
+* **Redis Sentinel HA:** Multi-replica state caching with automatic failover.
+* **Sharded Reconciliation:** Active-active application controllers distribute sync loops evenly across nodes.
+* **Zero-Trust Identity & RBAC:** Authenticated via Microsoft Entra ID OIDC SSO with strict default-deny RBAC (`role:''`), restricting administrative actions to verified directory groups.
 
 ---
 
-## 🌊 Deterministic Synchronization Waves (Waves 0–9)
+## 🌊 Deterministic 10-Wave Synchronization (`Waves 0–9`)
 
-ArgoCD assigns resources to discrete, sequential **Sync Waves** (evaluated in ascending numeric order). Wave $N+1$ does not initiate until Wave $N$ reaches a healthy, synchronized state:
+The `root-apps` orchestrator reconciles **40+ child ArgoCD Applications** sequentially by wave. Wave `N+1` does not start until Wave `N` passes health checks:
 
-| Sync Wave | Category | Primary Resources & Applications | Architectural Purpose |
+| Wave | Layer | Key Platform Components | Dependency Guarantee |
 | :---: | :--- | :--- | :--- |
-| **`0`** | **Bootstrap Scaffolding** | `projects`, `cluster-base` | Creates ArgoCD `AppProject` RBAC boundaries and injects base static secrets (`vault-token`, `argocd-secret`, `vault-secrets`, `win11-unattend-secret`) and `entra-admin-rbac`. **Zero CRD dependencies.** |
-| **`1`** | **Primary CNI Fabric** | `cilium`, `network-policies` | Primary eBPF CNI, pod IPAM, and kube-proxy replacement. Baseline network policies. Pods can now schedule and communicate across nodes. |
-| **`2`** | **Secondary CNI & Metrics** | `multus`, `cilium-config`, `metrics-server` | Multus registers `NetworkAttachmentDefinition` CRD. `cilium-config` creates `CiliumLoadBalancerIPPool` (10.0.0.202-215) and L2 announcement policies. Metrics server enables `metrics.k8s.io`. |
-| **`3`** | **SDN Engine & Storage** | `kube-ovn`, `local-path-provisioner`, `longhorn`, `media-storage` | Kube-OVN runs as secondary CNI (`nonPrimaryCNI: true`) through Multus. Local path and Longhorn distributed storage classes become available for stateful pods. |
-| **`4`** | **SDN Networks & Dual-Homed DNS** | `kube-ovn-networks`, `coredns` | Creates `ovn-ad-vpc` NetworkAttachmentDefinition and Subnet (`10.10.0.0/24`). CoreDNS ConfigMap (`ad.lambertlab.us -> 10.10.0.10`) and Multus network patch. Safe because Multus and Kube-OVN are fully initialized. |
-| **`5`** | **Core Operators** | `traefik`, `cert-manager`, `external-secrets`, `vault`, `cdi`, `kubevirt`, `nvidia-gpu-operator`, `eck-operator` | Deploys Traefik DaemonSet (host ports 80/443, IngressClass `traefik`) and all foundational operators. Registers Traefik, cert-manager, ESO, KubeVirt, and ECK CRDs. |
-| **`6`** | **Runtimes & Configs** | `traefik-config`, `cert-manager-config`, `external-secrets-config`, `cdi-config`, `kubevirt-config`, `elasticsearch`, `oauth2-proxy` | Deploys Traefik middlewares, `ClusterSecretStore` (`vault-backend`), `ExternalSecret` for Cloudflare token, `ClusterIssuer`, wildcard certificate (`lambertlab-wildcard-tls`), and Traefik default `TLSStore`. |
-| **`7`** | **Management Platforms** | `argocd`, `kubevirt-manager`, `external-services`, `guacamole`, `kibana`, `logstash`, `fleet-server` | ArgoCD edge ingress, KubeVirt UI, external service proxies (Cockpit, Portainer, Pi-hole), Guacamole (dual-homed onto `ovn-ad-vpc`), Kibana, Logstash, and Fleet Server. |
-| **`8`** | **Workloads & VMs** | `dc01`, `win11`, `opnsense`, `homarr`, `ntfy`, `jellyfin`, `prowlarr`, `radarr`, `sonarr`, `palworld` | KubeVirt VMs attached to `ovn-ad-vpc` with static IP reservations (`10.10.0.10` DC01, `10.10.0.1` OPNsense), user-facing dashboards, ARR media stack, and Palworld game server. |
-| **`9`** | **Telemetry & Day-2** | `elastic-agent`, `autoops` | Elastic Agent DaemonSet streaming host syslog, container logs, and API server audit logs to Fleet/Elasticsearch. AutoOps cluster automation. |
+| **`0`** | **Governance & Bootstrap** | `projects`, `cluster-base` | AppProject blast-radius isolation, Entra RBAC, base cluster secrets |
+| **`1`** | **Primary eBPF CNI** | `cilium`, `network-policies` | Pod IPAM, eBPF `kube-proxy` replacement, namespace Default-Deny policies |
+| **`2`** | **Meta-CNI & Quorum Ops** | `multus`, `cilium-config`, `metrics-server`, `etcd-defrag` | Multus NAD CRDs, Cilium L2 LoadBalancer IP pools, scheduled `etcd` defrag |
+| **`3`** | **SDN Engine & Storage** | `kube-ovn`, `local-path-provisioner`, `longhorn`, `media-storage` | Kube-OVN secondary CNI engine, distributed block CSI & bulk NFS mounts |
+| **`4`** | **SDN VPCs & DNS** | `kube-ovn-networks`, `coredns` | Isolated `ovn-ad-vpc` (`10.10.0.0/24`), health-checked AD forwarder & split-horizon DNS |
+| **`5`** | **Edge, Secrets & Operators** | `traefik`, `cert-manager`, `external-secrets`, `vault`, `kubevirt`, `cdi`, `gpu-operator`, `eck-operator` | Ingress controller, automated ACME issuer, Vault operator, hypervisor & SIEM CRDs |
+| **`6`** | **Configs & Core Stores** | `traefik-config`, `cert-manager-config`, `external-secrets-config`, `elasticsearch`, `oauth2-proxy` | Wildcard TLS store, `ClusterSecretStore` (`vault-backend`), single-node ES engine |
+| **`7`** | **Control & Telemetry UIs** | `argocd`, `kubevirt-manager`, `guacamole`, `kibana`, `logstash`, `fleet-server` | Management portals, dual-homed HTML5 bastion, SIEM analytics & Fleet API |
+| **`8`** | **VMs & Applications** | `dc01`, `win11`, `opnsense`, `sql01`, `pbirs01`, ARR media stack, `homarr`, `ntfy`, `palworld` | Enterprise Windows/BSD VMs on `ovn-ad-vpc` + end-user & media applications |
+| **`9`** | **Host Telemetry & Cloud Ops** | `elastic-agent`, `autoops` | Cluster-wide host/container/audit telemetry + Elastic AutoOps Cloud diagnostics |
 
 ---
 
-## 🛠️ Drift Mitigation & `ignoreDifferences` Mechanics
+## 🏗️ Full-Stack Infrastructure as Code & CI Gates
 
-Because certain Kubernetes controllers dynamically inject runtime metadata into managed objects, strict GitOps engines will flag non-existent drift unless configured with targeted `ignoreDifferences`:
+### Terraform & Ansible Provisioning
+* **Terraform (`terraform/`):** Declaratively manages **Cloudflare** edge DNS records, **Active Directory** OUs/security groups/service accounts over WinRM, and auxiliary **Docker** workloads with secrets injected from **HashiCorp Vault**.
+* **Ansible (`ansible/`):** Automates idempotent bare-metal host readiness across cluster nodes (iSCSI initiator timeouts, storage multipath safety, NIC hardware offload tuning, and system patching).
 
-### 1. StatefulSet `volumeClaimTemplates`
-When StatefulSets (such as `vault`, `ntfy`, and `guacamole-postgresql`) scale up, the Kubernetes storage controller mutates volume claim templates with internal annotations (`volume.beta.kubernetes.io/storage-provisioner`). ArgoCD application manifests explicitly ignore these controller-injected fields:
-
-```yaml
-ignoreDifferences:
-  - group: apps
-    kind: StatefulSet
-    jsonPointers:
-      - /spec/volumeClaimTemplates
-```
-
-### 2. KubeVirt & CDI Dynamic CRD Schemas
-KubeVirt DataVolumes and CDI upload proxies append dynamic status hashes and upload tokens (`cdi.kubevirt.io/storage.pod.phase`). ArgoCD ignores runtime CDI annotations to prevent false out-of-sync indicators while preserving GitOps authority over storage sizes and source definitions.
-
----
-
-## 🧪 Pre-Merge CI Validation & CRD Schema Verification
-
-Before any Kubernetes manifests are committed to `main` or synchronized by ArgoCD, all resources undergo static OpenAPI schema verification via **`kubeconform`** to guarantee 0 syntax or API regressions.
-
-### 1. Hybrid Schema Lookup Architecture
-Kubernetes manifests are validated against a 3-tier schema resolution chain:
-1. **Core Kubernetes APIs (`default`):** Standard resources (Deployments, Services, Ingresses, Secrets) validate automatically against upstream Kubernetes OpenAPI schemas.
-2. **Local Cluster CRDs (`schemas/`):** Custom resources extracted directly from cluster CRDs with strict version parity (e.g. Kube-OVN subnets and `schemas/clustersecretstore_v1.json`).
-3. **Datree CRD Catalog (`datreeio/CRDs-catalog`):** Third-party ecosystem operators (ArgoCD, cert-manager, Traefik, KubeVirt) resolve dynamically from Datree's open-source schema catalog hosted on GitHub at [`github.com/datreeio/CRDs-catalog`](https://github.com/datreeio/CRDs-catalog).
-
-### 2. Extracting Local CRD Schemas
-When introducing custom operator CRDs to the cluster, extract their active OpenAPI v3 schema directly into `schemas/`:
-
-```bash
-kubectl get crd <crd-plural-name> \
-  -o jsonpath='{.spec.versions[?(@.name=="<version>")].schema.openAPIV3Schema}' \
-  > schemas/<lowercase-kind>_<version>.json
-```
-
-*Example for ClusterSecretStore (`v1`):*
-```bash
-kubectl get crd clustersecretstores.external-secrets.io \
-  -o jsonpath='{.spec.versions[?(@.name=="v1")].schema.openAPIV3Schema}' \
-  > schemas/clustersecretstore_v1.json
-```
-
-### 3. Local Pre-Push Validation Command
-Run the targeted check before pushing to Git:
-
-```bash
-export PATH="$HOME/.local/bin:$PATH"
-kubeconform -summary \
-  -ignore-filename-pattern '(values\.yaml|-patch\.yaml|-crd\.yaml)$' \
-  -schema-location default \
-  -schema-location 'schemas/{{ .ResourceKind }}_{{ .ResourceAPIVersion }}.json' \
-  -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{ .Group }}/{{ .ResourceKind }}_{{ .ResourceAPIVersion }}.json' \
-  kubernetes/
-```
+### Automated Drift & Pre-Merge Validation
+* **Controller-Safe Diffing (`ignoreDifferences`):** StatefulSet PVC annotations and KubeVirt/CDI runtime status hashes are selectively excluded so ArgoCD never reports false drift while maintaining strict Git authority over desired specs.
+* **Multi-Layer CI Verification:** Pull requests validate manifests and configurations through `yamllint`, `ansible-lint`, `terraform validate` / `tflint`, strict `mkdocs build --strict`, and **`kubeconform`** combining upstream Kubernetes OpenAPI specs, Datree's CRD catalog, and version-pinned local cluster CRD schemas.
 
 ---
 
@@ -115,11 +64,11 @@ graph TD
         NetPol["Network Policies"]
     end
 
-    subgraph W2["Sync Wave 2: Secondary CNI & Metrics"]
-        Wave2["Multus & Metrics"]
+    subgraph W2["Sync Wave 2: Secondary CNI, Metrics & Quorum"]
+        Wave2["Multus, Metrics & etcd"]
         Multus["Multus Meta-CNI"]
         CiliumCfg["cilium-config (L2 Pools)"]
-        Metrics["Metrics Server"]
+        Metrics["Metrics Server & etcd-defrag"]
     end
 
     subgraph W3["Sync Wave 3: SDN Engine & Storage"]
@@ -172,13 +121,14 @@ graph TD
         DC01VM["DC01 Active Directory"]
         Win11VM["Win11 Workstation"]
         OPNsenseVM["OPNsense Firewall"]
+        DataVMs["SQL Server & Power BI RS"]
         Workloads["Media Stack, Homarr, Ntfy, Palworld"]
     end
 
     subgraph W9["Sync Wave 9: Host Telemetry & Day-2 Operations"]
         Wave9["Host Telemetry"]
         ElasticAgent["Elastic Agent DaemonSet"]
-        AutoOps["AutoOps Maintenance Agents"]
+        AutoOps["Elastic AutoOps Cloud Connect"]
     end
 
     Root --> W0
