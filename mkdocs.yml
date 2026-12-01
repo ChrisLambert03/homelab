@@ -97,3 +97,6 @@ extra:
     - icon: fontawesome/brands/github
       link: https://github.com/ChrisLambert03/homelab
       name: LambertLab GitHub Repository
+    - icon: fontawesome/brands/linkedin
+      link: https://linkedin.com/in/chris-lambert-394272232
+      name: Chris Lambert on LinkedIn
