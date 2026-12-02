@@ -988,6 +988,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#1a-headlamp-kubernetes-web-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1a. Headlamp Kubernetes Web UI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#2-traefik-edge-ingress-controller" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1296,6 +1307,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#1a-headlamp-kubernetes-web-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1a. Headlamp Kubernetes Web UI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#2-traefik-edge-ingress-controller" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1489,6 +1511,17 @@
 <li>Integration with Microsoft Entra ID OIDC for admin SSO.</li>
 <li>Default-deny RBAC policy (<code>policy.default: role:''</code>) preventing unauthorized view access.</li>
 <li>Traefik IngressRoute with custom internal <code>ServersTransport</code> supporting insecure backend transport.</li>
+</ul>
+<hr />
+<h3 id="1a-headlamp-kubernetes-web-ui">1a. Headlamp Kubernetes Web UI</h3>
+<ul>
+<li><strong>Namespace:</strong> <code>headlamp</code></li>
+<li><strong>Version:</strong> Helm <code>0.46.0</code> (App <code>0.46.0</code>)</li>
+<li><strong>Sync Wave:</strong> <code>Wave 7</code></li>
+<li><strong>Ingress Endpoint:</strong> <code>https://headlamp.lambertlab.us</code></li>
+<li><strong>Architectural Role:</strong> Extensible Kubernetes cluster dashboard for inspecting workloads, pods, logs, CRDs, and events.</li>
+<li><strong>Key Configuration:</strong></li>
+<li>Deployed in-cluster (<code>cluster-admin</code> ServiceAccount) behind Traefik with <code>default-https-redirect</code> and <code>default-admin-only-access</code> (LAN &amp; Tailscale IP allowlist).</li>
 </ul>
 <hr />
 <h3 id="2-traefik-edge-ingress-controller">2. Traefik Edge Ingress Controller</h3>

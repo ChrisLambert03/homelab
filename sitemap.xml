@@ -2,66 +2,66 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://docs.lambertlab.us/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://docs.lambertlab.us/architecture/gitops/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://docs.lambertlab.us/architecture/guacamole/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://docs.lambertlab.us/architecture/hardware/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://docs.lambertlab.us/architecture/identity/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://docs.lambertlab.us/architecture/logging/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://docs.lambertlab.us/architecture/networking/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://docs.lambertlab.us/architecture/storage/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://docs.lambertlab.us/architecture/virtualization/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://docs.lambertlab.us/catalog/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://docs.lambertlab.us/catalog/infrastructure/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://docs.lambertlab.us/catalog/media-automation/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://docs.lambertlab.us/catalog/security-tools/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://docs.lambertlab.us/catalog/workstations-vms/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://docs.lambertlab.us/reliability/disaster-recovery/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://docs.lambertlab.us/reliability/platform-migrations/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
 </urlset>
