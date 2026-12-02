@@ -1092,6 +1092,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#3a-aqua-trivy-operator-continuous-vulnerability-config-auditing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3a. Aqua Trivy Operator (Continuous Vulnerability &amp; Config Auditing)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#4-centralized-elastic-stack-elastic-agent-enterprise-siem" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1250,6 +1261,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#3a-aqua-trivy-operator-continuous-vulnerability-config-auditing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3a. Aqua Trivy Operator (Continuous Vulnerability &amp; Config Auditing)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#4-centralized-elastic-stack-elastic-agent-enterprise-siem" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1381,6 +1403,17 @@
 <li>Bound to the primary Microsoft Entra ID tenant via OIDC SSO.</li>
 <li>Secures wildcard subdomains (<code>cookie-domain: .lambertlab.us</code>), allowing a single login event at the perimeter to grant access across all protected internal portals.</li>
 <li>Synchronizes Entra ID group claims into headers for downstream application RBAC.</li>
+</ul>
+<hr />
+<h3 id="3a-aqua-trivy-operator-continuous-vulnerability-config-auditing">3a. Aqua Trivy Operator (Continuous Vulnerability &amp; Config Auditing)</h3>
+<ul>
+<li><strong>Namespace:</strong> <code>trivy-system</code></li>
+<li><strong>Version:</strong> Helm <code>0.38.1</code> (App <code>0.36.1</code>)</li>
+<li><strong>Sync Wave:</strong> <code>Wave 6</code></li>
+<li><strong>Architectural Role:</strong> In-cluster continuous vulnerability, configuration audit, exposed secret, and RBAC assessment scanner emitting native Kubernetes CRDs (<code>VulnerabilityReport</code>, <code>ConfigAuditReport</code>, <code>ExposedSecretReport</code>, <code>RbacAssessmentReport</code>).</li>
+<li><strong>Key Configuration:</strong></li>
+<li>Configured with <code>trivy.ignoreUnfixed: true</code>, <code>operator.scanJobsConcurrentLimit: 2</code>, and <code>operator.scannerReportTTL: "24h"</code> to re-scan running workloads against refreshed CVE databases every 24 hours.</li>
+<li>Visualized in Headlamp (<code>https://headlamp.lambertlab.us</code>) via the <code>headlamp_trivy</code> (<code>0.3.2</code>) plugin.</li>
 </ul>
 <hr />
 <h3 id="4-centralized-elastic-stack-elastic-agent-enterprise-siem">4. Centralized Elastic Stack &amp; Elastic Agent (Enterprise SIEM)</h3>
