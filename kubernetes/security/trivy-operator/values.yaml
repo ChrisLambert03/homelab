@@ -10,3 +10,4 @@ operator:
 
 trivy:
   ignoreUnfixed: true
+  storageClassEnabled: false

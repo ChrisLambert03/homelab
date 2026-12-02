@@ -26,3 +26,16 @@ clusterRoleBinding:
 
 ingress:
   enabled: false
+
+# Keep Headlamp on Gigabit downstairs nodes alongside kube-apiserver (off workstation powerline)
+affinity:
+  nodeAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - opti74
+                - opti76
+                - optiplex
