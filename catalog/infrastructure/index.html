@@ -1522,6 +1522,7 @@
 <li><strong>Architectural Role:</strong> Extensible Kubernetes cluster dashboard for inspecting workloads, pods, logs, CRDs, and events.</li>
 <li><strong>Key Configuration:</strong></li>
 <li>Deployed in-cluster (<code>cluster-admin</code> ServiceAccount) behind Traefik with <code>default-https-redirect</code> and <code>default-admin-only-access</code> (LAN &amp; Tailscale IP allowlist).</li>
+<li><code>pluginsManager</code> enabled with the <code>headlamp-kubevirt</code> (<code>0.3.0</code>) plugin for KubeVirt VM/VMI/DataVolume management.</li>
 </ul>
 <hr />
 <h3 id="2-traefik-edge-ingress-controller">2. Traefik Edge Ingress Controller</h3>
