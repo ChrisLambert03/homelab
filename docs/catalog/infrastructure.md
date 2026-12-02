@@ -27,7 +27,7 @@ This section details the foundational control plane components, software-defined
 * **Architectural Role:** Extensible Kubernetes cluster dashboard for inspecting workloads, pods, logs, CRDs, and events.
 * **Key Configuration:**
   * Deployed in-cluster (`cluster-admin` ServiceAccount) behind Traefik with `default-https-redirect` and `default-admin-only-access` (LAN & Tailscale IP allowlist).
-  * `pluginsManager` enabled with the `headlamp-kubevirt` (`0.3.0`) plugin for KubeVirt VM/VMI/DataVolume management.
+  * `pluginsManager` enabled with the `headlamp_kubevirt` (`0.3.1`) plugin for KubeVirt VM/VMI/DataVolume management.
 
 ---
 

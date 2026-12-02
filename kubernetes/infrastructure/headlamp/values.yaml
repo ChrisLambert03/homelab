@@ -11,8 +11,8 @@ pluginsManager:
   configContent: |
     plugins:
       - name: kubevirt
-        source: https://artifacthub.io/packages/headlamp/naval-group-headlamp-plugins/headlamp-kubevirt
-        version: 0.3.0
+        source: https://artifacthub.io/packages/headlamp/headlamp-kubevirt/headlamp_kubevirt
+        version: 0.3.1
 
 clusterRoleBinding:
   create: true
