@@ -45,6 +45,17 @@ This section documents secrets orchestration, centralized Security Information a
 
 ---
 
+### 3a. Aqua Trivy Operator (Continuous Vulnerability & Config Auditing)
+* **Namespace:** `trivy-system`
+* **Version:** Helm `0.38.1` (App `0.36.1`)
+* **Sync Wave:** `Wave 6`
+* **Architectural Role:** In-cluster continuous vulnerability, configuration audit, exposed secret, and RBAC assessment scanner emitting native Kubernetes CRDs (`VulnerabilityReport`, `ConfigAuditReport`, `ExposedSecretReport`, `RbacAssessmentReport`).
+* **Key Configuration:**
+  * Configured with `trivy.ignoreUnfixed: true`, `operator.scanJobsConcurrentLimit: 2`, and `operator.scannerReportTTL: "24h"` to re-scan running workloads against refreshed CVE databases every 24 hours.
+  * Visualized in Headlamp (`https://headlamp.lambertlab.us`) via the `headlamp_trivy` (`0.3.2`) plugin.
+
+---
+
 ### 4. Centralized Elastic Stack & Elastic Agent (Enterprise SIEM)
 * **Host Environment:** Kubernetes `observability` (ECK Operator-managed Elasticsearch, Logstash, Kibana on `workstation`) & `kube-system` (Elastic Agent DaemonSet)
 * **Sync Waves:** `Wave 5` (ECK Operator), `Wave 6` (Elasticsearch Cluster), `Wave 7` (Kibana, Logstash, Fleet Server), `Wave 9` (Elastic Agent DaemonSet)

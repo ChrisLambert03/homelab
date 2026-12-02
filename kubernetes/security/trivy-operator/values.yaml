@@ -1,0 +1,11 @@
+---
+operator:
+  scanJobsConcurrentLimit: 2
+  scannerReportTTL: "24h"
+  vulnerabilityScannerEnabled: true
+  configAuditScannerEnabled: true
+  exposedSecretScannerEnabled: true
+  rbacAssessmentScannerEnabled: true
+
+trivy:
+  ignoreUnfixed: true

@@ -13,6 +13,12 @@ pluginsManager:
       - name: kubevirt
         source: https://artifacthub.io/packages/headlamp/headlamp-kubevirt/headlamp_kubevirt
         version: 0.3.1
+      - name: trivy
+        source: https://artifacthub.io/packages/headlamp/headlamp-trivy/headlamp_trivy
+        version: 0.3.2
+    installOptions:
+      parallel: true
+      maxConcurrent: 2
 
 clusterRoleBinding:
   create: true
