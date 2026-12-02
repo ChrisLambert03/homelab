@@ -4,6 +4,15 @@ config:
   inClusterContextName: "main"
   # Protected at Traefik ingress by default-admin-only-access (LAN & Tailscale IP allowlist)
   unsafeUseServiceAccountToken: true
+  watchPlugins: true
+
+pluginsManager:
+  enabled: true
+  configContent: |
+    plugins:
+      - name: kubevirt
+        source: https://artifacthub.io/packages/headlamp/naval-group-headlamp-plugins/headlamp-kubevirt
+        version: 0.3.0
 
 clusterRoleBinding:
   create: true
