@@ -19,6 +19,17 @@ This section details the foundational control plane components, software-defined
 
 ---
 
+### 1a. Headlamp Kubernetes Web UI
+* **Namespace:** `headlamp`
+* **Version:** Helm `0.46.0` (App `0.46.0`)
+* **Sync Wave:** `Wave 7`
+* **Ingress Endpoint:** `https://headlamp.lambertlab.us`
+* **Architectural Role:** Extensible Kubernetes cluster dashboard for inspecting workloads, pods, logs, CRDs, and events.
+* **Key Configuration:**
+  * Deployed in-cluster (`cluster-admin` ServiceAccount) behind Traefik with `default-https-redirect` and `default-admin-only-access` (LAN & Tailscale IP allowlist).
+
+---
+
 ### 2. Traefik Edge Ingress Controller
 * **Namespace:** `kube-system`
 * **Version:** Helm `43.0.0`

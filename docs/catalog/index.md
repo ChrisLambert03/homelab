@@ -39,6 +39,7 @@ Workloads are logically grouped into four functional categories:
 | **Elasticsearch** | SIEM / Logging | `observability` | ECK Operator (Wave 6) | `es.lambertlab.us` / `:9200` | Dedicated Local NVMe (`workstation`) |
 | **OAuth2-Proxy** | Security | `security` | ArgoCD Helm (Wave 6) | `auth.lambertlab.us` | Ephemeral (`static://202`) |
 | **ArgoCD HA** | Infrastructure | `argocd` | ArgoCD Helm (Wave 7) | `argocd.lambertlab.us` | Redis HA Sentinel |
+| **Headlamp** | Infrastructure | `headlamp` | ArgoCD Helm (Wave 7) | `headlamp.lambertlab.us` | Ephemeral |
 | **KubeVirt Manager** | Virtualization | `kubevirt-manager` | ArgoCD Helm (Wave 7) | `kubevirt-manager.lambertlab.us` | Ephemeral |
 | **Apache Guacamole** | Remote Access | `guacamole` | ArgoCD Helm (Wave 7) | `guacamole.lambertlab.us` | 6 GiB Longhorn PostgreSQL |
 | **Kibana** | SIEM / Logging | `observability` | ECK Operator (Wave 7) | `kibana.lambertlab.us` | Ephemeral (`workstation`) |

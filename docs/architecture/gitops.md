@@ -28,7 +28,7 @@ The `root-apps` orchestrator reconciles **40+ child ArgoCD Applications** sequen
 | **`4`** | **SDN VPCs & DNS** | `kube-ovn-networks`, `coredns` | Isolated `ovn-ad-vpc` (`10.10.0.0/24`), health-checked AD forwarder & split-horizon DNS |
 | **`5`** | **Edge, Secrets & Operators** | `traefik`, `cert-manager`, `external-secrets`, `vault`, `kubevirt`, `cdi`, `gpu-operator`, `eck-operator` | Ingress controller, automated ACME issuer, Vault operator, hypervisor & SIEM CRDs |
 | **`6`** | **Configs & Core Stores** | `traefik-config`, `cert-manager-config`, `external-secrets-config`, `elasticsearch`, `oauth2-proxy` | Wildcard TLS store, `ClusterSecretStore` (`vault-backend`), single-node ES engine |
-| **`7`** | **Control & Telemetry UIs** | `argocd`, `kubevirt-manager`, `guacamole`, `kibana`, `logstash`, `fleet-server` | Management portals, dual-homed HTML5 bastion, SIEM analytics & Fleet API |
+| **`7`** | **Control & Telemetry UIs** | `argocd`, `headlamp`, `kubevirt-manager`, `guacamole`, `kibana`, `logstash`, `fleet-server` | Management portals, dual-homed HTML5 bastion, SIEM analytics & Fleet API |
 | **`8`** | **VMs & Applications** | `dc01`, `win11`, `opnsense`, `sql01`, `pbirs01`, ARR media stack, `homarr`, `ntfy`, `palworld` | Enterprise Windows/BSD VMs on `ovn-ad-vpc` + end-user & media applications |
 | **`9`** | **Host Telemetry & Cloud Ops** | `elastic-agent`, `autoops` | Cluster-wide host/container/audit telemetry + Elastic AutoOps Cloud diagnostics |
 
