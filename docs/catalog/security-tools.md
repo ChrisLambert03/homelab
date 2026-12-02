@@ -51,7 +51,7 @@ This section documents secrets orchestration, centralized Security Information a
 * **Sync Wave:** `Wave 6`
 * **Architectural Role:** In-cluster continuous vulnerability, configuration audit, exposed secret, and RBAC assessment scanner emitting native Kubernetes CRDs (`VulnerabilityReport`, `ConfigAuditReport`, `ExposedSecretReport`, `RbacAssessmentReport`).
 * **Key Configuration:**
-  * Configured with `trivy.ignoreUnfixed: true`, `operator.scanJobsConcurrentLimit: 2`, and `operator.scannerReportTTL: "24h"` to re-scan running workloads against refreshed CVE databases every 24 hours.
+  * Configured with `operator.builtInTrivyServer: true`, `trivy.ignoreUnfixed: true`, `operator.scanJobsConcurrentLimit: 2`, and `operator.scannerReportTTL: "24h"` to cache `trivy-db` in-cluster and re-scan running workloads every 24 hours.
   * Visualized in Headlamp (`https://headlamp.lambertlab.us`) via the `headlamp_trivy` (`0.3.2`) plugin.
 
 ---

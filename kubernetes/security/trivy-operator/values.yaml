@@ -1,5 +1,6 @@
 ---
 operator:
+  builtInTrivyServer: true
   scanJobsConcurrentLimit: 2
   scannerReportTTL: "24h"
   vulnerabilityScannerEnabled: true
