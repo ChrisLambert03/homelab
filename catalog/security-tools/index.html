@@ -1412,7 +1412,7 @@
 <li><strong>Sync Wave:</strong> <code>Wave 6</code></li>
 <li><strong>Architectural Role:</strong> In-cluster continuous vulnerability, configuration audit, exposed secret, and RBAC assessment scanner emitting native Kubernetes CRDs (<code>VulnerabilityReport</code>, <code>ConfigAuditReport</code>, <code>ExposedSecretReport</code>, <code>RbacAssessmentReport</code>).</li>
 <li><strong>Key Configuration:</strong></li>
-<li>Configured with <code>trivy.ignoreUnfixed: true</code>, <code>operator.scanJobsConcurrentLimit: 2</code>, and <code>operator.scannerReportTTL: "24h"</code> to re-scan running workloads against refreshed CVE databases every 24 hours.</li>
+<li>Configured with <code>operator.builtInTrivyServer: true</code>, <code>trivy.ignoreUnfixed: true</code>, <code>operator.scanJobsConcurrentLimit: 2</code>, and <code>operator.scannerReportTTL: "24h"</code> to cache <code>trivy-db</code> in-cluster and re-scan running workloads every 24 hours.</li>
 <li>Visualized in Headlamp (<code>https://headlamp.lambertlab.us</code>) via the <code>headlamp_trivy</code> (<code>0.3.2</code>) plugin.</li>
 </ul>
 <hr />
