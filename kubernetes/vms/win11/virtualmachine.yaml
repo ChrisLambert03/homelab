@@ -80,7 +80,7 @@ spec:
           blockMultiQueue: true
           inputs:
             - type: tablet
-              bus: usb
+              bus: virtio
               name: tablet
           disks:
             - name: boot-disk
