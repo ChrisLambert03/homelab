@@ -48,6 +48,8 @@ KubeVirt emulates modern enterprise hardware security requirements natively in K
 ### 2. Paravirtualized Performance & Clock Stability
 Windows workloads run with full **KVM synthetic Hyper-V enlightenments** (APIC, TLB flush, spinlock yielding, synthetic timers) and local-timezone invariant clocks—preventing multi-vCPU context-switch contention, timer drift, and watchdog timeouts under heavy cluster load.
 
+* **VirtIO Input Lifecycle (`usb` → `virtio`):** Fresh Windows ISO installations require `bus: usb` tablet input because Windows Setup only includes inbox USB HID drivers. Once `virtio-win-guest-tools.exe` (`vioinput.inf`) is installed—or when deploying clones from a sealed Golden Image—switching `inputs` to `bus: virtio` eliminates QEMU's continuous virtual USB controller polling overhead during idle operation.
+
 ### 3. Zero-Touch Sysprep Specialization
 Golden templates are sealed with Microsoft Sysprep and specialized automatically on first boot from a Kubernetes Secret delivering dynamic hostname assignment and delegated domain join to `ad.lambertlab.us`, without embedding static machine state into git.
 
