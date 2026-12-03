@@ -28,7 +28,7 @@ spec:
           operator: "Exists"
           effect: "NoExecute"
           tolerationSeconds: 1800
-      terminationGracePeriodSeconds: 60
+      terminationGracePeriodSeconds: 300
       domain:
         machine:
           type: q35
@@ -53,9 +53,15 @@ spec:
             spinlocks:
               spinlocks: 8191
             synic: {}
-            synictimer: {}
+            synictimer:
+              direct: {}
             reset: {}
             runtime: {}
+            tlbflush: {}
+            ipi: {}
+            vpindex: {}
+            frequencies: {}
+            reenlightenment: {}
         clock:
           timezone: "America/New_York"
           timer:

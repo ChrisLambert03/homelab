@@ -64,6 +64,8 @@ spec:
             tlbflush: {}
             ipi: {}
             vpindex: {}
+            frequencies: {}
+            reenlightenment: {}
         clock:
           timezone: "America/New_York"
           timer:
