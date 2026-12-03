@@ -11,6 +11,3 @@ operator:
 trivy:
   ignoreUnfixed: true
   storageClassEnabled: false
-
-compliance:
-  reportType: all
