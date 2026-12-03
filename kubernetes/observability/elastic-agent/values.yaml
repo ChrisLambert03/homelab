@@ -1,7 +1,7 @@
 ---
 agent:
   image:
-    tag: "9.3.2"
+    tag: "9.5.7"
   fleet:
     enabled: true
     url: "https://fleet.lambertlab.us"
