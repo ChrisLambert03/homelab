@@ -77,3 +77,6 @@ spec:
         automountServiceAccountToken: true
         securityContext:
           runAsUser: 0
+        volumes:
+          - name: agent-data
+            emptyDir: {}
