@@ -46,7 +46,7 @@ KubeVirt emulates modern enterprise hardware security requirements natively in K
 * **Persistent vTPM 2.0:** Emulates a hardware TPM chip backed by Longhorn distributed storage so **BitLocker encryption keys and Secure Boot measurements survive pod rescheduling and upgrades**.
 
 ### 2. Paravirtualized Performance & Clock Stability
-Windows workloads run with full **KVM synthetic Hyper-V enlightenments** (APIC, TLB flush, spinlock yielding, synthetic timers) and local-timezone invariant clocks—preventing multi-vCPU context-switch contention, timer drift, and watchdog timeouts under heavy cluster load.
+Windows workloads run with full **KVM synthetic Hyper-V enlightenments** (`vpindex`, `ipi`, `tlbflush`, `frequencies`, `spinlocks`, `synictimer` direct mode) and local-timezone invariant clocks—preventing multi-vCPU context-switch contention, timer drift, and watchdog timeouts under heavy cluster load, while `terminationGracePeriodSeconds: 300` ensures clean AD (`NTDS.dit`) and database flushes on shutdown.
 
 * **VirtIO Input Lifecycle (`usb` → `virtio`):** Fresh Windows ISO installations require `bus: usb` tablet input because Windows Setup only includes inbox USB HID drivers. Once `virtio-win-guest-tools.exe` (`vioinput.inf`) is installed—or when deploying clones from a sealed Golden Image—switching `inputs` to `bus: virtio` eliminates QEMU's continuous virtual USB controller polling overhead during idle operation.
 
