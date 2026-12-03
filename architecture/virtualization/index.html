@@ -66,7 +66,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1368,6 +1368,9 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 * <strong>Persistent vTPM 2.0:</strong> Emulates a hardware TPM chip backed by Longhorn distributed storage so <strong>BitLocker encryption keys and Secure Boot measurements survive pod rescheduling and upgrades</strong>.</p>
 <h3 id="2-paravirtualized-performance-clock-stability">2. Paravirtualized Performance &amp; Clock Stability</h3>
 <p>Windows workloads run with full <strong>KVM synthetic Hyper-V enlightenments</strong> (APIC, TLB flush, spinlock yielding, synthetic timers) and local-timezone invariant clocks—preventing multi-vCPU context-switch contention, timer drift, and watchdog timeouts under heavy cluster load.</p>
+<ul>
+<li><strong>VirtIO Input Lifecycle (<code>usb</code> → <code>virtio</code>):</strong> Fresh Windows ISO installations require <code>bus: usb</code> tablet input because Windows Setup only includes inbox USB HID drivers. Once <code>virtio-win-guest-tools.exe</code> (<code>vioinput.inf</code>) is installed—or when deploying clones from a sealed Golden Image—switching <code>inputs</code> to <code>bus: virtio</code> eliminates QEMU's continuous virtual USB controller polling overhead during idle operation.</li>
+</ul>
 <h3 id="3-zero-touch-sysprep-specialization">3. Zero-Touch Sysprep Specialization</h3>
 <p>Golden templates are sealed with Microsoft Sysprep and specialized automatically on first boot from a Kubernetes Secret delivering dynamic hostname assignment and delegated domain join to <code>ad.lambertlab.us</code>, without embedding static machine state into git.</p>
 <h3 id="4-partition-resilient-scheduling-sdn-attachment">4. Partition-Resilient Scheduling &amp; SDN Attachment</h3>
