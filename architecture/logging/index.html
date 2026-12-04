@@ -66,7 +66,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1474,7 +1474,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 * <strong>Kernel EDR (<code>Elastic Defend</code>):</strong> Workstations run GPO-deployed Elastic Defend to stream real-time process execution trees, DLL loads, filesystem mutations, and socket-level network attribution directly into Kibana Security detection rules.</p>
 <h3 id="tier-3-tier-4-kubernetes-infrastructure-wireguard-gelf-streaming">Tier 3 &amp; Tier 4: Kubernetes Infrastructure &amp; WireGuard GELF Streaming</h3>
 <ul>
-<li><strong>Cluster &amp; Host Coverage:</strong> A <code>kube-system</code> DaemonSet collects host syslog/auth telemetry, systemd health, container logs, and <code>kube-state-metrics</code> resource telemetry across all 4 nodes. Both <code>agent-pernode-elastic-agent</code> and <code>fleet-server</code> mount the host <code>/etc/machine-id</code> and <code>/usr/lib/os-release</code> → <code>/etc/os-release</code> (<code>readOnly: true</code>) so ECS <code>host.id</code> and <code>host.os.*</code> reflect each underlying Ubuntu node rather than the RHEL-based container image, and <code>agent-pernode-elastic-agent</code> enables <code>hostPID: true</code> so Osquery can inspect all host processes and listening sockets.</li>
+<li><strong>Cluster &amp; Host Coverage:</strong> A <code>kube-system</code> DaemonSet collects host syslog/auth telemetry, systemd health, container logs, and <code>kube-state-metrics</code> resource telemetry across all 4 nodes. Both <code>agent-pernode-elastic-agent</code> and <code>fleet-server</code> mount the host <code>/etc/machine-id</code> and <code>/usr/lib/os-release</code> → <code>/etc/os-release</code> (<code>readOnly: true</code>) so ECS <code>host.id</code> and <code>host.os.*</code> reflect each underlying Ubuntu node rather than the RHEL-based container image, and <code>agent-pernode-elastic-agent</code> enables <code>hostPID: true</code> plus read-only <code>/sys/class/dmi/id</code> and <code>/var/lib/dpkg</code> mounts so Osquery can inspect host processes, listening sockets, DMI hardware metadata, and installed APT packages.</li>
 <li><strong>Cross-Node Docker GELF Ingestion:</strong> Logstash binds on <code>hostNetwork</code> port <code>12201</code> on <code>workstation</code> so remote hosts (e.g., <code>lenovo</code>) stream container logs over the encrypted Tailscale mesh without wearing out local host SSDs.</li>
 </ul>
 <hr />
