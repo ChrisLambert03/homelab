@@ -12,6 +12,7 @@ agent:
       key: token
   presets:
     perNode:
+      hostPID: true
       resources:
         limits:
           memory: 2000Mi
