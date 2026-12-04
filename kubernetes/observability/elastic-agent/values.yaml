@@ -28,9 +28,9 @@ agent:
           hostPath:
             path: /usr/lib/os-release
             type: File
-        - name: dmi-id
+        - name: dmi-tables
           hostPath:
-            path: /sys/class/dmi/id
+            path: /sys/firmware/dmi/tables
             type: Directory
         - name: dpkg-db
           hostPath:
@@ -43,8 +43,8 @@ agent:
         - name: os-release
           mountPath: /etc/os-release
           readOnly: true
-        - name: dmi-id
-          mountPath: /sys/class/dmi/id
+        - name: dmi-tables
+          mountPath: /sys/firmware/dmi/tables
           readOnly: true
         - name: dpkg-db
           mountPath: /var/lib/dpkg
