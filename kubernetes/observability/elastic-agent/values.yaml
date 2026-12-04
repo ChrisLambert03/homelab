@@ -28,12 +28,26 @@ agent:
           hostPath:
             path: /usr/lib/os-release
             type: File
+        - name: dmi-id
+          hostPath:
+            path: /sys/class/dmi/id
+            type: Directory
+        - name: dpkg-db
+          hostPath:
+            path: /var/lib/dpkg
+            type: Directory
       extraVolumeMounts:
         - name: etc-mid
           mountPath: /etc/machine-id
           readOnly: true
         - name: os-release
           mountPath: /etc/os-release
+          readOnly: true
+        - name: dmi-id
+          mountPath: /sys/class/dmi/id
+          readOnly: true
+        - name: dpkg-db
+          mountPath: /var/lib/dpkg
           readOnly: true
 
 system:
