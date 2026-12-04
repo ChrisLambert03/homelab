@@ -77,6 +77,16 @@ spec:
         automountServiceAccountToken: true
         securityContext:
           runAsUser: 0
+        containers:
+          - name: agent
+            volumeMounts:
+              - name: etc-mid
+                mountPath: /etc/machine-id
+                readOnly: true
         volumes:
           - name: agent-data
             emptyDir: {}
+          - name: etc-mid
+            hostPath:
+              path: /etc/machine-id
+              type: File

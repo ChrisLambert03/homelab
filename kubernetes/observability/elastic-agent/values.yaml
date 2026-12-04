@@ -18,6 +18,15 @@ agent:
         requests:
           cpu: 100m
           memory: 400Mi
+      extraVolumes:
+        - name: etc-mid
+          hostPath:
+            path: /etc/machine-id
+            type: File
+      extraVolumeMounts:
+        - name: etc-mid
+          mountPath: /etc/machine-id
+          readOnly: true
 
 system:
   enabled: true
