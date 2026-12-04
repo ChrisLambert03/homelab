@@ -1288,8 +1288,8 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Sync Engine Architecture</strong></td>
-<td style="text-align: left;"><strong>Microsoft Entra Connect Sync</strong> (<code>2.6.92.0</code>) with <strong>Seamless Single Sign-On</strong></td>
-<td style="text-align: left;">Migrated from Entra Cloud Sync to Entra Connect Sync to enable on-premises Kerberos-backed Seamless SSO (<code>AZUREADSSOACC</code>) alongside Password Hash Sync, using a dedicated least-privilege AD connector account scoped via <code>AdSyncConfig.psm1</code>.</td>
+<td style="text-align: left;"><strong>Microsoft Entra Connect Sync</strong> with <strong>Seamless Single Sign-On</strong></td>
+<td style="text-align: left;">Enables on-premises Kerberos-backed Seamless SSO alongside Password Hash Sync using a dedicated least-privilege AD connector account.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Credential Synchronization</strong></td>
@@ -1299,7 +1299,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 <tr>
 <td style="text-align: left;"><strong>Least-Privilege OU Scoping</strong></td>
 <td style="text-align: left;">Explicit Entra Connect Sync scoping &amp; least-privilege connector permissions</td>
-<td style="text-align: left;">Restricts sync scope to human users and RBAC security groups while granting the AD connector account only the required <code>AdSyncConfig.psm1</code> read and PHS permissions.</td>
+<td style="text-align: left;">Restricts sync scope to human users and RBAC security groups while granting the AD connector account only minimal directory read and Password Hash Sync permissions.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Identity as Code</strong></td>
