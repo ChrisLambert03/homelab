@@ -31,7 +31,7 @@ graph TD
 
 | Virtual Machine | Operating System | Sizing | Storage Backend | Primary Engineering Role |
 | :--- | :--- | :--- | :--- | :--- |
-| **`dc01`** | Windows Server 2025 | 4 vCPU / 8 GiB | 80 GB SAN iSCSI | Primary AD Domain Controller, DNS, AD CS Internal PKI & Entra Cloud Sync |
+| **`dc01`** | Windows Server 2025 | 4 vCPU / 8 GiB | 80 GB SAN iSCSI | Primary AD Domain Controller, DNS, AD CS Internal PKI & Entra Connect Sync |
 | **`opnsense`** | FreeBSD 14 / OPNsense | 4 vCPU / 4 GiB | 40 GB SAN iSCSI | Virtual Edge Firewall, Unbound Recursive DNS & VLAN Gateway |
 | **`win11`** | Windows 11 Enterprise | 4 vCPU / 8 GiB | 64 GB SAN iSCSI | Zero-Touch Domain-Joined Workstation (BitLocker, LAPS, Elastic Defend) |
 | **`pbirs01`** | Windows Server 2025 | 4 vCPU / 8 GiB | 80 GB SAN iSCSI | Power BI Report Server (`ad.lambertlab.us`) paired with Multus-attached `sql01` (`StatefulSet`) |

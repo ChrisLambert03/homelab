@@ -17,7 +17,7 @@ graph TD
 
     subgraph DC01VM["Windows Server 2025 Domain Controller (dc01)"]
         ADDS["Active Directory Domain Services<br/>ad.lambertlab.us"]
-        CloudSync["Microsoft Entra Cloud Sync<br/>Group Managed Service Account"]
+        ConnectSync["Microsoft Entra Connect Sync<br/>Least-Privilege AD Connector + Seamless SSO"]
         LDAPS["LDAPS :636 & AD CS Internal PKI"]
         DNS["Active Directory DDNS :53"]
     end
@@ -27,9 +27,9 @@ graph TD
     end
 
     TFModule -->|"WinRM Management"| ADDS
-    ADDS -->|"Password Hash Sync (TLS)"| CloudSync
-    CloudSync -->|"Scoped OU Sync (< 2m latency)"| EntraUsers
-    CloudSync -->|"Scoped RBAC Groups"| EntraGroups
+    ADDS -->|"Password Hash Sync + Kerberos SSO (TLS)"| ConnectSync
+    ConnectSync -->|"Scoped OU Sync"| EntraUsers
+    ConnectSync -->|"Scoped RBAC Groups"| EntraGroups
     OIDCApps -->|"Entra ID OIDC SSO + MFA"| EntraUsers
     LDAPS -.->|"In-Cluster LDAPS Auth & Entity Sync"| OIDCApps
 ```
@@ -41,9 +41,9 @@ graph TD
 | Design Element | Implementation | Architectural Rationale |
 | :--- | :--- | :--- |
 | **Directory Topology** | Separate `ad.lambertlab.us` forest with `lambertlab.us` UPN suffix | Isolates internal AD DNS zones from public apex records while enabling seamless `user@lambertlab.us` cloud/on-prem sign-ins. |
-| **Cloud Sync Architecture** | Lightweight **Entra Cloud Sync Agent** (Group Managed Service Account) | Eliminates heavyweight legacy AD Connect VMs and local SQL databases; automatically rotates service credentials every 30 days with zero manual intervention. |
-| **Credential Synchronization** | Salted HMAC-SHA256 Password Hash Sync over TLS 1.3 | Delivers sub-2-minute cloud password sync without ever exposing cleartext credentials or requiring exposed on-prem federation endpoints. |
-| **Least-Privilege OU Scoping** | Explicit Cloud Sync scoping filters on Users & Security Groups | Prevents internal service accounts and infrastructure machine objects from synchronizing to the cloud tenant. |
+| **Sync Engine Architecture** | **Microsoft Entra Connect Sync** (`2.6.92.0`) with **Seamless Single Sign-On** | Migrated from Entra Cloud Sync to Entra Connect Sync to enable on-premises Kerberos-backed Seamless SSO (`AZUREADSSOACC`) alongside Password Hash Sync, using a dedicated least-privilege AD connector account scoped via `AdSyncConfig.psm1`. |
+| **Credential Synchronization** | Salted HMAC-SHA256 Password Hash Sync over TLS 1.3 | Delivers automated cloud password hash synchronization without ever exposing cleartext credentials or requiring exposed on-prem federation endpoints. |
+| **Least-Privilege OU Scoping** | Explicit Entra Connect Sync scoping & least-privilege connector permissions | Restricts sync scope to human users and RBAC security groups while granting the AD connector account only the required `AdSyncConfig.psm1` read and PHS permissions. |
 | **Identity as Code** | Declarative Terraform (`active_directory` module) + HashiCorp Vault | Version-controls OUs, security groups, users, and integration bind accounts with credentials sourced securely from Vault rather than plaintext HCL. |
 
 ---

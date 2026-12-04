@@ -17,7 +17,7 @@ Welcome to **LambertLab**, a self-hosted, bare-metal production cloud and **Zero
 | **Control Plane & Compute** | 4-Node Bare-Metal Cluster · Upstream `kubeadm` (`v1.37`) · 3-Node Stacked `etcd` · `kube-vip` · NVIDIA RTX A4500 GPU | Single-node failure resilience with isolated dual-socket ECC compute for SIEM & VMs |
 | **GitOps & Infrastructure as Code (IaC)** | ArgoCD HA (40+ Apps, 10 Waves) · Terraform (Cloudflare DNS, Active Directory, Docker) · Ansible (Bare-Metal Nodes) · Vault + ESO · `kubeconform` CI | 100% declarative Kubernetes, cloud DNS, directory, and bare-metal host state with zero plaintext secrets in Git |
 | **Networking & Zero-Trust** | Cilium eBPF (`kube-proxy`-less + L2 LB) · Kube-OVN Geneve L2 VPC · Multus · CoreDNS Split-Horizon · Traefik · Tailscale | O(1) eBPF kernel service routing, Default-Deny microsegmentation, isolated Geneve L2 VM VPCs with embedded IPAM/DHCP, and two-tier IP + SSO ingress |
-| **Hybrid Identity (Active Directory / Entra ID)** | Windows Server 2025 Active Directory · Microsoft Entra Cloud Sync · AD CS PKI · Native K8s OIDC RBAC · GPO (BitLocker vTPM + LAPS) | Hybrid cloud/on-prem SSO & directory sync, instant token-expiry RBAC revocation, and automated GPO endpoint hardening |
+| **Hybrid Identity (Active Directory / Entra ID)** | Windows Server 2025 Active Directory · Microsoft Entra Connect Sync (PHS + Seamless SSO) · AD CS PKI · Native K8s OIDC RBAC · GPO (BitLocker vTPM + LAPS) | Hybrid cloud/on-prem SSO & directory sync, instant token-expiry RBAC revocation, and automated GPO endpoint hardening |
 | **Virtualization & Storage** | KubeVirt (`v1.10`) · OVMF Secure Boot + vTPM 2.0 · TerraMaster SAN iSCSI · Longhorn CSI · NFSv4 | Side-by-side Windows/OPNsense VMs & containers sharing unified Kubernetes scheduling & retention guarantees |
 | **Security Information & Event Management (SIEM) & EDR** | ECK Operator (`9.x`) · Elasticsearch · Kibana · Logstash · Elastic Fleet & Defend EDR · AutoOps Cloud | Multi-tier correlation across firewall flows, recursive DNS, AD security logs, kernel EDR, and container metrics |
 
@@ -75,7 +75,7 @@ graph TD
     - **[GitOps & Infrastructure as Code](architecture/gitops.md)** — ArgoCD 10-wave dependency orchestration, Terraform/Ansible automation, and pre-merge CI validation.
     - **[Networking & Zero-Trust Ingress](architecture/networking.md)** — Cilium eBPF, Kube-OVN Geneve L2 VPC, Split-Horizon DNS, and two-tier Traefik ingress filtering.
     - **[Tiered Storage & SAN](architecture/storage.md)** — Matching iSCSI SAN LUNs, replicated Longhorn CSI, NFSv4 pools, and node-pinned NVMe to workload I/O profiles.
-    - **[Hybrid Identity & Endpoints](architecture/identity.md)** — Windows Server 2025 AD + Entra Cloud Sync, native Kubernetes Entra RBAC, LAPS, and vTPM BitLocker.
+    - **[Hybrid Identity & Endpoints](architecture/identity.md)** — Windows Server 2025 AD + Entra Connect Sync (Seamless SSO), native Kubernetes Entra RBAC, LAPS, and vTPM BitLocker.
     - **[KubeVirt Virtualization](architecture/virtualization.md)** — Secure Boot + vTPM 2.0 Windows VMs, automated Sysprep pipelines, line-rate SAN flashing, and `managedTap` SDN.
     - **[Guacamole Zero-Client Bastion](architecture/guacamole.md)** — Multi-provider OIDC/LDAPS auth chaining, dynamic JVM PKI injection, and direct VPC access.
     - **[Enterprise SIEM, EDR & Telemetry](architecture/logging.md)** — 4-tier ECK telemetry pipelines (OPNsense, AD, EDR, K8s), AutoOps diagnostics, and single-node ILM stability.

@@ -18,7 +18,7 @@ This section documents the virtual machines, edge routing firewalls, and remote 
 * **Key Configuration:**
   * Red Hat VirtIO paravirtualized SCSI storage (`viostor`) and network (`NetKVM`) drivers.
   * VirtIO USB tablet device for pixel-perfect VNC mouse coordination.
-  * Hosts the **Microsoft Entra Cloud Sync Agent** isolated under a Windows Group Managed Service Account with Password Hash Sync (PHS) to Entra ID.
+  * Hosts **Microsoft Entra Connect Sync** (`2.6.92.0`) with a least-privilege AD connector service account (`AdSyncConfig.psm1`), **Password Hash Synchronization (PHS)**, and **Seamless Single Sign-On** (`AZUREADSSOACC`) to Entra ID.
   * Internal Enterprise CA (`lambertlab-DC01-CA`) providing certificates for domain-joined services.
 
 ---
