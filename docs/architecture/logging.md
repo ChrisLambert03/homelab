@@ -148,7 +148,7 @@ sequenceDiagram
 * **Kernel EDR (`Elastic Defend`):** Workstations run GPO-deployed Elastic Defend to stream real-time process execution trees, DLL loads, filesystem mutations, and socket-level network attribution directly into Kibana Security detection rules.
 
 ### Tier 3 & Tier 4: Kubernetes Infrastructure & WireGuard GELF Streaming
-* **Cluster & Host Coverage:** A `kube-system` DaemonSet collects host syslog/auth telemetry, systemd health, container logs, and `kube-state-metrics` resource telemetry across all 4 nodes. Both `agent-pernode-elastic-agent` and `fleet-server` mount the host `/etc/machine-id` (`readOnly: true`) so ECS `host.id` reflects each underlying node's unique machine ID rather than the container image's baked-in ID.
+* **Cluster & Host Coverage:** A `kube-system` DaemonSet collects host syslog/auth telemetry, systemd health, container logs, and `kube-state-metrics` resource telemetry across all 4 nodes. Both `agent-pernode-elastic-agent` and `fleet-server` mount the host `/etc/machine-id` and `/usr/lib/os-release` → `/etc/os-release` (`readOnly: true`) so ECS `host.id` and `host.os.*` reflect each underlying Ubuntu node rather than the RHEL-based container image.
 * **Cross-Node Docker GELF Ingestion:** Logstash binds on `hostNetwork` port `12201` on `workstation` so remote hosts (e.g., `lenovo`) stream container logs over the encrypted Tailscale mesh without wearing out local host SSDs.
 
 ---

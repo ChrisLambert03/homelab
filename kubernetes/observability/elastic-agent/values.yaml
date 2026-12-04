@@ -23,9 +23,16 @@ agent:
           hostPath:
             path: /etc/machine-id
             type: File
+        - name: os-release
+          hostPath:
+            path: /usr/lib/os-release
+            type: File
       extraVolumeMounts:
         - name: etc-mid
           mountPath: /etc/machine-id
+          readOnly: true
+        - name: os-release
+          mountPath: /etc/os-release
           readOnly: true
 
 system:
