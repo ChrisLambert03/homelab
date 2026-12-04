@@ -13,6 +13,9 @@ agent:
   presets:
     perNode:
       hostPID: true
+      securityContext:
+        appArmorProfile:
+          type: Unconfined
       resources:
         limits:
           memory: 2000Mi
