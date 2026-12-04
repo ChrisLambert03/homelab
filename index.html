@@ -64,7 +64,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1228,7 +1228,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Hybrid Identity (Active Directory / Entra ID)</strong></td>
-<td style="text-align: left;">Windows Server 2025 Active Directory · Microsoft Entra Cloud Sync · AD CS PKI · Native K8s OIDC RBAC · GPO (BitLocker vTPM + LAPS)</td>
+<td style="text-align: left;">Windows Server 2025 Active Directory · Microsoft Entra Connect Sync (PHS + Seamless SSO) · AD CS PKI · Native K8s OIDC RBAC · GPO (BitLocker vTPM + LAPS)</td>
 <td style="text-align: left;">Hybrid cloud/on-prem SSO &amp; directory sync, instant token-expiry RBAC revocation, and automated GPO endpoint hardening</td>
 </tr>
 <tr>
@@ -1312,7 +1312,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 <li><strong><a href="architecture/gitops/">GitOps &amp; Infrastructure as Code</a></strong> — ArgoCD 10-wave dependency orchestration, Terraform/Ansible automation, and pre-merge CI validation.</li>
 <li><strong><a href="architecture/networking/">Networking &amp; Zero-Trust Ingress</a></strong> — Cilium eBPF, Kube-OVN Geneve L2 VPC, Split-Horizon DNS, and two-tier Traefik ingress filtering.</li>
 <li><strong><a href="architecture/storage/">Tiered Storage &amp; SAN</a></strong> — Matching iSCSI SAN LUNs, replicated Longhorn CSI, NFSv4 pools, and node-pinned NVMe to workload I/O profiles.</li>
-<li><strong><a href="architecture/identity/">Hybrid Identity &amp; Endpoints</a></strong> — Windows Server 2025 AD + Entra Cloud Sync, native Kubernetes Entra RBAC, LAPS, and vTPM BitLocker.</li>
+<li><strong><a href="architecture/identity/">Hybrid Identity &amp; Endpoints</a></strong> — Windows Server 2025 AD + Entra Connect Sync (Seamless SSO), native Kubernetes Entra RBAC, LAPS, and vTPM BitLocker.</li>
 <li><strong><a href="architecture/virtualization/">KubeVirt Virtualization</a></strong> — Secure Boot + vTPM 2.0 Windows VMs, automated Sysprep pipelines, line-rate SAN flashing, and <code>managedTap</code> SDN.</li>
 <li><strong><a href="architecture/guacamole/">Guacamole Zero-Client Bastion</a></strong> — Multi-provider OIDC/LDAPS auth chaining, dynamic JVM PKI injection, and direct VPC access.</li>
 <li><strong><a href="architecture/logging/">Enterprise SIEM, EDR &amp; Telemetry</a></strong> — 4-tier ECK telemetry pipelines (OPNsense, AD, EDR, K8s), AutoOps diagnostics, and single-node ILM stability.</li>

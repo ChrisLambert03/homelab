@@ -66,7 +66,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1315,7 +1315,7 @@
 <li><strong>Key Configuration:</strong></li>
 <li>Red Hat VirtIO paravirtualized SCSI storage (<code>viostor</code>) and network (<code>NetKVM</code>) drivers.</li>
 <li>VirtIO USB tablet device for pixel-perfect VNC mouse coordination.</li>
-<li>Hosts the <strong>Microsoft Entra Cloud Sync Agent</strong> isolated under a Windows Group Managed Service Account with Password Hash Sync (PHS) to Entra ID.</li>
+<li>Hosts <strong>Microsoft Entra Connect Sync</strong> (<code>2.6.92.0</code>) with a least-privilege AD connector service account (<code>AdSyncConfig.psm1</code>), <strong>Password Hash Synchronization (PHS)</strong>, and <strong>Seamless Single Sign-On</strong> (<code>AZUREADSSOACC</code>) to Entra ID.</li>
 <li>Internal Enterprise CA (<code>lambertlab-DC01-CA</code>) providing certificates for domain-joined services.</li>
 </ul>
 <hr />

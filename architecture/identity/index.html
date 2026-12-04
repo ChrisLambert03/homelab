@@ -66,7 +66,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1253,7 +1253,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 
     subgraph DC01VM["Windows Server 2025 Domain Controller (dc01)"]
         ADDS["Active Directory Domain Services&lt;br/&gt;ad.lambertlab.us"]
-        CloudSync["Microsoft Entra Cloud Sync&lt;br/&gt;Group Managed Service Account"]
+        ConnectSync["Microsoft Entra Connect Sync&lt;br/&gt;Least-Privilege AD Connector + Seamless SSO"]
         LDAPS["LDAPS :636 &amp; AD CS Internal PKI"]
         DNS["Active Directory DDNS :53"]
     end
@@ -1263,9 +1263,9 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     end
 
     TFModule --&gt;|"WinRM Management"| ADDS
-    ADDS --&gt;|"Password Hash Sync (TLS)"| CloudSync
-    CloudSync --&gt;|"Scoped OU Sync (&lt; 2m latency)"| EntraUsers
-    CloudSync --&gt;|"Scoped RBAC Groups"| EntraGroups
+    ADDS --&gt;|"Password Hash Sync + Kerberos SSO (TLS)"| ConnectSync
+    ConnectSync --&gt;|"Scoped OU Sync"| EntraUsers
+    ConnectSync --&gt;|"Scoped RBAC Groups"| EntraGroups
     OIDCApps --&gt;|"Entra ID OIDC SSO + MFA"| EntraUsers
     LDAPS -.-&gt;|"In-Cluster LDAPS Auth &amp; Entity Sync"| OIDCApps</code></pre> 
     
@@ -1287,19 +1287,19 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 <td style="text-align: left;">Isolates internal AD DNS zones from public apex records while enabling seamless <code>user@lambertlab.us</code> cloud/on-prem sign-ins.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Cloud Sync Architecture</strong></td>
-<td style="text-align: left;">Lightweight <strong>Entra Cloud Sync Agent</strong> (Group Managed Service Account)</td>
-<td style="text-align: left;">Eliminates heavyweight legacy AD Connect VMs and local SQL databases; automatically rotates service credentials every 30 days with zero manual intervention.</td>
+<td style="text-align: left;"><strong>Sync Engine Architecture</strong></td>
+<td style="text-align: left;"><strong>Microsoft Entra Connect Sync</strong> (<code>2.6.92.0</code>) with <strong>Seamless Single Sign-On</strong></td>
+<td style="text-align: left;">Migrated from Entra Cloud Sync to Entra Connect Sync to enable on-premises Kerberos-backed Seamless SSO (<code>AZUREADSSOACC</code>) alongside Password Hash Sync, using a dedicated least-privilege AD connector account scoped via <code>AdSyncConfig.psm1</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Credential Synchronization</strong></td>
 <td style="text-align: left;">Salted HMAC-SHA256 Password Hash Sync over TLS 1.3</td>
-<td style="text-align: left;">Delivers sub-2-minute cloud password sync without ever exposing cleartext credentials or requiring exposed on-prem federation endpoints.</td>
+<td style="text-align: left;">Delivers automated cloud password hash synchronization without ever exposing cleartext credentials or requiring exposed on-prem federation endpoints.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Least-Privilege OU Scoping</strong></td>
-<td style="text-align: left;">Explicit Cloud Sync scoping filters on Users &amp; Security Groups</td>
-<td style="text-align: left;">Prevents internal service accounts and infrastructure machine objects from synchronizing to the cloud tenant.</td>
+<td style="text-align: left;">Explicit Entra Connect Sync scoping &amp; least-privilege connector permissions</td>
+<td style="text-align: left;">Restricts sync scope to human users and RBAC security groups while granting the AD connector account only the required <code>AdSyncConfig.psm1</code> read and PHS permissions.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Identity as Code</strong></td>
