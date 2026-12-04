@@ -41,9 +41,9 @@ graph TD
 | Design Element | Implementation | Architectural Rationale |
 | :--- | :--- | :--- |
 | **Directory Topology** | Separate `ad.lambertlab.us` forest with `lambertlab.us` UPN suffix | Isolates internal AD DNS zones from public apex records while enabling seamless `user@lambertlab.us` cloud/on-prem sign-ins. |
-| **Sync Engine Architecture** | **Microsoft Entra Connect Sync** (`2.6.92.0`) with **Seamless Single Sign-On** | Migrated from Entra Cloud Sync to Entra Connect Sync to enable on-premises Kerberos-backed Seamless SSO (`AZUREADSSOACC`) alongside Password Hash Sync, using a dedicated least-privilege AD connector account scoped via `AdSyncConfig.psm1`. |
+| **Sync Engine Architecture** | **Microsoft Entra Connect Sync** with **Seamless Single Sign-On** | Enables on-premises Kerberos-backed Seamless SSO alongside Password Hash Sync using a dedicated least-privilege AD connector account. |
 | **Credential Synchronization** | Salted HMAC-SHA256 Password Hash Sync over TLS 1.3 | Delivers automated cloud password hash synchronization without ever exposing cleartext credentials or requiring exposed on-prem federation endpoints. |
-| **Least-Privilege OU Scoping** | Explicit Entra Connect Sync scoping & least-privilege connector permissions | Restricts sync scope to human users and RBAC security groups while granting the AD connector account only the required `AdSyncConfig.psm1` read and PHS permissions. |
+| **Least-Privilege OU Scoping** | Explicit Entra Connect Sync scoping & least-privilege connector permissions | Restricts sync scope to human users and RBAC security groups while granting the AD connector account only minimal directory read and Password Hash Sync permissions. |
 | **Identity as Code** | Declarative Terraform (`active_directory` module) + HashiCorp Vault | Version-controls OUs, security groups, users, and integration bind accounts with credentials sourced securely from Vault rather than plaintext HCL. |
 
 ---
