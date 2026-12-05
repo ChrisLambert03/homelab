@@ -33,6 +33,11 @@ jellyfin:
       value: "all"                 # needed for NVENC/NVDEC libraries to be injected
     - name: JELLYFIN_PublishedServerUrl
       value: "https://jellyfin.lambertlab.us"
+    - name: JELLYFIN_OIDC_SECRET
+      valueFrom:
+        secretKeyRef:
+          name: jellyfin-oidc-auth
+          key: client-secret
 
 persistence:
   config:
