@@ -50,7 +50,7 @@ guacamole:
     - name: LDAP_USER_BASE_DN
       value: "OU=Users,OU=LambertLab,DC=ad,DC=lambertlab,DC=us"
     - name: LDAP_USERNAME_ATTRIBUTE
-      value: "sAMAccountName"
+      value: "userPrincipalName"
     - name: LDAP_USER_SEARCH_FILTER
       value: "(objectClass=user)"
     - name: LDAP_GROUP_BASE_DN
