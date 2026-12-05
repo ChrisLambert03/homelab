@@ -80,4 +80,29 @@ resource "ad_group" "gpo_elastic_agent_workstations" {
   description      = "Security group for Elastic Agent enrollment and hardening GPO targeting on workstations"
 }
 
+resource "ad_group" "jellyfin_admins" {
+  name             = "Jellyfin-Admins"
+  sam_account_name = "Jellyfin-Admins"
+  scope            = "global"
+  category         = "security"
+  container        = ad_ou.groups.dn
+  description      = "Jellyfin Media Server Administrators"
+}
+
+resource "ad_group_membership" "jellyfin_admins" {
+  group_id = ad_group.jellyfin_admins.id
+  group_members = [
+    ad_user.chris.id
+  ]
+}
+
+resource "ad_group" "jellyfin_users" {
+  name             = "Jellyfin-Users"
+  sam_account_name = "Jellyfin-Users"
+  scope            = "global"
+  category         = "security"
+  container        = ad_ou.groups.dn
+  description      = "Jellyfin Media Server Standard Users"
+}
+
 
