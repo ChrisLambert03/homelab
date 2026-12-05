@@ -1,26 +1,21 @@
 ---
-name: Homelab CI
+name: Terraform CI
+
 "on":
   push:
     branches:
       - main
-    paths-ignore:
-      - "docs/**"
-      - "mkdocs.yml"
-      - "README.md"
-      - ".github/workflows/docs.yml"
+    paths:
+      - "terraform/**"
+      - ".tflint.hcl"
+      - ".github/workflows/terraform.yaml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  scan:
-    permissions:
-      contents: read
-      security-events: write
-      actions: read
-
+  terraform:
     runs-on: self-hosted
     steps:
       - name: Pre-cleanup Workspace
@@ -33,27 +28,8 @@ jobs:
           clean: true
           fetch-depth: 0
 
-      - name: TruffleHog Secret Scan
-        uses: trufflesecurity/trufflehog@v3.97.5
-        with:
-          extra_args: --results=verified,unknown
-
       - name: Add local bin to PATH
         run: echo "$HOME/.local/bin" >> $GITHUB_PATH
-
-      - name: Write config files
-        run: |
-          echo "${{ secrets.ANSIBLE_CFG }}" > ansible/ansible.cfg
-          echo "${{ secrets.INVENTORY }}" > ansible/homelab-nodes
-
-      - name: Install Ansible collections
-        run: ansible-galaxy collection install community.crypto
-
-      - name: Ansible Lint
-        run: ansible-lint ansible/
-
-      - name: YAML Lint
-        run: yamllint .
 
       - name: Terraform fmt
         run: terraform fmt -check -recursive

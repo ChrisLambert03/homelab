@@ -1,0 +1,46 @@
+---
+name: Ansible CI
+
+"on":
+  push:
+    branches:
+      - main
+    paths:
+      - "ansible/**"
+      - ".yamllint"
+      - ".github/workflows/ansible.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ansible:
+    runs-on: self-hosted
+    steps:
+      - name: Pre-cleanup Workspace
+        run: |
+          sudo rm -rf ${{ github.workspace }}/../_temp/*
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          clean: true
+          fetch-depth: 0
+
+      - name: Add local bin to PATH
+        run: echo "$HOME/.local/bin" >> $GITHUB_PATH
+
+      - name: Write config files
+        run: |
+          echo "${{ secrets.ANSIBLE_CFG }}" > ansible/ansible.cfg
+          echo "${{ secrets.INVENTORY }}" > ansible/homelab-nodes
+
+      - name: Install Ansible collections
+        run: ansible-galaxy collection install community.crypto
+
+      - name: Ansible Lint
+        run: ansible-lint ansible/
+
+      - name: YAML Lint
+        run: yamllint ansible/

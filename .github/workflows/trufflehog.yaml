@@ -1,0 +1,34 @@
+---
+name: Secret Scan (TruffleHog)
+
+"on":
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trufflehog:
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    runs-on: self-hosted
+    steps:
+      - name: Pre-cleanup Workspace
+        run: |
+          sudo rm -rf ${{ github.workspace }}/../_temp/*
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          clean: true
+          fetch-depth: 0
+
+      - name: TruffleHog Secret Scan
+        uses: trufflesecurity/trufflehog@v3.97.5
+        with:
+          extra_args: --results=verified,unknown
