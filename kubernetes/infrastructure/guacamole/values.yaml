@@ -54,7 +54,9 @@ guacamole:
     - name: LDAP_USER_SEARCH_FILTER
       value: "(objectClass=user)"
     - name: LDAP_GROUP_BASE_DN
-      value: "OU=LambertLab,DC=ad,DC=lambertlab,DC=us"
+      value: "OU=Security Groups,OU=LambertLab,DC=ad,DC=lambertlab,DC=us"
+    - name: LDAP_GROUP_SEARCH_FILTER
+      value: "(objectClass=group)"
     - name: LDAP_GROUP_NAME_ATTRIBUTE
       value: "cn"
     - name: LDAP_GROUP_MEMBER_ATTRIBUTE
