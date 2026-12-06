@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Production-Level Hybrid Cloud, KubeVirt, and GitOps Documentation">
+        <meta name="description" content="Hybrid Cloud, KubeVirt, and GitOps Infrastructure Documentation">
       
       
         <meta name="author" content="Chris Lambert">
@@ -66,7 +66,7 @@
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="LambertLab Infrastructure Docs" />
-<meta property="og:description" content="Production-Level Hybrid Cloud, KubeVirt, and GitOps Documentation" />
+<meta property="og:description" content="Hybrid Cloud, KubeVirt, and GitOps Infrastructure Documentation" />
 <meta property="og:image" content="https://docs.lambertlab.us/assets/images/social/index.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
@@ -74,7 +74,7 @@
 <meta property="og:url" content="https://docs.lambertlab.us/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="LambertLab Infrastructure Docs" />
-<meta property="twitter:description" content="Production-Level Hybrid Cloud, KubeVirt, and GitOps Documentation" />
+<meta property="twitter:description" content="Hybrid Cloud, KubeVirt, and GitOps Infrastructure Documentation" />
 <meta property="twitter:image" content="https://docs.lambertlab.us/assets/images/social/index.png" />
 <meta name="panzoom-theme" content="material">
 <meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
@@ -96,7 +96,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#lambertlab-enterprise-infrastructure-platform-engineering" class="md-skip">
+        <a href="#lambertlab-infrastructure-platform-engineering" class="md-skip">
           Skip to content
         </a>
       
@@ -1211,7 +1211,7 @@
   
 
 
-<h1 id="lambertlab-enterprise-infrastructure-platform-engineering">LambertLab Enterprise Infrastructure &amp; Platform Engineering</h1>
+<h1 id="lambertlab-infrastructure-platform-engineering">LambertLab Infrastructure &amp; Platform Engineering</h1>
 <p><a href="https://github.com/ChrisLambert03/homelab/actions/workflows/trufflehog.yaml"><img alt="Secret Scan (TruffleHog)" src="https://github.com/ChrisLambert03/homelab/actions/workflows/trufflehog.yaml/badge.svg" /></a>
 <a href="https://github.com/ChrisLambert03/homelab/actions/workflows/docs.yml"><img alt="Deploy Documentation" src="https://github.com/ChrisLambert03/homelab/actions/workflows/docs.yml/badge.svg" /></a>
 <a href="https://kubernetes.io"><img alt="Kubernetes" src="https://img.shields.io/badge/Kubernetes-kubeadm_v1.37-326CE5?logo=kubernetes&amp;logoColor=white" /></a>
@@ -1225,7 +1225,7 @@
 <a href="https://traefik.io"><img alt="Traefik" src="https://img.shields.io/badge/Ingress-Traefik-24A1C1?logo=traefikproxy&amp;logoColor=white" /></a>
 <a href="https://tailscale.com"><img alt="Tailscale" src="https://img.shields.io/badge/Mesh_VPN-Tailscale-242424?logo=tailscale&amp;logoColor=white" /></a>
 <a href="https://learn.microsoft.com/en-us/entra/identity/"><img alt="Entra ID" src="https://img.shields.io/badge/Identity-Entra_ID_%2B_AD-0078D4?logo=microsoftazure&amp;logoColor=white" /></a></p>
-<p>Welcome to <strong>LambertLab</strong>, a self-hosted, bare-metal production cloud and <strong>Zero-Trust enterprise infrastructure portfolio</strong> orchestrated declaratively through <strong>10-Wave GitOps</strong>, <strong>Kubernetes High Availability</strong>, <strong>Software-Defined Networking</strong>, and <strong>Full-Stack Security Telemetry</strong>.</p>
+<p>Welcome to <strong>LambertLab</strong>, a self-hosted, bare-metal <strong>Zero-Trust infrastructure portfolio</strong> orchestrated declaratively through <strong>10-Wave GitOps</strong>, <strong>Kubernetes High Availability</strong>, <strong>Software-Defined Networking</strong>, and <strong>Full-Stack Security Telemetry</strong>.</p>
 <hr />
 <h2 id="platform-at-a-glance">🎯 Platform at a Glance</h2>
 <table>
@@ -1239,13 +1239,13 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>Control Plane &amp; Compute</strong></td>
-<td style="text-align: left;">4-Node Bare-Metal Cluster · Upstream <code>kubeadm</code> (<code>v1.37</code>) · 3-Node Stacked <code>etcd</code> · <code>kube-vip</code> · NVIDIA RTX A4500 GPU</td>
+<td style="text-align: left;">4-Node Physical Cluster · Upstream <code>kubeadm</code> (<code>v1.37</code>) · 3-Node Stacked <code>etcd</code> · <code>kube-vip</code> · NVIDIA RTX A4500 GPU</td>
 <td style="text-align: left;">Single-node failure resilience with isolated dual-socket ECC compute for SIEM &amp; VMs</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>GitOps &amp; Infrastructure as Code (IaC)</strong></td>
-<td style="text-align: left;">ArgoCD HA (40+ Apps, 10 Waves) · Terraform (Cloudflare DNS, Active Directory, Docker) · Ansible (Bare-Metal Nodes) · Vault + ESO · <code>kubeconform</code> CI</td>
-<td style="text-align: left;">100% declarative Kubernetes, cloud DNS, directory, and bare-metal host state with zero plaintext secrets in Git</td>
+<td style="text-align: left;">ArgoCD HA (40+ Apps, 10 Waves) · Terraform (Cloudflare DNS, Active Directory, Docker) · Ansible (Host Provisioning) · Vault + ESO · <code>kubeconform</code> CI</td>
+<td style="text-align: left;">100% declarative Kubernetes, cloud DNS, directory, and host OS state with zero plaintext secrets in Git</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Networking &amp; Zero-Trust</strong></td>
@@ -1301,7 +1301,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
         Traefik --&gt; Vault["HashiCorp Vault + ESO&lt;br/&gt;(Dynamic Secrets)"]
     end
 
-    subgraph K8s["Bare-Metal Kubernetes HA (kubeadm v1.37 / Cilium eBPF)"]
+    subgraph K8s["Kubernetes HA Cluster (kubeadm v1.37 / Cilium eBPF)"]
         ControlPlane["3-Node Stacked etcd Quorum&lt;br/&gt;(optiplex, opti74, opti76 + kube-vip VIP)"]
         CoreDNS["CoreDNS Forwarder &amp; Split-Horizon&lt;br/&gt;(Dual-Homed Multus AD Lookup)"]
         Workstation["Heavy Compute Worker (workstation)&lt;br/&gt;Dual Xeon 16c/32t · 128 GB ECC · RTX A4500"]
@@ -1310,7 +1310,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     subgraph SDN["Kube-OVN Geneve L2 VPC (ovn-ad-vpc · 10.10.0.0/24)"]
         OPNsense["OPNsense Virtual Firewall&lt;br/&gt;Gateway + Unbound DNS"]
         DC01["Windows Server 2025 (DC01)&lt;br/&gt;AD DS · LDAPS :636 · AD CS · Entra Sync"]
-        Win11["Windows 11 / Power BI / SQL Server&lt;br/&gt;Zero-Touch Sysprep · BitLocker · LAPS · EDR"]
+        Win11["Windows 11 / Power BI / SQL Server&lt;br/&gt;Unattended Sysprep · BitLocker · LAPS · EDR"]
         Guac -.-&gt;|Multus Geneve Overlay| Win11
         CoreDNS -.-&gt;|Active Health-Checked DNS| DC01
     end
@@ -1338,7 +1338,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 19h1a1 1 0 0 1 1 1h7v2h-7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1H2v-2h7a1 1 0 0 1 1-1h1v-2H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-7zM4 3h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m5 4h1V5H9zm0 8h1v-2H9zM5 5v2h2V5zm0 8v2h2v-2z"/></svg></span> <strong>Hardware &amp; Quorum Topology</strong></p>
 <hr />
-<p>Heterogeneous bare-metal fleet, 2/3 stacked <code>etcd</code> HA, and dual-socket GPU workload isolation.</p>
+<p>Heterogeneous 4-node physical fleet, 2/3 stacked <code>etcd</code> HA, and dual-socket GPU workload isolation.</p>
 <p><a href="architecture/hardware/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Explore Hardware</a></p>
 </li>
 <li>
@@ -1378,7 +1378,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 <p><a href="architecture/guacamole/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Explore Guacamole</a></p>
 </li>
 <li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m5.86 10.31C16.23 21.22 14.28 22.45 12 23c-2.56-.61-4.7-2.07-6.42-4.37C3.86 16.34 3 13.8 3 11V5l9-4 9 4v6c0 2.39-.64 4.61-1.92 6.67l-2.91-2.91c.52-.79.83-1.76.83-2.76a5 5 0 0 0-5-5 5 5 0 0 0-5 5 5 5 0 0 0 5 5c1 0 1.97-.31 2.76-.83z"/></svg></span> <strong>Enterprise SIEM, EDR &amp; Telemetry</strong></p>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m5.86 10.31C16.23 21.22 14.28 22.45 12 23c-2.56-.61-4.7-2.07-6.42-4.37C3.86 16.34 3 13.8 3 11V5l9-4 9 4v6c0 2.39-.64 4.61-1.92 6.67l-2.91-2.91c.52-.79.83-1.76.83-2.76a5 5 0 0 0-5-5 5 5 0 0 0-5 5 5 5 0 0 0 5 5c1 0 1.97-.31 2.76-.83z"/></svg></span> <strong>Elastic SIEM, EDR &amp; Telemetry</strong></p>
 <hr />
 <p>4-tier ECK telemetry pipelines (OPNsense, AD, EDR, K8s), AutoOps diagnostics, and single-node ILM stability.</p>
 <p><a href="architecture/logging/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Explore SIEM &amp; Logging</a></p>
@@ -1387,7 +1387,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 </div>
 </div>
 <div class="tabbed-block">
-<p>Inspect every deployed application and how the platform evolved to solve real production engineering constraints:</p>
+<p>Inspect every deployed application and how the platform evolved to solve real infrastructure engineering constraints:</p>
 <div class="grid cards" markdown>
 <ul>
 <li>
@@ -1399,7 +1399,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9H0l4 4 4-4H5a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.5 0-2.91-.5-4.06-1.3L6.5 19.14A9.1 9.1 0 0 0 12 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9m2 9a2 2 0 0 0-2-2 2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2"/></svg></span> <strong>Disaster Recovery &amp; Resilience</strong></p>
 <hr />
-<p>Deterministic cold-boot recovery chain, quorum preservation rules, and dual-identity break-glass safeguards.</p>
+<p>Staged cold-boot recovery chain, quorum preservation rules, and dual-identity break-glass safeguards.</p>
 <p><a href="reliability/disaster-recovery/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> View DR Runbook</a></p>
 </li>
 <li>
@@ -1436,7 +1436,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>ansible/</code></strong></td>
-<td style="text-align: left;">Bare-metal host preparation, iSCSI timeouts, multipath safety &amp; NIC offload tuning</td>
+<td style="text-align: left;">Physical host preparation, iSCSI timeouts, multipath safety &amp; NIC offload tuning</td>
 <td style="text-align: left;"><a href="https://github.com/ChrisLambert03/homelab/tree/main/ansible"><code>ansible/</code></a></td>
 </tr>
 <tr>
@@ -1466,7 +1466,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 01:16:37 UTC">December 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 01:30:24 UTC">December 6, 2026</span>
   </span>
 
     
