@@ -22,6 +22,12 @@ pluginsManager:
       - name: trivy
         source: https://artifacthub.io/packages/headlamp/headlamp-trivy/headlamp_trivy
         version: 0.3.2
+      - name: cert-manager
+        source: https://artifacthub.io/packages/headlamp/headlamp-plugins/headlamp_cert-manager
+        version: 0.1.1
+      - name: argocd
+        source: https://artifacthub.io/packages/headlamp/headlamp-plugins/headlamp_argocd
+        version: 0.1.0-alpha
     installOptions:
       parallel: true
       maxConcurrent: 2
