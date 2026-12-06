@@ -3,7 +3,10 @@
 <div align="center">
 
 [![Documentation](https://img.shields.io/badge/Documentation-Live-526CFE?style=for-the-badge&logo=materialformkdocs&logoColor=white)](https://docs.lambertlab.us/)
-[![Homelab CI](https://img.shields.io/github/actions/workflow/status/ChrisLambert03/homelab/ci.yaml?branch=main&label=Homelab%20CI&style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/ChrisLambert03/homelab/actions/workflows/ci.yaml)
+[![Secret Scan (TruffleHog)](https://img.shields.io/github/actions/workflow/status/ChrisLambert03/homelab/trufflehog.yaml?branch=main&label=Secret%20Scan&style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/ChrisLambert03/homelab/actions/workflows/trufflehog.yaml)
+[![Kubernetes CI](https://img.shields.io/github/actions/workflow/status/ChrisLambert03/homelab/kubernetes.yaml?branch=main&label=Kubernetes%20CI&style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/ChrisLambert03/homelab/actions/workflows/kubernetes.yaml)
+[![Terraform CI](https://img.shields.io/github/actions/workflow/status/ChrisLambert03/homelab/terraform.yaml?branch=main&label=Terraform%20CI&style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/ChrisLambert03/homelab/actions/workflows/terraform.yaml)
+[![Ansible CI](https://img.shields.io/github/actions/workflow/status/ChrisLambert03/homelab/ansible.yaml?branch=main&label=Ansible%20CI&style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/ChrisLambert03/homelab/actions/workflows/ansible.yaml)
 [![Deploy Docs](https://img.shields.io/github/actions/workflow/status/ChrisLambert03/homelab/docs.yml?branch=main&label=Docs%20Build&style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/ChrisLambert03/homelab/actions/workflows/docs.yml)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-kubeadm_v1.37-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://kubernetes.io)
 [![ArgoCD](https://img.shields.io/badge/ArgoCD-GitOps_HA-EF6036?style=for-the-badge&logo=argo&logoColor=white)](https://argoproj.github.io)
@@ -31,7 +34,7 @@ Full architecture diagrams, design rationales, case studies, and service catalog
 * **High-Availability Control Plane & GPU Compute**: Upstream `kubeadm` 3-node stacked `etcd` HA quorum (`kube-vip` failover) paired with a dual-socket ECC compute node (`workstation`, RTX A4500 GPU) for VMs, SIEM indexing, and hardware transcoding.
 * **10-Wave GitOps & Full-Stack IaC**: ArgoCD HA reconciles 40+ workloads across deterministic Sync Waves (`0–9`), backed by HashiCorp Vault + External Secrets Operator, Terraform (Cloudflare DNS, AD DS, Docker), Ansible, and automated PR CI gates (`kubeconform`, `yamllint`, `ansible-lint`, `terraform`, `mkdocs --strict`).
 * **Cilium eBPF & Kube-OVN SDN**: `kube-proxy`-less Cilium eBPF primary CNI with native L2 LoadBalancer VIPs and Default-Deny `NetworkPolicies`, layered with Kube-OVN Geneve L2 VPCs over Multus and CoreDNS split-horizon / conditional AD DNS forwarding.
-* **Hybrid Identity & Endpoint Governance**: Bidirectional federation between on-premises Windows Server 2025 Active Directory (`dc01`) and Microsoft Entra ID via Entra Cloud Sync (Password Hash Sync), native Kubernetes API Entra RBAC, GPO-enforced BitLocker vTPM encryption, Windows LAPS, AD CS auto-enrollment, and clientless HTML5 access via Apache Guacamole (OIDC + LDAPS).
+* **Hybrid Identity & Endpoint Governance**: Bidirectional federation between on-premises Windows Server 2025 Active Directory (`dc01`) and Microsoft Entra ID via Entra Connect Sync (Password Hash Sync + Seamless SSO), native Kubernetes API Entra RBAC, GPO-enforced BitLocker vTPM encryption, Windows LAPS, AD CS auto-enrollment, and clientless HTML5 access via Apache Guacamole (OIDC + LDAPS).
 * **KubeVirt Virtualization & Tiered Storage**: Declarative VMs (`dc01`, `opnsense`, `win11`, `pbirs01`) paired with automated Sysprep provisioning, backed by raw TerraMaster SAN iSCSI LUNs, distributed Longhorn CSI (`Retain` policies), bulk NFSv4 pools, and node-pinned NVMe.
 * **Centralized SIEM & Endpoint Detection (Elastic ECK 9.x)**: Kubernetes-orchestrated Elasticsearch, Kibana, Logstash, Elastic Fleet, Elastic Defend kernel EDR, and AutoOps Cloud Connect—correlating OPNsense firewall/DNS logs, AD security telemetry, container logs, and host metrics.
 
@@ -70,8 +73,8 @@ A **3-node HA control plane** (`optiplex`, `opti74`, `opti76`) runs stacked `etc
 ## 🎯 Platform Status & Engineering Roadmap
 
 - [x] **Centralized SIEM, EDR & Elastic Fleet Telemetry:** ECK 9.x stack on NVMe with single-node ILM (`GREEN`), OPNsense firewall/Unbound DNS ingestion, AD Entity Analytics (`dc01`), Elastic Defend kernel EDR (`win11`), and Elastic AutoOps Cloud Connect.
-- [x] **Zero-Trust Ingress & Hybrid Identity:** Traefik two-tier IP ACLs, OAuth2-Proxy (`ForwardAuth`), Entra ID OIDC RBAC for Kubernetes, Windows LAPS, AD CS auto-enrollment, and vTPM BitLocker.
+- [x] **Zero-Trust Ingress, Hybrid Identity & CVE Scanning:** Traefik two-tier IP ACLs, OAuth2-Proxy (`ForwardAuth`), Entra ID OIDC RBAC for Kubernetes, Trivy Operator continuous CVE scanning, Windows LAPS, AD CS auto-enrollment, and vTPM BitLocker.
 - [x] **High-Availability Control Plane & SDN Evolution:** Migrated cleanly from K3s/VXLAN/Docker-ELK to upstream `kubeadm v1.37` HA, Cilium `kube-proxy`-less eBPF, and Kube-OVN Geneve VPCs.
 - [ ] **Kernel eBPF Runtime Threat Detection:** Deploy Cilium Tetragon DaemonSet to stream syscall & process-escape telemetry into Elastic SIEM.
 - [ ] **Automated Cluster DR Orchestration:** Add Velero + S3-compatible object storage for scheduled manifest/CSI backup drills and HA OPNsense (`CARP` + `pfsync`).
-- [ ] **Policy Guardrails & GPU Telemetry:** Introduce Kyverno admission policies, Trivy continuous CVE scanning, and NVIDIA DCGM exporter metrics.
+- [ ] **Policy Guardrails & GPU Telemetry:** Introduce Kyverno admission policies and NVIDIA DCGM exporter metrics.

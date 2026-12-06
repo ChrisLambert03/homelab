@@ -2,9 +2,17 @@
 
 [![Secret Scan (TruffleHog)](https://github.com/ChrisLambert03/homelab/actions/workflows/trufflehog.yaml/badge.svg)](https://github.com/ChrisLambert03/homelab/actions/workflows/trufflehog.yaml)
 [![Deploy Documentation](https://github.com/ChrisLambert03/homelab/actions/workflows/docs.yml/badge.svg)](https://github.com/ChrisLambert03/homelab/actions/workflows/docs.yml)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-kubeadm_v1.37-326CE5?logo=kubernetes&logoColor=white)
-![GitOps](https://img.shields.io/badge/GitOps-ArgoCD_HA-EF6036?logo=argo&logoColor=white)
-![Cilium](https://img.shields.io/badge/CNI-Cilium_eBPF-F8C517?logo=cilium&logoColor=black)
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-kubeadm_v1.37-326CE5?logo=kubernetes&logoColor=white)](https://kubernetes.io)
+[![GitOps](https://img.shields.io/badge/GitOps-ArgoCD_HA-EF6036?logo=argo&logoColor=white)](https://argoproj.github.io)
+[![Cilium](https://img.shields.io/badge/CNI-Cilium_eBPF-F8C517?logo=cilium&logoColor=black)](https://cilium.io)
+[![KubeVirt](https://img.shields.io/badge/Virtualization-KubeVirt_v1.10-326CE5?logo=kubernetes&logoColor=white)](https://kubevirt.io)
+[![Terraform](https://img.shields.io/badge/IaC-Terraform-844FBA?logo=terraform&logoColor=white)](https://www.terraform.io)
+[![Ansible](https://img.shields.io/badge/Automation-Ansible-EE0000?logo=ansible&logoColor=white)](https://www.ansible.com)
+[![HashiCorp Vault](https://img.shields.io/badge/Secrets-HashiCorp_Vault-FFEC6E?logo=vault&logoColor=black)](https://www.vaultproject.io)
+[![Elastic Stack](https://img.shields.io/badge/SIEM-Elastic_Stack_9.x-005571?logo=elastic&logoColor=white)](https://www.elastic.co)
+[![Traefik](https://img.shields.io/badge/Ingress-Traefik-24A1C1?logo=traefikproxy&logoColor=white)](https://traefik.io)
+[![Tailscale](https://img.shields.io/badge/Mesh_VPN-Tailscale-242424?logo=tailscale&logoColor=white)](https://tailscale.com)
+[![Entra ID](https://img.shields.io/badge/Identity-Entra_ID_%2B_AD-0078D4?logo=microsoftazure&logoColor=white)](https://learn.microsoft.com/en-us/entra/identity/)
 
 Welcome to **LambertLab**, a self-hosted, bare-metal production cloud and **Zero-Trust enterprise infrastructure portfolio** orchestrated declaratively through **10-Wave GitOps**, **Kubernetes High Availability**, **Software-Defined Networking**, and **Full-Stack Security Telemetry**.
 
