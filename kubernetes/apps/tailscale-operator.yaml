@@ -19,7 +19,7 @@ spec:
     # 2. Upstream Tailscale Operator Helm chart
     - repoURL: https://pkgs.tailscale.com/helmcharts
       chart: tailscale-operator
-      targetRevision: 1.102.3
+      targetRevision: 1.106.4
       helm:
         releaseName: tailscale-operator
   destination:

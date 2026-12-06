@@ -15,7 +15,7 @@ This section details the foundational control plane components, software-defined
 | **Kube-OVN** | `kube-system` / `vms` | Helm `v1.17.2` | `Wave 3 / 4` | `ovn-ad-vpc` (`10.10.0.0/24`) |
 | **Multus CNI** | `kube-system` | Helm `v4.3.104` | `Wave 2` | Multi-network NADs |
 | **CoreDNS AD Forwarder** | `kube-system` | Config Patch | `Wave 4` | `ad.lambertlab.us:53` → `10.10.0.10` |
-| **Tailscale Operator & Router** | `tailscale` | Helm `1.102.3` | `Wave 7` | `k8s-ovn-ad-vpc` (`10.10.0.0/24`) |
+| **Tailscale Operator & Router** | `tailscale` | Helm `1.106.4` | `Wave 7` | `k8s-ovn-ad-vpc` (`10.10.0.0/24`) |
 | **NVIDIA GPU Operator** | `gpu-operator` | Helm | `Wave 5` | `workstation` RTX A4500 |
 | **Longhorn CSI** | `longhorn-system` | Helm `1.13.0` | `Wave 3` | `https://longhorn.lambertlab.us` |
 | **KubeVirt & CDI** | `kubevirt` / `cdi` | `v1.10.0` / `v1.66.1` | `Wave 5 / 6` | `https://cdi.lambertlab.us` |
@@ -124,7 +124,7 @@ In-cluster DNS resolver providing Active Directory hostname resolution via dual-
 Zero-trust WireGuard mesh overlay networking providing remote access to the isolated Kube-OVN VM VPC (`10.10.0.0/24`) and exit-node egress (`optiplex`).
 
 ??? note "In-Cluster Operator, Multus `ProxyClass` & Split DNS"
-    * **In-Cluster Subnet Router (`tailscale-operator`):** Deployed via ArgoCD Wave 7 (`1.102.3`) with OAuth credentials synced from Vault via ESO (`operator-oauth`). Uses `ProxyClass` (`ovn-ad-vpc-multus`) to attach a Multus `vms/ovn-ad-vpc` interface onto the `Connector` (`k8s-ovn-ad-vpc`) pod, advertising `10.10.0.0/24` to Tailscale clients.
+    * **In-Cluster Subnet Router (`tailscale-operator`):** Deployed via ArgoCD Wave 7 (`1.106.4`) with OAuth credentials synced from Vault via ESO (`operator-oauth`). Uses `ProxyClass` (`ovn-ad-vpc-multus`) to attach a Multus `vms/ovn-ad-vpc` interface onto the `Connector` (`k8s-ovn-ad-vpc`) pod, advertising `10.10.0.0/24` to Tailscale clients.
     * **Exit Node (`optiplex`):** Provides full-tunnel exit-node egress without advertising `10.0.0.0/24`, avoiding Tailscale `table 52` route shadowing for Linux LAN hosts using `--accept-routes`.
     * **Split DNS:** Tailscale Split DNS routes `ad.lambertlab.us` queries directly to `DC01` (`10.10.0.10`) over `k8s-ovn-ad-vpc` for native RDP (`win11-01.ad.lambertlab.us`), HTTPS (`pbirs01.ad.lambertlab.us/Reports`), and SQL (`sql01.ad.lambertlab.us`).
     * **Cloudflare DNS:** Automated via Terraform Cloudflare provider referencing node Tailscale IPs.
