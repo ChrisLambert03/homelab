@@ -79,7 +79,7 @@
 <meta property="twitter:description" content="Hybrid Cloud, KubeVirt, and GitOps Infrastructure Documentation" />
 <meta property="twitter:image" content="https://docs.lambertlab.us/assets/images/social/catalog/workstations-vms.png" />
 <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1062,10 +1062,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-kubevirt-manager-web-ui" class="md-nav__link">
+  <a href="#4-apache-guacamole-gateway" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. KubeVirt Manager Web UI
+        4. Apache Guacamole Gateway
       
     </span>
   </a>
@@ -1073,10 +1073,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#5-apache-guacamole-gateway" class="md-nav__link">
+  <a href="#5-sql-server-2022-database-engine-sql01" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Apache Guacamole Gateway
+        5. SQL Server 2022 Database Engine (sql01)
       
     </span>
   </a>
@@ -1084,21 +1084,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#6-sql-server-2022-database-engine-sql01" class="md-nav__link">
+  <a href="#6-power-bi-report-server-pbirs01" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. SQL Server 2022 Database Engine (sql01)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#7-power-bi-report-server-pbirs01" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Power BI Report Server (pbirs01)
+        6. Power BI Report Server (pbirs01)
       
     </span>
   </a>
@@ -1265,10 +1254,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-kubevirt-manager-web-ui" class="md-nav__link">
+  <a href="#4-apache-guacamole-gateway" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. KubeVirt Manager Web UI
+        4. Apache Guacamole Gateway
       
     </span>
   </a>
@@ -1276,10 +1265,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#5-apache-guacamole-gateway" class="md-nav__link">
+  <a href="#5-sql-server-2022-database-engine-sql01" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Apache Guacamole Gateway
+        5. SQL Server 2022 Database Engine (sql01)
       
     </span>
   </a>
@@ -1287,21 +1276,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#6-sql-server-2022-database-engine-sql01" class="md-nav__link">
+  <a href="#6-power-bi-report-server-pbirs01" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. SQL Server 2022 Database Engine (sql01)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#7-power-bi-report-server-pbirs01" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Power BI Report Server (pbirs01)
+        6. Power BI Report Server (pbirs01)
       
     </span>
   </a>
@@ -1375,13 +1353,6 @@
 <td style="text-align: left;"><span class="pill pill-iscsi">iSCSI LUN (40 GB)</span></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>KubeVirt Manager</strong></td>
-<td style="text-align: left;"><code>kubevirt-manager</code></td>
-<td style="text-align: left;"><code>Wave 7</code></td>
-<td style="text-align: left;"><code>https://kubevirt-manager.lambertlab.us</code></td>
-<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
-</tr>
-<tr>
 <td style="text-align: left;"><strong>Apache Guacamole</strong></td>
 <td style="text-align: left;"><code>guacamole</code></td>
 <td style="text-align: left;"><code>Wave 7</code></td>
@@ -1450,18 +1421,7 @@
 </ul>
 </details>
 <hr />
-<h3 id="4-kubevirt-manager-web-ui">4. KubeVirt Manager Web UI</h3>
-<p><strong>Namespace:</strong> <code>kubevirt-manager</code> · <strong>Wave:</strong> <code>Wave 7</code> · <strong>Endpoint:</strong> <code>https://kubevirt-manager.lambertlab.us</code> · <span class="pill pill-ephemeral">Ephemeral</span></p>
-<p>Web-based management graphical interface for KubeVirt virtual machines, disks, and network attachments.</p>
-<details class="note">
-<summary>Ingress &amp; API Priority Configuration</summary>
-<ul>
-<li>Traefik zero-buffering middleware (<code>traefik.ingress.kubernetes.io/buffering: maxrequestbodybytes: 0</code>) enabling low-latency WebSocket streaming for NoVNC and serial VM consoles.</li>
-<li>Kubernetes <code>FlowSchema</code> configuration prioritizing API server requests from KubeVirt Manager to eliminate console throttling during heavy cluster load.</li>
-</ul>
-</details>
-<hr />
-<h3 id="5-apache-guacamole-gateway">5. Apache Guacamole Gateway</h3>
+<h3 id="4-apache-guacamole-gateway">4. Apache Guacamole Gateway</h3>
 <p><strong>Namespace:</strong> <code>guacamole</code> · <strong>Wave:</strong> <code>Wave 7</code> · <strong>Endpoint:</strong> <code>https://guacamole.lambertlab.us</code> · <span class="pill pill-longhorn">Longhorn 6 GiB (PostgreSQL)</span></p>
 <p>Clientless HTML5 remote desktop gateway providing browser-based RDP and SSH access.</p>
 <details class="note">
@@ -1474,7 +1434,7 @@
 </ul>
 </details>
 <hr />
-<h3 id="6-sql-server-2022-database-engine-sql01">6. SQL Server 2022 Database Engine (<code>sql01</code>)</h3>
+<h3 id="5-sql-server-2022-database-engine-sql01">5. SQL Server 2022 Database Engine (<code>sql01</code>)</h3>
 <p><strong>Namespace:</strong> <code>vms</code> (<code>StatefulSet</code>) · <strong>Image:</strong> <code>mcr.microsoft.com/mssql/server:2022-latest</code> · <strong>Wave:</strong> <code>Wave 8</code> · <strong>IP:</strong> <code>10.10.0.19</code> (<code>sql01.ad.lambertlab.us</code>) · <span class="pill pill-iscsi">iSCSI LUN (50 GB)</span></p>
 <p>On-premises SQL Server database engine on Linux hosting the Power BI Report Server catalog (<code>ReportServer</code>, <code>ReportServerTempDB</code>) and lab reporting datasets.</p>
 <details class="note">
@@ -1488,7 +1448,7 @@
 </ul>
 </details>
 <hr />
-<h3 id="7-power-bi-report-server-pbirs01">7. Power BI Report Server (<code>pbirs01</code>)</h3>
+<h3 id="6-power-bi-report-server-pbirs01">6. Power BI Report Server (<code>pbirs01</code>)</h3>
 <p><strong>Namespace:</strong> <code>vms</code> (<code>VirtualMachine</code>) · <strong>OS:</strong> Windows Server 2025 Standard · <strong>Wave:</strong> <code>Wave 8</code> · <strong>IP:</strong> <code>10.10.0.20</code> (<code>pbirs01.ad.lambertlab.us</code>) · <span class="pill pill-iscsi">iSCSI LUN (80 GB)</span></p>
 <p>Domain-joined on-premises reporting portal (<code>OU=Servers</code>) hosting interactive Power BI (<code>.pbix</code>) dashboards and paginated SSRS (<code>.rdl</code>) reports backed by <code>sql01</code>.</p>
 <details class="note">
@@ -1519,7 +1479,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 02:31:47 UTC">December 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 03:37:35 UTC">December 6, 2026</span>
   </span>
 
     
