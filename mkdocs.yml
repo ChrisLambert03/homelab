@@ -11,15 +11,17 @@ theme:
   name: material
   language: en
   palette:
-    # Palette toggle for light mode (default)
-    - scheme: default
+    # Palette toggle for light mode (follows OS preference)
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
       primary: indigo
       accent: deep purple
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
-    # Palette toggle for dark mode
-    - scheme: slate
+    # Palette toggle for dark mode (follows OS preference)
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
       primary: indigo
       accent: deep purple
       toggle:
