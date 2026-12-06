@@ -66,6 +66,9 @@ markdown_extensions:
 
 plugins:
   - search
+  - git-revision-date-localized:
+      enable_creation_date: false
+      type: date
   - panzoom:
       full_screen: true
       always_show_hint: true
