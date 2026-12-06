@@ -1,6 +1,6 @@
 ---
 site_name: LambertLab Infrastructure Docs
-site_description: Production-Level Hybrid Cloud, KubeVirt, and GitOps Documentation
+site_description: Hybrid Cloud, KubeVirt, and GitOps Infrastructure Documentation
 site_author: Chris Lambert
 site_url: https://docs.lambertlab.us/
 repo_url: https://github.com/ChrisLambert03/homelab

@@ -23,7 +23,7 @@
 
 ## ⚡ Overview
 
-**LambertLab** is a bare-metal production cloud and zero-trust hybrid infrastructure platform orchestrated declaratively with **10-Wave GitOps (ArgoCD HA)**, **Terraform**, and **Ansible**. It runs upstream **Kubernetes (`kubeadm v1.37`)**, virtualized **Windows Server 2025 / Windows 11 / OPNsense (`KubeVirt`)**, **Hybrid Identity (Active Directory + Microsoft Entra ID)**, and an **Elastic ECK Security Information & Event Management (SIEM) + EDR** pipeline on dedicated compute and SAN storage.
+**LambertLab** is a bare-metal, zero-trust hybrid infrastructure platform orchestrated declaratively with **10-Wave GitOps (ArgoCD HA)**, **Terraform**, and **Ansible**. It runs upstream **Kubernetes (`kubeadm v1.37`)**, virtualized **Windows Server 2025 / Windows 11 / OPNsense (`KubeVirt`)**, **Hybrid Identity (Active Directory + Microsoft Entra ID)**, and an **Elastic ECK Security Information & Event Management (SIEM) + EDR** pipeline on dedicated compute and SAN storage.
 
 Full architecture diagrams, design rationales, case studies, and service catalogs live on **[docs.lambertlab.us](https://docs.lambertlab.us/)**.
 
@@ -32,7 +32,7 @@ Full architecture diagrams, design rationales, case studies, and service catalog
 ## 🛠️ Key Technical Highlights
 
 * **High-Availability Control Plane & GPU Compute**: Upstream `kubeadm` 3-node stacked `etcd` HA quorum (`kube-vip` failover) paired with a dual-socket ECC compute node (`workstation`, RTX A4500 GPU) for VMs, SIEM indexing, and hardware transcoding.
-* **10-Wave GitOps & Full-Stack IaC**: ArgoCD HA reconciles 40+ workloads across deterministic Sync Waves (`0–9`), backed by HashiCorp Vault + External Secrets Operator, Terraform (Cloudflare DNS, AD DS, Docker), Ansible, and automated PR CI gates (`kubeconform`, `yamllint`, `ansible-lint`, `terraform`, `mkdocs --strict`).
+* **10-Wave GitOps & Full-Stack IaC**: ArgoCD HA reconciles 40+ workloads across ordered Sync Waves (`0–9`), backed by HashiCorp Vault + External Secrets Operator, Terraform (Cloudflare DNS, AD DS, Docker), Ansible, and automated PR CI gates (`kubeconform`, `yamllint`, `ansible-lint`, `terraform`, `mkdocs --strict`).
 * **Cilium eBPF & Kube-OVN SDN**: `kube-proxy`-less Cilium eBPF primary CNI with native L2 LoadBalancer VIPs and Default-Deny `NetworkPolicies`, layered with Kube-OVN Geneve L2 VPCs over Multus and CoreDNS split-horizon / conditional AD DNS forwarding.
 * **Hybrid Identity & Endpoint Governance**: Bidirectional federation between on-premises Windows Server 2025 Active Directory (`dc01`) and Microsoft Entra ID via Entra Connect Sync (Password Hash Sync + Seamless SSO), native Kubernetes API Entra RBAC, GPO-enforced BitLocker vTPM encryption, Windows LAPS, AD CS auto-enrollment, and clientless HTML5 access via Apache Guacamole (OIDC + LDAPS).
 * **KubeVirt Virtualization & Tiered Storage**: Declarative VMs (`dc01`, `opnsense`, `win11`, `pbirs01`) paired with automated Sysprep provisioning, backed by raw TerraMaster SAN iSCSI LUNs, distributed Longhorn CSI (`Retain` policies), bulk NFSv4 pools, and node-pinned NVMe.

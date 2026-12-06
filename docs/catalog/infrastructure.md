@@ -134,7 +134,7 @@ This section details the foundational control plane components, software-defined
 * **Versions:** KubeVirt `v1.10.0`, CDI `v1.66.1`
 * **Sync Wave:** Decoupled into `Wave 5` (Operators & CRDs) and `Wave 6` (Runtime Config & Ingress)
 * **Ingress Endpoint:** `https://cdi.lambertlab.us` (CDI uploadproxy)
-* **Architectural Role:** Bare-metal virtualization management and virtual disk ingestion engine.
+* **Architectural Role:** KVM virtualization management and virtual disk ingestion engine.
 * **Key Configuration:**
   * Decoupled GitOps architecture (`kubevirt` / `cdi` in Wave 5 and `kubevirt-config` / `cdi-config` in Wave 6) eliminating cold-start webhook race conditions.
   * Native virtualization running on Linux KVM/QEMU hypervisor.

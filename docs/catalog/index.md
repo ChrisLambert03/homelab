@@ -1,6 +1,6 @@
 # Application & Service Catalog
 
-The **LambertLab** service catalog documents over 30 containerized workloads, virtual appliances, and infrastructure services running across the high-availability Kubernetes cluster and bare-metal Docker engines.
+The **LambertLab** service catalog documents over 30 containerized workloads, virtual appliances, and infrastructure services running across the high-availability Kubernetes cluster and standalone Docker hosts.
 
 ---
 
@@ -22,7 +22,7 @@ Workloads are logically grouped into four functional categories:
 
     ---
 
-    Bare-metal virtualized Windows infrastructure, edge routing firewalls, and remote access gateways.
+    Virtualized Windows infrastructure, edge routing firewalls, and remote access gateways.
 
     [:octicons-arrow-right-24: View VMs & Identity](workstations-vms.md)
 

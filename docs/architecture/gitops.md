@@ -1,6 +1,6 @@
 # GitOps Engine & Infrastructure-as-Code Architecture
 
-In **LambertLab**, Git serves as the single declarative source of truth across Kubernetes workloads, cloud DNS, identity directories, and bare-metal host configuration. Cluster state is reconciled automatically by **ArgoCD High Availability (HA)** using a 10-wave App-of-Apps dependency graph.
+In **LambertLab**, Git serves as the single declarative source of truth across Kubernetes workloads, cloud DNS, identity directories, and physical host configuration. Cluster state is reconciled automatically by **ArgoCD High Availability (HA)** using a 10-wave App-of-Apps dependency graph.
 
 *(Jump to the [App-of-Apps Topology & Sync Waves Diagram](#app-of-apps-topology-sync-waves) below.)*
 
@@ -38,7 +38,7 @@ The `root-apps` orchestrator reconciles **40+ child ArgoCD Applications** sequen
 
 ### Terraform & Ansible Provisioning
 * **Terraform (`terraform/`):** Declaratively manages **Cloudflare** edge DNS records, **Active Directory** OUs/security groups/service accounts over WinRM, and auxiliary **Docker** workloads with secrets injected from **HashiCorp Vault**.
-* **Ansible (`ansible/`):** Automates idempotent bare-metal host readiness and day-2 configuration across cluster and management nodes:
+* **Ansible (`ansible/`):** Automates idempotent physical host readiness and day-2 configuration across cluster and management nodes:
   * **Storage & SAN Readiness:** Configures `open-iscsi` initiator resilience timers and `multipathd` blacklists for Longhorn and SAN LUN stability.
   * **Kernel Driver & Host Networking:** Applies deterministic `ethtool` offload fixes for Intel I219-LM (`e1000e`) NICs, host bridge/routing alignment, and static IP configuration.
   * **Docker PKI & Centralized Logging:** Generates and deploys mutual TLS daemon certificates and configures cross-node Docker GELF log shipping over Tailscale to Logstash.

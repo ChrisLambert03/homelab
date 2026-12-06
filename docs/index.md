@@ -1,4 +1,4 @@
-# LambertLab Enterprise Infrastructure & Platform Engineering
+# LambertLab Infrastructure & Platform Engineering
 
 [![Secret Scan (TruffleHog)](https://github.com/ChrisLambert03/homelab/actions/workflows/trufflehog.yaml/badge.svg)](https://github.com/ChrisLambert03/homelab/actions/workflows/trufflehog.yaml)
 [![Deploy Documentation](https://github.com/ChrisLambert03/homelab/actions/workflows/docs.yml/badge.svg)](https://github.com/ChrisLambert03/homelab/actions/workflows/docs.yml)
@@ -14,7 +14,7 @@
 [![Tailscale](https://img.shields.io/badge/Mesh_VPN-Tailscale-242424?logo=tailscale&logoColor=white)](https://tailscale.com)
 [![Entra ID](https://img.shields.io/badge/Identity-Entra_ID_%2B_AD-0078D4?logo=microsoftazure&logoColor=white)](https://learn.microsoft.com/en-us/entra/identity/)
 
-Welcome to **LambertLab**, a self-hosted, bare-metal production cloud and **Zero-Trust enterprise infrastructure portfolio** orchestrated declaratively through **10-Wave GitOps**, **Kubernetes High Availability**, **Software-Defined Networking**, and **Full-Stack Security Telemetry**.
+Welcome to **LambertLab**, a self-hosted, bare-metal **Zero-Trust infrastructure portfolio** orchestrated declaratively through **10-Wave GitOps**, **Kubernetes High Availability**, **Software-Defined Networking**, and **Full-Stack Security Telemetry**.
 
 ---
 
@@ -22,8 +22,8 @@ Welcome to **LambertLab**, a self-hosted, bare-metal production cloud and **Zero
 
 | Engineering Domain | Core Stack & Architecture | Key Outcome |
 | :--- | :--- | :--- |
-| **Control Plane & Compute** | 4-Node Bare-Metal Cluster · Upstream `kubeadm` (`v1.37`) · 3-Node Stacked `etcd` · `kube-vip` · NVIDIA RTX A4500 GPU | Single-node failure resilience with isolated dual-socket ECC compute for SIEM & VMs |
-| **GitOps & Infrastructure as Code (IaC)** | ArgoCD HA (40+ Apps, 10 Waves) · Terraform (Cloudflare DNS, Active Directory, Docker) · Ansible (Bare-Metal Nodes) · Vault + ESO · `kubeconform` CI | 100% declarative Kubernetes, cloud DNS, directory, and bare-metal host state with zero plaintext secrets in Git |
+| **Control Plane & Compute** | 4-Node Physical Cluster · Upstream `kubeadm` (`v1.37`) · 3-Node Stacked `etcd` · `kube-vip` · NVIDIA RTX A4500 GPU | Single-node failure resilience with isolated dual-socket ECC compute for SIEM & VMs |
+| **GitOps & Infrastructure as Code (IaC)** | ArgoCD HA (40+ Apps, 10 Waves) · Terraform (Cloudflare DNS, Active Directory, Docker) · Ansible (Host Provisioning) · Vault + ESO · `kubeconform` CI | 100% declarative Kubernetes, cloud DNS, directory, and host OS state with zero plaintext secrets in Git |
 | **Networking & Zero-Trust** | Cilium eBPF (`kube-proxy`-less + L2 LB) · Kube-OVN Geneve L2 VPC · Multus · CoreDNS Split-Horizon · Traefik · Tailscale | O(1) eBPF kernel service routing, Default-Deny microsegmentation, isolated Geneve L2 VM VPCs with embedded IPAM/DHCP, and two-tier IP + SSO ingress |
 | **Hybrid Identity (Active Directory / Entra ID)** | Windows Server 2025 Active Directory · Microsoft Entra Connect Sync (PHS + Seamless SSO) · AD CS PKI · Native K8s OIDC RBAC · GPO (BitLocker vTPM + LAPS) | Hybrid cloud/on-prem SSO & directory sync, instant token-expiry RBAC revocation, and automated GPO endpoint hardening |
 | **Virtualization & Storage** | KubeVirt (`v1.10`) · OVMF Secure Boot + vTPM 2.0 · TerraMaster SAN iSCSI · Longhorn CSI · NFSv4 | Side-by-side Windows/OPNsense VMs & containers sharing unified Kubernetes scheduling & retention guarantees |
@@ -45,7 +45,7 @@ graph TD
         Traefik --> Vault["HashiCorp Vault + ESO<br/>(Dynamic Secrets)"]
     end
 
-    subgraph K8s["Bare-Metal Kubernetes HA (kubeadm v1.37 / Cilium eBPF)"]
+    subgraph K8s["Kubernetes HA Cluster (kubeadm v1.37 / Cilium eBPF)"]
         ControlPlane["3-Node Stacked etcd Quorum<br/>(optiplex, opti74, opti76 + kube-vip VIP)"]
         CoreDNS["CoreDNS Forwarder & Split-Horizon<br/>(Dual-Homed Multus AD Lookup)"]
         Workstation["Heavy Compute Worker (workstation)<br/>Dual Xeon 16c/32t · 128 GB ECC · RTX A4500"]
@@ -54,7 +54,7 @@ graph TD
     subgraph SDN["Kube-OVN Geneve L2 VPC (ovn-ad-vpc · 10.10.0.0/24)"]
         OPNsense["OPNsense Virtual Firewall<br/>Gateway + Unbound DNS"]
         DC01["Windows Server 2025 (DC01)<br/>AD DS · LDAPS :636 · AD CS · Entra Sync"]
-        Win11["Windows 11 / Power BI / SQL Server<br/>Zero-Touch Sysprep · BitLocker · LAPS · EDR"]
+        Win11["Windows 11 / Power BI / SQL Server<br/>Unattended Sysprep · BitLocker · LAPS · EDR"]
         Guac -.->|Multus Geneve Overlay| Win11
         CoreDNS -.->|Active Health-Checked DNS| DC01
     end
@@ -85,7 +85,7 @@ graph TD
 
         ---
 
-        Heterogeneous bare-metal fleet, 2/3 stacked `etcd` HA, and dual-socket GPU workload isolation.
+        Heterogeneous 4-node physical fleet, 2/3 stacked `etcd` HA, and dual-socket GPU workload isolation.
 
         [:octicons-arrow-right-24: Explore Hardware](architecture/hardware.md)
 
@@ -137,7 +137,7 @@ graph TD
 
         [:octicons-arrow-right-24: Explore Guacamole](architecture/guacamole.md)
 
-    -   :material-shield-search:{ .lg .middle } **Enterprise SIEM, EDR & Telemetry**
+    -   :material-shield-search:{ .lg .middle } **Elastic SIEM, EDR & Telemetry**
 
         ---
 
@@ -149,7 +149,7 @@ graph TD
 
 === "Platform Catalog & Case Studies"
 
-    Inspect every deployed application and how the platform evolved to solve real production engineering constraints:
+    Inspect every deployed application and how the platform evolved to solve real infrastructure engineering constraints:
 
     <div class="grid cards" markdown>
 
@@ -165,7 +165,7 @@ graph TD
 
         ---
 
-        Deterministic cold-boot recovery chain, quorum preservation rules, and dual-identity break-glass safeguards.
+        Staged cold-boot recovery chain, quorum preservation rules, and dual-identity break-glass safeguards.
 
         [:octicons-arrow-right-24: View DR Runbook](reliability/disaster-recovery.md)
 
@@ -187,5 +187,5 @@ graph TD
 | :--- | :--- | :--- |
 | **`kubernetes/`** | ArgoCD Wave `0–9` apps, Cilium, Kube-OVN, ECK SIEM, Vault, KubeVirt VMs & workloads | [`kubernetes/`](https://github.com/ChrisLambert03/homelab/tree/main/kubernetes) |
 | **`terraform/`** | Cloudflare DNS, Active Directory OUs/groups/accounts, Tailscale & Docker stacks | [`terraform/`](https://github.com/ChrisLambert03/homelab/tree/main/terraform) |
-| **`ansible/`** | Bare-metal host preparation, iSCSI timeouts, multipath safety & NIC offload tuning | [`ansible/`](https://github.com/ChrisLambert03/homelab/tree/main/ansible) |
+| **`ansible/`** | Physical host preparation, iSCSI timeouts, multipath safety & NIC offload tuning | [`ansible/`](https://github.com/ChrisLambert03/homelab/tree/main/ansible) |
 | **`.github/workflows/`** | Continuous validation (`yamllint`, `ansible-lint`, `kubeconform`, `terraform`, `mkdocs`) | [`.github/workflows/`](https://github.com/ChrisLambert03/homelab/tree/main/.github/workflows) |
