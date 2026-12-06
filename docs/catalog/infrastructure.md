@@ -119,14 +119,14 @@ In-cluster DNS resolver providing Active Directory hostname resolution via dual-
 ---
 
 ### 7. Tailscale Operator & Mesh Gateway
-**Namespace:** `tailscale` (`Wave 7`) · **Host Router:** `optiplex` (`10.0.0.0/24` + Exit Node) · <span class="pill pill-ephemeral">OAuth + Multus</span>
+**Namespace:** `tailscale` (`Wave 7`) · **Exit Node:** `optiplex` · <span class="pill pill-ephemeral">OAuth + Multus</span>
 
-Zero-trust WireGuard mesh overlay networking for both the physical LAN (`optiplex`) and the isolated Kube-OVN VM VPC (`10.10.0.0/24`).
+Zero-trust WireGuard mesh overlay networking providing remote access to the isolated Kube-OVN VM VPC (`10.10.0.0/24`) and exit-node egress (`optiplex`).
 
 ??? note "In-Cluster Operator, Multus `ProxyClass` & Split DNS"
     * **In-Cluster Subnet Router (`tailscale-operator`):** Deployed via ArgoCD Wave 7 (`1.102.3`) with OAuth credentials synced from Vault via ESO (`operator-oauth`). Uses `ProxyClass` (`ovn-ad-vpc-multus`) to attach a Multus `vms/ovn-ad-vpc` interface onto the `Connector` (`k8s-ovn-ad-vpc`) pod, advertising `10.10.0.0/24` to Tailscale clients.
-    * **Host Subnet Router (`optiplex`):** Advertises the physical `10.0.0.0/24` LAN and acts as an exit node.
-    * **Split DNS:** Tailscale Split DNS routes `ad.lambertlab.us` queries directly to `DC01` (`10.10.0.10`) over `k8s-ovn-ad-vpc` for native remote RDP.
+    * **Exit Node (`optiplex`):** Provides full-tunnel exit-node egress without advertising `10.0.0.0/24`, avoiding Tailscale `table 52` route shadowing for Linux LAN hosts using `--accept-routes`.
+    * **Split DNS:** Tailscale Split DNS routes `ad.lambertlab.us` queries directly to `DC01` (`10.10.0.10`) over `k8s-ovn-ad-vpc` for native RDP (`win11-01.ad.lambertlab.us`), HTTPS (`pbirs01.ad.lambertlab.us/Reports`), and SQL (`sql01.ad.lambertlab.us`).
     * **Cloudflare DNS:** Automated via Terraform Cloudflare provider referencing node Tailscale IPs.
 
 ---
