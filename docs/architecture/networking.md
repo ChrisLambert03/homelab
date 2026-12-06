@@ -97,16 +97,16 @@ flowchart LR
     subgraph Pod["Dual-Homed Subnet Router Pod"]
         TS
         ETH0["eth0: Cilium Pod Network"]
-        NET1["net1: Multus vms/ovn-ad-vpc (10.10.0.25)"]
+        NET1["net1: Multus vms/ovn-ad-vpc (Kube-OVN IPAM)"]
     end
     NET1 -->|"DNS 53 / LDAP 389"| DC01["DC01 (10.10.0.10)"]
-    NET1 -->|"RDP 3389"| WIN11["WIN11-01 (10.10.0.24)"]
+    NET1 -->|"RDP 3389"| WIN11["WIN11-01 (DHCP)"]
     NET1 -->|"TDS 1433"| SQL01["SQL01 (10.10.0.19)"]
     NET1 -->|"HTTPS 443"| PBIRS["PBIRS01 (10.10.0.20)"]
 ```
 
 * **`ProxyClass` + `Connector` Architecture:** `ProxyClass/ovn-ad-vpc-multus` injects the `k8s.v1.cni.cncf.io/networks: vms/ovn-ad-vpc` Multus annotation onto the `Connector/ovn-ad-vpc-router` StatefulSet pod, giving it both a Cilium control-plane/WireGuard interface (`eth0`) and a native `ovn-ad-vpc` interface (`net1`) while advertising `10.10.0.0/24` to the tailnet.
-* **Kube-OVN IPAM vs. VM DHCP:** Unlike KubeVirt VMs that request DHCP leases over `managedTap`, the subnet-router pod receives its `10.10.0.25` address directly from Kube-OVN CNI IPAM at pod startup and releases it automatically on termination.
+* **Kube-OVN IPAM vs. VM DHCP:** Unlike KubeVirt VMs that request DHCP leases over `managedTap`, the subnet-router pod receives an address directly from Kube-OVN CNI IPAM at pod startup and releases it automatically on termination.
 * **Tailscale Split DNS (`ad.lambertlab.us`):** Tailscale Admin Console routes `ad.lambertlab.us` DNS queries directly to `DC01` (`10.10.0.10`) over `k8s-ovn-ad-vpc`, enabling seamless hostname resolution (`dc01.ad.lambertlab.us`, `win11-01.ad.lambertlab.us`, `pbirs01.ad.lambertlab.us`) across Tailscale clients.
 * **Linux `--accept-routes` & `table 52` Hygiene:** Linux Tailscale clients must enable `tailscale set --accept-routes` to install `10.10.0.0/24` into routing table `52`. Because `table 52` takes precedence over the kernel `main` table, the physical LAN (`10.0.0.0/24`) is intentionally **not** advertised by any tailnet node—ensuring LAN workstations keep local `10.0.0.0/24` traffic on physical Ethernet (`eno1`) rather than hairpinning over Tailscale.
 

@@ -61,6 +61,21 @@
       bar.appendChild(btn);
       article.insertBefore(bar, firstDetails);
     }
+
+    function openTargetDetails() {
+      var hash = window.location.hash;
+      if (!hash || hash.length < 2) return;
+      var target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (!target) return;
+      var parentDetails = target.closest("details");
+      if (parentDetails) {
+        parentDetails.open = true;
+        updateLabel();
+      }
+    }
+
+    openTargetDetails();
+    window.addEventListener("hashchange", openTargetDetails);
   }
 
   if (typeof document$ !== "undefined") {

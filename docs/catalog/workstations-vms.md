@@ -9,11 +9,11 @@ This section documents the virtual machines, edge routing firewalls, and remote 
 | Service | Runtime / Namespace | Sync Wave | Endpoint / IP | Storage |
 | :--- | :--- | :--- | :--- | :--- |
 | **DC01 (AD DS / DNS / CA)** | `vms` (`VirtualMachine`) | `Wave 8` | `dc01.ad.lambertlab.us` (`10.10.0.10`) | <span class="pill pill-iscsi">iSCSI LUN (80 GB)</span> |
-| **Windows 11 (`win11`)** | `vms` (`VirtualMachine`) | `Wave 8` | `win11.ad.lambertlab.us` (`ovn-ad-vpc`) | <span class="pill pill-iscsi">iSCSI LUN (64 GB)</span> |
+| **Windows 11 (`win11`)** | `vms` (`VirtualMachine`) | `Wave 8` | `win11-01.ad.lambertlab.us` (`ovn-ad-vpc` DHCP) | <span class="pill pill-iscsi">iSCSI LUN (64 GB)</span> |
 | **OPNsense Firewall** | `vms` (`VirtualMachine`) | `Wave 8` | `https://opnsense.lambertlab.us` (`10.10.0.1`) | <span class="pill pill-iscsi">iSCSI LUN (40 GB)</span> |
 | **Apache Guacamole** | `guacamole` | `Wave 7` | `https://guacamole.lambertlab.us` | <span class="pill pill-longhorn">Longhorn 6 GiB (PostgreSQL)</span> |
 | **SQL Server 2022 (`sql01`)** | `vms` (`StatefulSet`) | `Wave 8` | `sql01.ad.lambertlab.us` (`10.10.0.19`) | <span class="pill pill-iscsi">iSCSI LUN (50 GB)</span> |
-| **Power BI Report Server (`pbirs01`)** | `vms` (`VirtualMachine`) | `Wave 8` | `pbirs01.ad.lambertlab.us` (`10.10.0.20`) | <span class="pill pill-iscsi">iSCSI LUN (80 GB)</span> |
+| **Power BI Report Server (`pbirs01`)** | `vms` (`VirtualMachine`) | `Wave 8` | `https://pbirs01.ad.lambertlab.us/Reports` (`10.10.0.20`) | <span class="pill pill-iscsi">iSCSI LUN (80 GB)</span> |
 
 ---
 
@@ -35,9 +35,9 @@ Primary Domain Controller providing Active Directory Domain Services (AD DS), DN
 ---
 
 ### 2. Windows 11 Enterprise Workstation (`win11`)
-**Namespace:** `vms` (`VirtualMachine`) · **OS:** Windows 11 Enterprise LTSC · **Wave:** `Wave 8` · **FQDN:** `win11.ad.lambertlab.us` (DHCP on `ovn-ad-vpc`) · <span class="pill pill-iscsi">iSCSI LUN (64 GB)</span>
+**Namespace:** `vms` (`VirtualMachine`) · **OS:** Windows 11 Enterprise LTSC · **Wave:** `Wave 8` · **FQDN:** `win11-01.ad.lambertlab.us` (DHCP on `ovn-ad-vpc`) · <span class="pill pill-iscsi">iSCSI LUN (64 GB)</span>
 
-Domain-joined administrative workstation for centralized infrastructure management, Active Directory administration, and remote engineering.
+Domain-joined administrative workstation for centralized infrastructure management, Active Directory administration, and remote engineering (reachable via Guacamole or directly over Tailscale Split DNS RDP on `:3389`).
 
 ??? note "Hardware, Attestation & Sysprep Configuration"
     * **Hardware Profile:** 4 vCPU, 8 GiB RAM, host-passthrough CPU topology.
@@ -91,9 +91,9 @@ On-premises SQL Server database engine on Linux hosting the Power BI Report Serv
 ---
 
 ### 6. Power BI Report Server (`pbirs01`)
-**Namespace:** `vms` (`VirtualMachine`) · **OS:** Windows Server 2025 Standard · **Wave:** `Wave 8` · **IP:** `10.10.0.20` (`pbirs01.ad.lambertlab.us`) · <span class="pill pill-iscsi">iSCSI LUN (80 GB)</span>
+**Namespace:** `vms` (`VirtualMachine`) · **OS:** Windows Server 2025 Standard · **Wave:** `Wave 8` · **Endpoint:** `https://pbirs01.ad.lambertlab.us/Reports` (`10.10.0.20`) · <span class="pill pill-iscsi">iSCSI LUN (80 GB)</span>
 
-Domain-joined on-premises reporting portal (`OU=Servers`) hosting interactive Power BI (`.pbix`) dashboards and paginated SSRS (`.rdl`) reports backed by `sql01`.
+Domain-joined on-premises reporting portal (`OU=Servers`) hosting interactive Power BI (`.pbix`) dashboards and paginated SSRS (`.rdl`) reports backed by `sql01` (accessible over Tailscale Split DNS at `/Reports` and `/ReportServer`).
 
 ??? note "Hardware, Storage & Golden Image"
     * **Hardware Profile:** 4 vCPU, 8 GiB RAM, host-passthrough CPU topology (`timezone: America/New_York`).
