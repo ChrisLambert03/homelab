@@ -67,7 +67,7 @@ Zero-Trust authentication gateway leveraging Microsoft Entra ID (OIDC) to protec
 In-cluster continuous vulnerability, configuration audit, exposed secret, and RBAC assessment scanner emitting native Kubernetes CRDs (`VulnerabilityReport`, `ConfigAuditReport`, `ExposedSecretReport`, `RbacAssessmentReport`).
 
 ??? note "Scanner & Headlamp Integration"
-    * Configured with `operator.builtInTrivyServer: true`, `trivy.ignoreUnfixed: true`, `operator.scanJobsConcurrentLimit: 2`, and `operator.scannerReportTTL: "24h"` to cache `trivy-db` in-cluster and re-scan running workloads every 24 hours.
+    * Configured with `operator.builtInTrivyServer: true`, `trivy.ignoreUnfixed: true`, `operator.scanJobsConcurrentLimit: 1`, and `operator.scannerReportTTL: "24h"` to cache `trivy-db` in-cluster and re-scan running workloads every 24 hours.
     * Visualized in Headlamp (`https://headlamp.lambertlab.us`) via the `headlamp_trivy` (`0.3.2`) plugin.
 
 ---
@@ -80,7 +80,7 @@ Cross-platform endpoint visibility, CVE inventory, compliance policy auditing, a
 ??? note "Storage, Cache, Secrets & Ingress"
     * **MySQL 8 Backend:** Dedicated `fleet-mysql` StatefulSet (`mysql:8.0`) backed by a static 10 GiB iSCSI LUN (`iqn.2026-12.us.lambertlab:fleetdm-mysql`) on the NAS (`10.0.0.60:3260`).
     * **Cache:** Bundled Valkey (`redis.enabled: true`) running ephemerally via `emptyDir`.
-    * **Secrets:** Database credentials (`fleetdm_mysql_password`, `fleetdm_mysql_root_password`) synced from HashiCorp Vault (`secret/data/homelab`) via `ExternalSecret` (`fleet-mysql`).
+    * **Secrets:** Database credentials (`fleetdm_mysql_password`, `fleetdm_mysql_root_password`) and Windows MDM WSTEP identity cert/key (`wstep.crt`, `wstep.key`) synced from HashiCorp Vault (`secret/data/homelab`) via `ExternalSecret`s (`fleet-mysql`, `fleet`).
     * **Ingress & Security:** Exposed internally via Traefik Ingress (`default-https-redirect`, `default-admin-only-access`) with TLS terminated at the ingress and `readOnlyRootFilesystem: true` enforced on the Fleet server pod.
 
 ---

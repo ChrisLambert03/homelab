@@ -5,6 +5,10 @@ replicas: 1
 fleet:
   tls:
     enabled: false
+  mdm:
+    windows:
+      wstepIdentityCertKey: wstep.crt
+      wstepIdentityKeyKey: wstep.key
 
 database:
   secretName: fleet-mysql
