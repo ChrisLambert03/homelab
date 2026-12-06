@@ -2,6 +2,11 @@
 
 **LambertLab** is architected around deterministic recovery sequencing, fault-tolerant control-plane consensus, and multi-layered break-glass access so single-node failures or complete site power outages recover cleanly without manual reconstruction.
 
+!!! info "Recovery Profile"
+    * **Target Scope:** All 4 Kubernetes nodes (`optiplex`, `opti74`, `opti76`, `workstation`) + TerraMaster SAN (`10.0.0.60`)
+    * **Quorum Tolerance:** `2/3` stacked `etcd` control-plane nodes (`kube-vip` API VIP failover)
+    * **Cold-Boot Order:** `SAN Storage` → `Control Plane` → `etcd Quorum` → `Workstation GPU/SIEM` → `KubeVirt VMs`
+
 ---
 
 ## ⚡ Deterministic Cold-Boot Sequencing

@@ -2,6 +2,11 @@
 
 Rather than staying on static initial setups, **LambertLab** continuously evolves toward cleaner cloud-native patterns—migrating infrastructure when real-world bottlenecks (driver hangs, bridge carrier races, proxy timeouts, or single-point Docker sprawl) emerge.
 
+!!! info "Case Study Scope"
+    * **Control Plane & CNI:** `K3s + Flannel` → `kubeadm HA (v1.37) + Cilium eBPF`
+    * **Observability:** `Docker Compose ELK` → `ECK Operator (9.x) + Elastic AutoOps`
+    * **VM Networking:** `NMState VXLAN Bridge (br-lab0)` → `Kube-OVN Geneve SDN + managedTap`
+
 ---
 
 ## 1. Legacy K3s → Vanilla HA `kubeadm` (`v1.37`) & Cilium eBPF

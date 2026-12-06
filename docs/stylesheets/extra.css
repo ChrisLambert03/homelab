@@ -26,3 +26,105 @@
   height: auto;
   max-width: 100%;
 }
+
+/* 3. Interactive Table Filter Bar & Sortable Headers */
+.table-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.75rem 0 0.35rem;
+}
+
+.table-filter-input {
+  flex: 1 1 18rem;
+  max-width: 28rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+  color: var(--md-default-fg-color);
+  background-color: var(--md-code-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.3rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.table-filter-input:focus {
+  border-color: var(--md-accent-fg-color);
+}
+
+.table-filter-count {
+  font-size: 0.72rem;
+  color: var(--md-default-fg-color--light);
+  white-space: nowrap;
+}
+
+.md-typeset table th[role="columnheader"] {
+  cursor: pointer;
+  user-select: none;
+}
+
+.md-typeset table th[role="columnheader"]:hover {
+  color: var(--md-accent-fg-color);
+}
+
+/* 4. Mermaid Light/Dark Subgraph & Edge Label Polish */
+.mermaid .cluster rect {
+  fill: var(--md-default-bg-color) !important;
+  stroke: var(--md-default-fg-color--lighter) !important;
+  stroke-width: 1.2px !important;
+  rx: 6px;
+  ry: 6px;
+}
+
+.mermaid .edgeLabel {
+  background-color: var(--md-code-bg-color) !important;
+  color: var(--md-default-fg-color) !important;
+}
+
+/* 5. Storage & Tier Pill Badges */
+.pill {
+  display: inline-block;
+  padding: 0.14rem 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.35;
+  border-radius: 999px;
+  white-space: nowrap;
+  vertical-align: middle;
+  border: 1px solid transparent;
+}
+
+.pill-iscsi {
+  color: #ffb74d;
+  background-color: rgba(255, 152, 0, 0.14);
+  border-color: rgba(255, 152, 0, 0.35);
+}
+
+.pill-longhorn {
+  color: #4dd0e1;
+  background-color: rgba(0, 188, 212, 0.14);
+  border-color: rgba(0, 188, 212, 0.35);
+}
+
+.pill-nvme {
+  color: #ce93d8;
+  background-color: rgba(171, 71, 188, 0.14);
+  border-color: rgba(171, 71, 188, 0.35);
+}
+
+.pill-nfs {
+  color: #64b5f6;
+  background-color: rgba(33, 150, 243, 0.14);
+  border-color: rgba(33, 150, 243, 0.35);
+}
+
+.pill-ephemeral {
+  color: var(--md-default-fg-color--light);
+  background-color: var(--md-default-fg-color--lightest);
+  border-color: rgba(128, 128, 128, 0.25);
+}
+
+[data-md-color-scheme="default"] .pill-iscsi { color: #b45309; }
+[data-md-color-scheme="default"] .pill-longhorn { color: #0e7490; }
+[data-md-color-scheme="default"] .pill-nvme { color: #7e22ce; }
+[data-md-color-scheme="default"] .pill-nfs { color: #1d4ed8; }

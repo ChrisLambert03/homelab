@@ -1,6 +1,6 @@
 # LambertLab Enterprise Infrastructure & Platform Engineering
 
-[![Homelab CI](https://github.com/ChrisLambert03/homelab/actions/workflows/ci.yaml/badge.svg)](https://github.com/ChrisLambert03/homelab/actions/workflows/ci.yaml)
+[![Secret Scan (TruffleHog)](https://github.com/ChrisLambert03/homelab/actions/workflows/trufflehog.yaml/badge.svg)](https://github.com/ChrisLambert03/homelab/actions/workflows/trufflehog.yaml)
 [![Deploy Documentation](https://github.com/ChrisLambert03/homelab/actions/workflows/docs.yml/badge.svg)](https://github.com/ChrisLambert03/homelab/actions/workflows/docs.yml)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-kubeadm_v1.37-326CE5?logo=kubernetes&logoColor=white)
 ![GitOps](https://img.shields.io/badge/GitOps-ArgoCD_HA-EF6036?logo=argo&logoColor=white)
@@ -71,22 +71,105 @@ graph TD
 
     Explore visual diagrams, system boundaries, and architectural trade-offs across each infrastructure layer:
 
-    - **[Hardware & Quorum Topology](architecture/hardware.md)** — Heterogeneous bare-metal fleet, 2/3 stacked `etcd` HA, and dual-socket GPU workload isolation.
-    - **[GitOps & Infrastructure as Code](architecture/gitops.md)** — ArgoCD 10-wave dependency orchestration, Terraform/Ansible automation, and pre-merge CI validation.
-    - **[Networking & Zero-Trust Ingress](architecture/networking.md)** — Cilium eBPF, Kube-OVN Geneve L2 VPC, Split-Horizon DNS, and two-tier Traefik ingress filtering.
-    - **[Tiered Storage & SAN](architecture/storage.md)** — Matching iSCSI SAN LUNs, replicated Longhorn CSI, NFSv4 pools, and node-pinned NVMe to workload I/O profiles.
-    - **[Hybrid Identity & Endpoints](architecture/identity.md)** — Windows Server 2025 AD + Entra Connect Sync (Seamless SSO), native Kubernetes Entra RBAC, LAPS, and vTPM BitLocker.
-    - **[KubeVirt Virtualization](architecture/virtualization.md)** — Secure Boot + vTPM 2.0 Windows VMs, automated Sysprep pipelines, line-rate SAN flashing, and `managedTap` SDN.
-    - **[Guacamole Zero-Client Bastion](architecture/guacamole.md)** — Multi-provider OIDC/LDAPS auth chaining, dynamic JVM PKI injection, and direct VPC access.
-    - **[Enterprise SIEM, EDR & Telemetry](architecture/logging.md)** — 4-tier ECK telemetry pipelines (OPNsense, AD, EDR, K8s), AutoOps diagnostics, and single-node ILM stability.
+    <div class="grid cards" markdown>
+
+    -   :material-server-network:{ .lg .middle } **Hardware & Quorum Topology**
+
+        ---
+
+        Heterogeneous bare-metal fleet, 2/3 stacked `etcd` HA, and dual-socket GPU workload isolation.
+
+        [:octicons-arrow-right-24: Explore Hardware](architecture/hardware.md)
+
+    -   :material-source-branch:{ .lg .middle } **GitOps & Infrastructure as Code**
+
+        ---
+
+        ArgoCD 10-wave dependency orchestration, Terraform/Ansible automation, and pre-merge CI validation.
+
+        [:octicons-arrow-right-24: Explore GitOps](architecture/gitops.md)
+
+    -   :material-shield-lock-outline:{ .lg .middle } **Networking & Zero-Trust Ingress**
+
+        ---
+
+        Cilium eBPF, Kube-OVN Geneve L2 VPC, Split-Horizon DNS, and two-tier Traefik ingress filtering.
+
+        [:octicons-arrow-right-24: Explore Networking](architecture/networking.md)
+
+    -   :material-nas:{ .lg .middle } **Tiered Storage & SAN**
+
+        ---
+
+        Matching iSCSI SAN LUNs, replicated Longhorn CSI, NFSv4 pools, and node-pinned NVMe to workload I/O profiles.
+
+        [:octicons-arrow-right-24: Explore Storage](architecture/storage.md)
+
+    -   :material-account-key-outline:{ .lg .middle } **Hybrid Identity & Endpoints**
+
+        ---
+
+        Windows Server 2025 AD + Entra Connect Sync (Seamless SSO), native Kubernetes Entra RBAC, LAPS, and vTPM BitLocker.
+
+        [:octicons-arrow-right-24: Explore Identity](architecture/identity.md)
+
+    -   :material-desktop-classic:{ .lg .middle } **KubeVirt Virtualization**
+
+        ---
+
+        Secure Boot + vTPM 2.0 Windows VMs, automated Sysprep pipelines, line-rate SAN flashing, and Kube-OVN Layer-2 SDN.
+
+        [:octicons-arrow-right-24: Explore Virtualization](architecture/virtualization.md)
+
+    -   :material-remote-desktop:{ .lg .middle } **Clientless RDP/SSH Bastion (Guacamole)**
+
+        ---
+
+        Multi-provider OIDC/LDAPS auth chaining, dynamic JVM PKI injection, and direct VPC access.
+
+        [:octicons-arrow-right-24: Explore Guacamole](architecture/guacamole.md)
+
+    -   :material-shield-search:{ .lg .middle } **Enterprise SIEM, EDR & Telemetry**
+
+        ---
+
+        4-tier ECK telemetry pipelines (OPNsense, AD, EDR, K8s), AutoOps diagnostics, and single-node ILM stability.
+
+        [:octicons-arrow-right-24: Explore SIEM & Logging](architecture/logging.md)
+
+    </div>
 
 === "Platform Catalog & Case Studies"
 
     Inspect every deployed application and how the platform evolved to solve real production engineering constraints:
 
-    - **[Platform Service Catalog](catalog/index.md)** — Unified Sync Wave `0–9` deployment matrix across infrastructure, virtualization, security, and media workloads.
-    - **[Disaster Recovery & Resilience](reliability/disaster-recovery.md)** — Deterministic cold-boot recovery chain, quorum preservation rules, and dual-identity break-glass safeguards.
-    - **[Platform Evolution & Migrations](reliability/platform-migrations.md)** — Architectural case studies covering `K3s → kubeadm HA`, `Docker → ECK Operator + AutoOps`, and `VXLAN → Kube-OVN SDN`.
+    <div class="grid cards" markdown>
+
+    -   :material-view-grid-outline:{ .lg .middle } **Platform Service Catalog**
+
+        ---
+
+        Unified Sync Wave `0–9` deployment matrix across infrastructure, virtualization, security, and media workloads.
+
+        [:octicons-arrow-right-24: Open Service Catalog](catalog/index.md)
+
+    -   :material-backup-restore:{ .lg .middle } **Disaster Recovery & Resilience**
+
+        ---
+
+        Deterministic cold-boot recovery chain, quorum preservation rules, and dual-identity break-glass safeguards.
+
+        [:octicons-arrow-right-24: View DR Runbook](reliability/disaster-recovery.md)
+
+    -   :material-swap-horizontal:{ .lg .middle } **Platform Evolution & Migrations**
+
+        ---
+
+        Architectural case studies covering `K3s → kubeadm HA`, `Docker → ECK Operator + AutoOps`, and `VXLAN → Kube-OVN SDN`.
+
+        [:octicons-arrow-right-24: Read Case Studies](reliability/platform-migrations.md)
+
+    </div>
 
 ---
 
