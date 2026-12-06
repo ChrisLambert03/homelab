@@ -24,6 +24,8 @@ spec:
       labels:
         app: sonarr
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: workstation
       containers:
         - name: sonarr
           # Using LinuxServer community image

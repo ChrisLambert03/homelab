@@ -24,6 +24,8 @@ spec:
       labels:
         app: radarr
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: workstation
       containers:
         - name: radarr
           # Using LinuxServer community image
