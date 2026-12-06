@@ -1421,17 +1421,17 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     subgraph Pod["Dual-Homed Subnet Router Pod"]
         TS
         ETH0["eth0: Cilium Pod Network"]
-        NET1["net1: Multus vms/ovn-ad-vpc (10.10.0.25)"]
+        NET1["net1: Multus vms/ovn-ad-vpc (Kube-OVN IPAM)"]
     end
     NET1 --&gt;|"DNS 53 / LDAP 389"| DC01["DC01 (10.10.0.10)"]
-    NET1 --&gt;|"RDP 3389"| WIN11["WIN11-01 (10.10.0.24)"]
+    NET1 --&gt;|"RDP 3389"| WIN11["WIN11-01 (DHCP)"]
     NET1 --&gt;|"TDS 1433"| SQL01["SQL01 (10.10.0.19)"]
     NET1 --&gt;|"HTTPS 443"| PBIRS["PBIRS01 (10.10.0.20)"]</code></pre> 
     
 </div>
 <ul>
 <li><strong><code>ProxyClass</code> + <code>Connector</code> Architecture:</strong> <code>ProxyClass/ovn-ad-vpc-multus</code> injects the <code>k8s.v1.cni.cncf.io/networks: vms/ovn-ad-vpc</code> Multus annotation onto the <code>Connector/ovn-ad-vpc-router</code> StatefulSet pod, giving it both a Cilium control-plane/WireGuard interface (<code>eth0</code>) and a native <code>ovn-ad-vpc</code> interface (<code>net1</code>) while advertising <code>10.10.0.0/24</code> to the tailnet.</li>
-<li><strong>Kube-OVN IPAM vs. VM DHCP:</strong> Unlike KubeVirt VMs that request DHCP leases over <code>managedTap</code>, the subnet-router pod receives its <code>10.10.0.25</code> address directly from Kube-OVN CNI IPAM at pod startup and releases it automatically on termination.</li>
+<li><strong>Kube-OVN IPAM vs. VM DHCP:</strong> Unlike KubeVirt VMs that request DHCP leases over <code>managedTap</code>, the subnet-router pod receives an address directly from Kube-OVN CNI IPAM at pod startup and releases it automatically on termination.</li>
 <li><strong>Tailscale Split DNS (<code>ad.lambertlab.us</code>):</strong> Tailscale Admin Console routes <code>ad.lambertlab.us</code> DNS queries directly to <code>DC01</code> (<code>10.10.0.10</code>) over <code>k8s-ovn-ad-vpc</code>, enabling seamless hostname resolution (<code>dc01.ad.lambertlab.us</code>, <code>win11-01.ad.lambertlab.us</code>, <code>pbirs01.ad.lambertlab.us</code>) across Tailscale clients.</li>
 <li><strong>Linux <code>--accept-routes</code> &amp; <code>table 52</code> Hygiene:</strong> Linux Tailscale clients must enable <code>tailscale set --accept-routes</code> to install <code>10.10.0.0/24</code> into routing table <code>52</code>. Because <code>table 52</code> takes precedence over the kernel <code>main</code> table, the physical LAN (<code>10.0.0.0/24</code>) is intentionally <strong>not</strong> advertised by any tailnet node—ensuring LAN workstations keep local <code>10.0.0.0/24</code> traffic on physical Ethernet (<code>eno1</code>) rather than hairpinning over Tailscale.</li>
 </ul>
@@ -1505,7 +1505,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 06:42:08 UTC">December 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 07:09:12 UTC">December 6, 2026</span>
   </span>
 
     
