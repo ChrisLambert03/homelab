@@ -1,0 +1,38 @@
+---
+- name: Prune Unused containerd Images Across Kubernetes Nodes
+  hosts: all:!lenovo
+  become: true
+  tasks:
+    - name: Check containerd socket presence
+      ansible.builtin.stat:
+        path: /run/containerd/containerd.sock
+      register: containerd_sock
+
+    - name: Record root filesystem usage before prune
+      ansible.builtin.command:
+        cmd: df -h /
+      register: df_before
+      changed_when: false
+      when: containerd_sock.stat.exists
+
+    - name: Prune unused containerd images via crictl
+      ansible.builtin.command:
+        cmd: crictl --runtime-endpoint unix:///run/containerd/containerd.sock rmi --prune
+      register: prune_result
+      changed_when: "'Deleted:' in prune_result.stdout"
+      when: containerd_sock.stat.exists
+
+    - name: Record root filesystem usage after prune
+      ansible.builtin.command:
+        cmd: df -h /
+      register: df_after
+      changed_when: false
+      when: containerd_sock.stat.exists
+
+    - name: Display prune summary
+      ansible.builtin.debug:
+        msg:
+          - "Before: {{ df_before.stdout_lines[1] | default('n/a') }}"
+          - "After:  {{ df_after.stdout_lines[1] | default('n/a') }}"
+          - "Pruned lines: {{ prune_result.stdout_lines | length }}"
+      when: containerd_sock.stat.exists

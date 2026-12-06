@@ -32,6 +32,7 @@ When provisioning a bare-metal node from scratch, playbooks should generally be 
 
 ### 4. Routine Maintenance
 - **`update.yml`**: Triggers `apt update && apt upgrade` across the fleet.
+- **`prune-crictl-images.yml`**: Prunes unused `containerd` images via `crictl rmi --prune` across all Kubernetes cluster nodes (`all:!lenovo`) and reports before/after root disk usage.
 
 ## 🛠️ Execution Conventions
 
