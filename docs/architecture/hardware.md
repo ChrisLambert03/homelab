@@ -19,7 +19,7 @@ The **LambertLab** bare-metal platform pairs a fault-tolerant, 3-node stacked Ku
 
 ## ⚖️ Control Plane High Availability & Quorum Topology
 
-Bootstrapped cleanly via upstream **`kubeadm` (`v1.37.2`)**, the control plane operates a stacked **`etcd` Raft quorum** behind a virtual floating IP managed by **`kube-vip`**.
+Bootstrapped via upstream **`kubeadm` (`v1.37.2`)**, the control plane operates a stacked **`etcd` Raft quorum** behind a virtual floating IP managed by **`kube-vip`**.
 
 ```mermaid
 graph LR

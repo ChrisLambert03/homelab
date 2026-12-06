@@ -1,6 +1,6 @@
 # Disaster Recovery & Quorum Resilience
 
-**LambertLab** is architected around deterministic recovery sequencing, fault-tolerant control-plane consensus, and multi-layered break-glass access so single-node failures or complete site power outages recover cleanly without manual reconstruction.
+**LambertLab** is architected around deterministic recovery sequencing, fault-tolerant control-plane consensus, and multi-layered break-glass access so single-node failures or complete site power outages recover without manual reconstruction.
 
 !!! info "Recovery Profile"
     * **Target Scope:** All 4 Kubernetes nodes (`optiplex`, `opti74`, `opti76`, `workstation`) + TerraMaster SAN (`10.0.0.60`)
@@ -29,7 +29,7 @@ graph TD
 ## ⚖️ Control-Plane Quorum & Lifecycle Safety
 
 * **Zero-Downtime Maintenance:** Rolling kernel and Kubernetes version upgrades execute strictly one node at a time against the 3-node stacked `etcd` quorum, with host package pinning (`apt-mark hold`) preventing accidental version skew.
-* **Safe Node Replacement Rule:** Replacing a hardware node always scales out (`3 → 4` quorum) and validates etcd synchronization *before* draining workloads and cleanly pruning the retired peer from Raft membership—avoiding fragile 2-node states where any single hiccup breaks consensus.
+* **Safe Node Replacement Rule:** Replacing a hardware node always scales out (`3 → 4` quorum) and validates etcd synchronization *before* draining workloads and safely pruning the retired peer from Raft membership—avoiding fragile 2-node states where any single hiccup breaks consensus.
 * **Automated `etcd` Compaction & Defragmentation:** A scheduled `etcd-defrag` job (`Wave 2`) keeps `bbolt` database fragmentation minimal for fast peer snapshots and predictable API latency.
 
 ---

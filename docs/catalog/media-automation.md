@@ -52,7 +52,7 @@ This section documents the automated media indexing, hardware-accelerated transc
 * **Storage Backend:** Dedicated 2 GB raw iSCSI block LUN (`iqn.2026-06.us.lambertlab:prowlarr-config` on TerraMaster SAN) for indexer SQLite database and configurations.
 * **Key Configuration:**
   * Manages and tests upstream tracker connections and rate limits.
-  * Synchronizes indexers seamlessly across both Sonarr and Radarr via in-cluster API endpoints, eliminating redundant manual configuration.
+  * Synchronizes indexers automatically across both Sonarr and Radarr via in-cluster API endpoints, eliminating redundant manual configuration.
 
 ---
 

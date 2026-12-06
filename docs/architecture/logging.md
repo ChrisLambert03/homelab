@@ -169,5 +169,5 @@ sequenceDiagram
 
 Running Elasticsearch single-node on dedicated workstation NVMe introduces a classic operational failure mode: default templates expect `1` replica shard, which cannot be allocated on a single node—turning cluster health **`YELLOW`** and halting **Index Lifecycle Management (ILM)** rollover until disk exhaustion.
 
-* **Custom `@custom` Component Templates:** Enforces `number_of_replicas: 0` cleanly via Elastic's supported extension points—preserving 100% factory integrity of managed Fleet packages while maintaining **`GREEN`** cluster status.
+* **Custom `@custom` Component Templates:** Enforces `number_of_replicas: 0` via Elastic's supported extension points—preserving 100% factory integrity of managed Fleet packages while maintaining **`GREEN`** cluster status.
 * **Deterministic Retention:** Automated ILM phases roll logs on a 3-day retention window and infrastructure metrics on a 7-day window, balancing forensic visibility with NVMe capacity.

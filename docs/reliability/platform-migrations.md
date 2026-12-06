@@ -31,7 +31,7 @@ flowchart LR
 ```
 
 * **Engineering Solution:** Took coordinated Vault Raft snapshots and Longhorn remote NFS backups, purged legacy CNI state, and bootstrapped an upstream **`kubeadm` HA** cluster backed by a 3-node stacked `etcd` quorum, **`kube-vip`** L2 failover, and **Cilium** in pure `kube-proxy`-replacement eBPF mode.
-* **Outcome:** Deterministic upstream Kubernetes conformance, `O(1)` eBPF kernel service routing replacing `iptables` `kube-proxy` chains, native bare-metal L2 LoadBalancer VIPs with Hubble flow visibility, kernel-enforced Default-Deny `NetworkPolicies`, and seamless ArgoCD GitOps replay.
+* **Outcome:** Deterministic upstream Kubernetes conformance, `O(1)` eBPF kernel service routing replacing `iptables` `kube-proxy` chains, native bare-metal L2 LoadBalancer VIPs with Hubble flow visibility, kernel-enforced Default-Deny `NetworkPolicies`, and automated ArgoCD GitOps replay.
 
 ---
 
@@ -60,7 +60,7 @@ flowchart TD
     K8S_AO -->|"Cluster Diagnostics"| K8S_ES
 ```
 
-* **Engineering Solution:** Executed a **config-only snapshot** capturing dashboards, saved searches, and Fleet policies while leaving redundant historical logs behind; migrated to **ECK Operator (`v3.5.0`)** CRDs backed by Vault-synced secrets via External Secrets Operator, enforced `number_of_replicas: 0` cleanly through `@custom` templates, and deployed **Elastic AutoOps Cloud Connect** via remote Kustomize with a pipeline-client liveness probe.
+* **Engineering Solution:** Executed a **config-only snapshot** capturing dashboards, saved searches, and Fleet policies while leaving redundant historical logs behind; migrated to **ECK Operator (`v3.5.0`)** CRDs backed by Vault-synced secrets via External Secrets Operator, enforced `number_of_replicas: 0` through `@custom` templates, and deployed **Elastic AutoOps Cloud Connect** via remote Kustomize with a pipeline-client liveness probe.
 * **Outcome:** Full GitOps-driven observability, zero manual certificate management, stable **`GREEN`** single-node ILM pruning, and proactive cloud cluster diagnostics.
 
 ---

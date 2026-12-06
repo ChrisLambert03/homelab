@@ -51,4 +51,4 @@ Standard pods route egress through overlay NAT; instead, Guacamole attaches a du
 
 ### 4. Resource Isolation & Proxy Hardening
 * **Compute Capping:** Explicitly bounds `guacd` thread/CPU limits (`2000m` cap) so multi-socket Xeon compute capacity remains protected for Elasticsearch SIEM ingestion and KubeVirt hypervisors.
-* **Client IP Fidelity & NLA Support:** Configures upstream `X-Forwarded-For` proxy trust and ephemeral runtime directory writability so FreeRDP Network Level Authentication (NLA) and real client audit logging function cleanly behind Traefik.
+* **Client IP Fidelity & NLA Support:** Configures upstream `X-Forwarded-For` proxy trust and ephemeral runtime directory writability so FreeRDP Network Level Authentication (NLA) and real client audit logging function behind Traefik.

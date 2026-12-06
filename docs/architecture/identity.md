@@ -40,7 +40,7 @@ graph TD
 
 | Design Element | Implementation | Architectural Rationale |
 | :--- | :--- | :--- |
-| **Directory Topology** | Separate `ad.lambertlab.us` forest with `lambertlab.us` UPN suffix | Isolates internal AD DNS zones from public apex records while enabling seamless `user@lambertlab.us` cloud/on-prem sign-ins. |
+| **Directory Topology** | Separate `ad.lambertlab.us` forest with `lambertlab.us` UPN suffix | Isolates internal AD DNS zones from public apex records while enabling consistent `user@lambertlab.us` cloud/on-prem sign-ins. |
 | **Sync Engine Architecture** | **Microsoft Entra Connect Sync** with **Seamless Single Sign-On** | Enables on-premises Kerberos-backed Seamless SSO alongside Password Hash Sync using a dedicated least-privilege AD connector account. |
 | **Credential Synchronization** | Salted HMAC-SHA256 Password Hash Sync over TLS 1.3 | Delivers automated cloud password hash synchronization without ever exposing cleartext credentials or requiring exposed on-prem federation endpoints. |
 | **Least-Privilege OU Scoping** | Explicit Entra Connect Sync scoping & least-privilege connector permissions | Restricts sync scope to human users and RBAC security groups while granting the AD connector account only minimal directory read and Password Hash Sync permissions. |
@@ -52,7 +52,7 @@ graph TD
 
 To eliminate single points of administrative failure across hybrid cloud and on-premises infrastructure:
 1. **Cloud Break-Glass Administrator:** A dedicated, MFA-enforced cloud-only Global Administrator in Microsoft Entra ID preserves full cloud tenant recovery even if the on-premises hypervisor or domain controller is offline.
-2. **Unified Hybrid Operator Identity:** Daily engineering workflows synchronize seamlessly from AD DS to Entra ID, providing one auditable identity across Windows administration, OpenID Connect SSO applications, and the Kubernetes control plane.
+2. **Unified Hybrid Operator Identity:** Daily engineering workflows synchronize automatically from AD DS to Entra ID, providing one auditable identity across Windows administration, OpenID Connect SSO applications, and the Kubernetes control plane.
 
 ---
 

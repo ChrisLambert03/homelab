@@ -42,7 +42,9 @@ Full architecture diagrams, design rationales, case studies, and service catalog
 
 ## 🖥️ Cluster Architecture at a Glance
 
-A **3-node HA control plane** (`optiplex`, `opti74`, `opti76`) runs stacked `etcd` and API services behind a floating `kube-vip` endpoint, scheduling heavy SIEM, GPU, and **KubeVirt** workloads onto a 128 GB ECC **`workstation`** node. Virtual machines connect to an isolated **`ovn-ad-vpc`** (`10.10.0.0/24`) Geneve L2 overlay routed by a virtualized **OPNsense** firewall (`10.10.0.1`), with **Active Directory (`dc01`)** providing identity, DNS, and internal AD CS certificates across domain-joined Windows workloads and Kubernetes pods. Remote access terminates cleanly over **Tailscale WireGuard** and **Cloudflare DNS** into **Traefik** edge ingress with two-tier IP allowlists and wildcard TLS.
+* **Compute & Control Plane:** A **3-node HA control plane** (`optiplex`, `opti74`, `opti76`) runs stacked `etcd` behind a `kube-vip` VIP, while heavy SIEM, GPU, and **KubeVirt** workloads run on a 128 GB ECC **`workstation`** node.
+* **VM Networking & Identity:** VMs attach to an isolated **`ovn-ad-vpc`** (`10.10.0.0/24`) Geneve L2 overlay routed by **OPNsense** (`10.10.0.1`), with **Active Directory (`dc01`)** providing DNS, Kerberos/LDAPS, and internal AD CS certificates.
+* **Remote Access:** Traffic enters over **Tailscale WireGuard** and **Cloudflare DNS** into **Traefik** edge ingress with two-tier IP allowlists and wildcard TLS.
 
 ---
 
@@ -74,7 +76,7 @@ A **3-node HA control plane** (`optiplex`, `opti74`, `opti76`) runs stacked `etc
 
 - [x] **Centralized SIEM, EDR & Elastic Fleet Telemetry:** ECK 9.x stack on NVMe with single-node ILM (`GREEN`), OPNsense firewall/Unbound DNS ingestion, AD Entity Analytics (`dc01`), Elastic Defend kernel EDR (`win11`), and Elastic AutoOps Cloud Connect.
 - [x] **Zero-Trust Ingress, Hybrid Identity & CVE Scanning:** Traefik two-tier IP ACLs, OAuth2-Proxy (`ForwardAuth`), Entra ID OIDC RBAC for Kubernetes, Trivy Operator continuous CVE scanning, Windows LAPS, AD CS auto-enrollment, and vTPM BitLocker.
-- [x] **High-Availability Control Plane & SDN Evolution:** Migrated cleanly from K3s/VXLAN/Docker-ELK to upstream `kubeadm v1.37` HA, Cilium `kube-proxy`-less eBPF, and Kube-OVN Geneve VPCs.
+- [x] **High-Availability Control Plane & SDN Evolution:** Migrated from K3s/VXLAN/Docker-ELK to upstream `kubeadm v1.37` HA, Cilium `kube-proxy`-less eBPF, and Kube-OVN Geneve VPCs.
 - [ ] **Kernel eBPF Runtime Threat Detection:** Deploy Cilium Tetragon DaemonSet to stream syscall & process-escape telemetry into Elastic SIEM.
 - [ ] **Automated Cluster DR Orchestration:** Add Velero + S3-compatible object storage for scheduled manifest/CSI backup drills and HA OPNsense (`CARP` + `pfsync`).
 - [ ] **Policy Guardrails & GPU Telemetry:** Introduce Kyverno admission policies and NVIDIA DCGM exporter metrics.

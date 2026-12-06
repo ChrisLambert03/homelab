@@ -1,6 +1,6 @@
 # Application & Service Catalog
 
-The **LambertLab** service catalog documents over 30 containerized workloads, virtual appliances, and infrastructure services running across the high-availability Kubernetes cluster and standalone Docker hosts.
+The **LambertLab** service catalog documents over 40 containerized workloads, virtual appliances, and infrastructure services running across the high-availability Kubernetes cluster and standalone Docker hosts.
 
 ---
 
