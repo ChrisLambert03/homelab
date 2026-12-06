@@ -42,6 +42,7 @@ graph TD
 
 ### 1. Windows 11 Hardware Attestation (OVMF Secure Boot & vTPM 2.0)
 KubeVirt emulates modern enterprise hardware security requirements natively in Kubernetes:
+
 * **UEFI Secure Boot & NVRAM Persistence:** Boots guests via OVMF firmware with persistent EFI state across restarts.
 * **Persistent vTPM 2.0:** Emulates a hardware TPM chip backed by Longhorn distributed storage so **BitLocker encryption keys and Secure Boot measurements survive pod rescheduling and upgrades**.
 

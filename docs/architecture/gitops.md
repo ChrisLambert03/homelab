@@ -9,6 +9,7 @@ In **LambertLab**, Git serves as the single declarative source of truth across K
 ## ⚡ High-Availability Controller Architecture
 
 ArgoCD runs in HA mode across the 3-node control-plane quorum (`optiplex`, `opti74`, `opti76`):
+
 * **Redis Sentinel HA:** Multi-replica state caching with automatic failover.
 * **Sharded Reconciliation:** Active-active application controllers distribute sync loops evenly across nodes.
 * **Zero-Trust Identity & RBAC:** Authenticated via Microsoft Entra ID OIDC SSO with strict default-deny RBAC (`role:''`), restricting administrative actions to verified directory groups.

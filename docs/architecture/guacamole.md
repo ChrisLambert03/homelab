@@ -42,6 +42,7 @@ Rather than maintaining custom container builds just to trust the internal Activ
 
 ### 2. Dual-Directory Auth Chaining & Break-Glass Safety
 Guacamole chains three authentication backends with ordered precedence:
+
 1. **Microsoft Entra ID (OIDC):** Enforces Web SSO + MFA for day-to-day interactive engineering access.
 2. **Active Directory LDAPS:** Maps domain security group memberships directly to host connection entitlements.
 3. **PostgreSQL Local Fallback:** Preserves emergency local administrator recovery if cloud OIDC is unreachable.

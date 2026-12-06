@@ -34,6 +34,7 @@ graph TD
 ## 🚪 Zero-Exposure Edge Ingress
 
 Cluster applications are never exposed to the public internet or inbound router port forwarding:
+
 1. **Cloudflare Multi-A Round-Robin:** Terraform manages `*.lambertlab.us` records pointing directly to nodes' Tailscale WireGuard IPv4 addresses.
 2. **True Client IP Preservation:** Because connections terminate over node-to-node Tailscale sockets rather than an intermediate NAT proxy, Traefik receives authentic source client IPs for L7 ACL enforcement.
 3. **Automated Wildcard PKI:** Cert-Manager resolves Cloudflare DNS-01 ACME challenges to maintain a cluster-wide `*.lambertlab.us` TLS certificate in `kube-system`.
@@ -115,6 +116,7 @@ flowchart LR
 Cilium runs in full **`kube-proxy` replacement mode**, substituting linear-scan `iptables` rules with `O(1)` eBPF kernel hash-map lookups—delivering lower service latency, native bare-metal L2 LoadBalancer VIP announcements (without MetalLB), live flow observability via **Hubble**, and non-exclusive CNI chaining alongside Multus.
 
 Every sensitive namespace (`media`, `guacamole`, `observability`, `gaming`, `external-secrets`) enforces a centralized **Default-Deny Ingress** baseline deployed globally in ArgoCD Wave 1 before workloads schedule:
+
 * Permits explicit intra-namespace traffic, Traefik ingress from `kube-system`, and mTLS-authenticated API server admission webhook ports.
 * Enforces kernel-space packet drops via Cilium eBPF to block lateral movement if any container is compromised.
 * Paired with automated Ansible host tuning (e.g., disabling problematic `e1000e` NIC segmentation offloads on Intel I219-LM controllers) for zero packet loss under load.

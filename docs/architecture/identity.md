@@ -51,6 +51,7 @@ graph TD
 ## 🛡️ Dual-Identity Resilience (Break-Glass Pattern)
 
 To eliminate single points of administrative failure across hybrid cloud and on-premises infrastructure:
+
 1. **Cloud Break-Glass Administrator:** A dedicated, MFA-enforced cloud-only Global Administrator in Microsoft Entra ID preserves full cloud tenant recovery even if the on-premises hypervisor or domain controller is offline.
 2. **Unified Hybrid Operator Identity:** Daily engineering workflows synchronize automatically from AD DS to Entra ID, providing one auditable identity across Windows administration, OpenID Connect SSO applications, and the Kubernetes control plane.
 
