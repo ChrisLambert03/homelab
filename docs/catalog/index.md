@@ -8,10 +8,41 @@ The **LambertLab** service catalog documents over 30 containerized workloads, vi
 
 Workloads are logically grouped into four functional categories:
 
-1. [**Core Infrastructure & Networking**](infrastructure.md): The foundational control planes, GitOps engines, storage drivers, and ingress controllers powering the cluster.
-2. [**Virtual Machines & Identity**](workstations-vms.md): Bare-metal virtualized Windows infrastructure, edge routing firewalls, and remote access gateways.
-3. [**Media & Automation**](media-automation.md): High-throughput media streaming, GPU transcoding pipelines, and automated download indexing stacks.
-4. [**Security & Productivity Tools**](security-tools.md): Centralized secrets management, Security Information and Event Management (SIEM) telemetry, homelab dashboards, and developer tool suites.
+<div class="grid cards" markdown>
+
+-   :material-kubernetes:{ .lg .middle } **Core Infrastructure & Networking**
+
+    ---
+
+    The foundational control planes, GitOps engines, storage drivers, and ingress controllers powering the cluster.
+
+    [:octicons-arrow-right-24: View Infrastructure](infrastructure.md)
+
+-   :material-desktop-classic:{ .lg .middle } **Virtual Machines & Identity**
+
+    ---
+
+    Bare-metal virtualized Windows infrastructure, edge routing firewalls, and remote access gateways.
+
+    [:octicons-arrow-right-24: View VMs & Identity](workstations-vms.md)
+
+-   :material-filmstrip-box-multiple:{ .lg .middle } **Media & Automation**
+
+    ---
+
+    High-throughput media streaming, GPU transcoding pipelines, and automated download indexing stacks.
+
+    [:octicons-arrow-right-24: View Media Stack](media-automation.md)
+
+-   :material-shield-check-outline:{ .lg .middle } **Security & Productivity Tools**
+
+    ---
+
+    Centralized secrets management, SIEM telemetry, homelab dashboards, and developer tool suites.
+
+    [:octicons-arrow-right-24: View Security & Tools](security-tools.md)
+
+</div>
 
 ---
 
@@ -58,16 +89,16 @@ Workloads are logically grouped into four functional categories:
 | **Prowlarr** | Media | `media` | ArgoCD Manifest (Wave 8) | `prowlarr.lambertlab.us` | <span class="pill pill-iscsi">iSCSI LUN (2 GB)</span> |
 | **Palworld Dedicated** | Gaming | `gaming` | ArgoCD Manifest (Wave 8) | `10.0.0.205:8211` (`opti74`) | <span class="pill pill-longhorn">Longhorn 1-Replica (25Gi)</span> |
 | **Homarr Dashboard** | Observability | `observability` | ArgoCD Manifest (Wave 8) | `homarr.lambertlab.us` | <span class="pill pill-longhorn">Longhorn 2 GiB</span> |
-| **Ntfy Notifications** | Observability | `observability` | ArgoCD Manifest (Wave 8) | `ntfy.lambertlab.us` | Longhorn Retained Volume (1Gi) |
-| **Elastic Agent (Cluster DaemonSet)** | SIEM / Logging | `kube-system` | ArgoCD Helm (Wave 9) | In-Cluster Host DaemonSet | Ephemeral DaemonSet |
-| **Elastic Agent Syslog VIP** | SIEM / Logging | `observability` | ArgoCD Manifest (Wave 9) | `10.0.0.210:5514` (UDP/TCP) | Cilium LoadBalancer (`lan-pool`) |
-| **Elastic Agent (Windows AD)** | SIEM / Identity | `vms` (`dc01`, `win11`, `pbirs01`) | Native Windows Service (GPO) | `fleet.lambertlab.us` / LDAPS `:636` | Windows Host Service |
-| **Elastic AutoOps** | Observability | `autoops-agents` | ArgoCD Manifest (Wave 9) | Elastic Cloud AutoOps | Ephemeral Agent |
-| **Tailscale Subnet Router** | Infrastructure | `optiplex` (Host) | Ansible / Host Daemon | `*.lambertlab.us` Mesh | Host System |
-| **Tdarr (Transcoder)** | Media | `workstation` (Docker) | Terraform Docker | `tdarr.lambertlab.us` | 14TB TerraMaster NFS Pool |
-| **Beszel Hub & Agents** | Observability | `lenovo` (Hub) / Nodes | Terraform Docker | `beszel.lambertlab.us` | Local Docker Volume |
-| **Pi-hole** | Security | `external` / Docker | ExternalName & Ingress | `pihole.lambertlab.us` | Local Docker Volume |
-| **Portainer** | Management | `optiplex` (Docker) | Terraform Docker | `portainer.lambertlab.us` | Local Docker Volume |
-| **Cockpit** | Management | `workstation` / Node | ExternalName & Ingress | `cockpit.lambertlab.us` | Host System |
-| **Code-Server** | Developer Tools | `lenovo` / Node | ExternalName & Ingress | `code.lambertlab.us` | Host Filesystem |
-| **Firefox Web Sandbox** | Developer Tools | `external` (`opti74`) | ExternalName & Ingress | `firefox.lambertlab.us` | Ephemeral Container |
+| **Ntfy Notifications** | Observability | `observability` | ArgoCD Manifest (Wave 8) | `ntfy.lambertlab.us` | <span class="pill pill-longhorn">Longhorn 1 GiB</span> |
+| **Elastic Agent (Cluster DaemonSet)** | SIEM / Logging | `kube-system` | ArgoCD Helm (Wave 9) | In-Cluster Host DaemonSet | <span class="pill pill-ephemeral">Ephemeral DaemonSet</span> |
+| **Elastic Agent Syslog VIP** | SIEM / Logging | `observability` | ArgoCD Manifest (Wave 9) | `10.0.0.210:5514` (UDP/TCP) | <span class="pill pill-ephemeral">Cilium LB (`lan-pool`)</span> |
+| **Elastic Agent (Windows AD)** | SIEM / Identity | `vms` (`dc01`, `win11`, `pbirs01`) | Native Windows Service (GPO) | `fleet.lambertlab.us` / LDAPS `:636` | <span class="pill pill-ephemeral">Windows Host Service</span> |
+| **Elastic AutoOps** | Observability | `autoops-agents` | ArgoCD Manifest (Wave 9) | Elastic Cloud AutoOps | <span class="pill pill-ephemeral">Ephemeral Agent</span> |
+| **Tailscale Subnet Router** | Infrastructure | `optiplex` (Host) | Ansible / Host Daemon | `*.lambertlab.us` Mesh | <span class="pill pill-ephemeral">Host System</span> |
+| **Tdarr (Transcoder)** | Media | `workstation` (Docker) | Terraform Docker | `tdarr.lambertlab.us` | <span class="pill pill-nfs">14TB TerraMaster NFS</span> |
+| **Beszel Hub & Agents** | Observability | `lenovo` (Hub) / Nodes | Terraform Docker | `beszel.lambertlab.us` | <span class="pill pill-nvme">Local Docker Volume</span> |
+| **Pi-hole** | Security | `external` / Docker | ExternalName & Ingress | `pihole.lambertlab.us` | <span class="pill pill-nvme">Local Docker Volume</span> |
+| **Portainer** | Management | `optiplex` (Docker) | Terraform Docker | `portainer.lambertlab.us` | <span class="pill pill-nvme">Local Docker Volume</span> |
+| **Cockpit** | Management | `workstation` / Node | ExternalName & Ingress | `cockpit.lambertlab.us` | <span class="pill pill-ephemeral">Host System</span> |
+| **Code-Server** | Developer Tools | `lenovo` / Node | ExternalName & Ingress | `code.lambertlab.us` | <span class="pill pill-nvme">Host Filesystem</span> |
+| **Firefox Web Sandbox** | Developer Tools | `external` (`opti74`) | ExternalName & Ingress | `firefox.lambertlab.us` | <span class="pill pill-ephemeral">Ephemeral Container</span> |
