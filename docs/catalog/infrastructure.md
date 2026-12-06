@@ -47,8 +47,9 @@ GitOps continuous delivery engine reconciling cluster state against `origin/main
 
 Extensible Kubernetes cluster dashboard for inspecting workloads, pods, logs, CRDs, and events.
 
-??? note "Plugins & Ingress Configuration"
-    * Deployed in-cluster (`cluster-admin` ServiceAccount) behind Traefik with `default-https-redirect` and `default-admin-only-access`.
+??? note "Authentication, Plugins & Ingress Configuration"
+    * Authenticated natively via **Microsoft Entra ID OIDC** (Authorization Code + PKCE, client secret synced from Vault via ESO) forwarding user `id_token` claims directly to `kube-apiserver` for per-user Kubernetes RBAC.
+    * Protected at Traefik ingress with `default-https-redirect` and `default-admin-only-access` (LAN & Tailscale IP allowlist).
     * `pluginsManager` enabled with `headlamp_kubevirt` (`0.3.1`) for KubeVirt VM/VMI/DataVolume management and `headlamp_trivy` (`0.3.2`) for Trivy Operator security reports.
 
 ---

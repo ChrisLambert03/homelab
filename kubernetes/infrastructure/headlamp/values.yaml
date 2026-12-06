@@ -1,10 +1,16 @@
 ---
 config:
   inCluster: true
-  inClusterContextName: "main"
-  # Protected at Traefik ingress by default-admin-only-access (LAN & Tailscale IP allowlist)
-  unsafeUseServiceAccountToken: true
+  inClusterContextName: "homelab-cluster"
   watchPlugins: true
+  oidc:
+    secret:
+      create: false
+    externalSecret:
+      enabled: true
+      name: headlamp-oidc-secret
+    callbackURL: "https://headlamp.lambertlab.us/oidc-callback"
+    usePKCE: true
 
 pluginsManager:
   enabled: true
@@ -21,8 +27,7 @@ pluginsManager:
       maxConcurrent: 2
 
 clusterRoleBinding:
-  create: true
-  clusterRoleName: cluster-admin
+  create: false
 
 ingress:
   enabled: false

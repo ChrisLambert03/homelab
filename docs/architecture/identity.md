@@ -70,7 +70,7 @@ graph LR
 ```
 
 * **Instant Access Revocation:** Disabling a user or removing group membership in Entra ID immediately revokes API access upon short-lived token expiration.
-* **Unified Governance:** Group membership governs on-premises AD privileges, GitOps deployments (ArgoCD), remote gateways (Guacamole), and Kubernetes `cluster-admin` authorization from one source of truth.
+* **Unified Governance:** Group membership governs on-premises AD privileges, GitOps deployments (ArgoCD), remote gateways (Guacamole), and Kubernetes `cluster-admin` authorization (`kubectl` via `kubelogin` and Headlamp native OIDC) from one source of truth.
 
 ---
 
