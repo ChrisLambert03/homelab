@@ -29,6 +29,7 @@ jobs:
         run: |
           pipx inject mkdocs-material mkdocs-panzoom-plugin 2>/dev/null || true
           pipx inject mkdocs-material mkdocs-git-revision-date-localized-plugin 2>/dev/null || true
+          pipx inject mkdocs-material pillow cairosvg 2>/dev/null || true
 
       - name: Deploy to GitHub Pages
         run: mkdocs gh-deploy --force

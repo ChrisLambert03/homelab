@@ -66,6 +66,7 @@ markdown_extensions:
 
 plugins:
   - search
+  - social
   - git-revision-date-localized:
       enable_creation_date: false
       type: date
