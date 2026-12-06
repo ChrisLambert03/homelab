@@ -85,6 +85,7 @@ extra_css:
 extra_javascript:
   - javascripts/tablesort.min.js
   - javascripts/tablesort-init.js
+  - javascripts/details-toggle.js
 
 nav:
   - Overview: index.md
