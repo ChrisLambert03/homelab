@@ -1,0 +1,11 @@
+---
+apiVersion: tailscale.com/v1alpha1
+kind: Connector
+metadata:
+  name: ovn-ad-vpc-router
+spec:
+  hostname: k8s-ovn-ad-vpc
+  proxyClass: ovn-ad-vpc-multus
+  subnetRouter:
+    advertiseRoutes:
+      - "10.10.0.0/24"

@@ -1,0 +1,10 @@
+---
+apiVersion: tailscale.com/v1alpha1
+kind: ProxyClass
+metadata:
+  name: ovn-ad-vpc-multus
+spec:
+  statefulSet:
+    pod:
+      annotations:
+        k8s.v1.cni.cncf.io/networks: vms/ovn-ad-vpc

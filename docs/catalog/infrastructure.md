@@ -15,7 +15,7 @@ This section details the foundational control plane components, software-defined
 | **Kube-OVN** | `kube-system` / `vms` | Helm `v1.17.2` | `Wave 3 / 4` | `ovn-ad-vpc` (`10.10.0.0/24`) |
 | **Multus CNI** | `kube-system` | Helm `v4.3.104` | `Wave 2` | Multi-network NADs |
 | **CoreDNS AD Forwarder** | `kube-system` | Config Patch | `Wave 4` | `ad.lambertlab.us:53` → `10.10.0.10` |
-| **Tailscale Subnet Router** | `optiplex` (Host) | Host Daemon | Standalone | LAN + `10.10.0.0/24` Mesh |
+| **Tailscale Operator & Router** | `tailscale` | Helm `1.102.3` | `Wave 7` | `k8s-ovn-ad-vpc` (`10.10.0.0/24`) |
 | **NVIDIA GPU Operator** | `gpu-operator` | Helm | `Wave 5` | `workstation` RTX A4500 |
 | **Longhorn CSI** | `longhorn-system` | Helm `1.13.0` | `Wave 3` | `https://longhorn.lambertlab.us` |
 | **KubeVirt & CDI** | `kubevirt` / `cdi` | `v1.10.0` / `v1.66.1` | `Wave 5 / 6` | `https://cdi.lambertlab.us` |
@@ -119,13 +119,15 @@ In-cluster DNS resolver providing Active Directory hostname resolution via dual-
 ---
 
 ### 7. Tailscale Operator & Mesh Gateway
-**Host:** `optiplex` (Subnet Router) · **In-Cluster Operator:** Inactive / Commented Out · <span class="pill pill-ephemeral">Host System</span>
+**Namespace:** `tailscale` (`Wave 7`) · **Host Router:** `optiplex` (`10.0.0.0/24` + Exit Node) · <span class="pill pill-ephemeral">OAuth + Multus</span>
 
-Zero-trust WireGuard mesh overlay networking without open public firewall ports.
+Zero-trust WireGuard mesh overlay networking for both the physical LAN (`optiplex`) and the isolated Kube-OVN VM VPC (`10.10.0.0/24`).
 
-??? note "Subnet Routing & Cloudflare DNS"
-    * High-availability subnet router running on `optiplex` advertising both the primary physical LAN and Kube-OVN VPC overlay (`10.10.0.0/24`).
-    * Automated DNS management via Terraform Cloudflare provider referencing Tailscale node IPs.
+??? note "In-Cluster Operator, Multus `ProxyClass` & Split DNS"
+    * **In-Cluster Subnet Router (`tailscale-operator`):** Deployed via ArgoCD Wave 7 (`1.102.3`) with OAuth credentials synced from Vault via ESO (`operator-oauth`). Uses `ProxyClass` (`ovn-ad-vpc-multus`) to attach a Multus `vms/ovn-ad-vpc` interface onto the `Connector` (`k8s-ovn-ad-vpc`) pod, advertising `10.10.0.0/24` to Tailscale clients.
+    * **Host Subnet Router (`optiplex`):** Advertises the physical `10.0.0.0/24` LAN and acts as an exit node.
+    * **Split DNS:** Tailscale Split DNS routes `ad.lambertlab.us` queries directly to `DC01` (`10.10.0.10`) over `k8s-ovn-ad-vpc` for native remote RDP.
+    * **Cloudflare DNS:** Automated via Terraform Cloudflare provider referencing node Tailscale IPs.
 
 ---
 

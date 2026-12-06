@@ -77,6 +77,7 @@ Workloads are logically grouped into four functional categories:
 | **Logstash** | SIEM / Logging | `observability` | ECK Operator (Wave 7) | Port 12201 (GELF UDP/TCP) | <span class="pill pill-ephemeral">Ephemeral (`workstation`)</span> |
 | **Fleet Server** | SIEM / Logging | `observability` | ECK Operator (Wave 7) | `fleet.lambertlab.us` | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **TerraMaster TOS** | Infrastructure | `external` / Appliance | ExternalName & Ingress (Wave 7) | `nas.lambertlab.us` | <span class="pill pill-ephemeral">Appliance OS</span> |
+| **Tailscale Operator & `ovn-ad-vpc` Router** | Networking | `tailscale` | ArgoCD Helm (Wave 7) | `k8s-ovn-ad-vpc` (`10.10.0.0/24`) | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **DC01 Active Directory** | Virtualization | `vms` (KubeVirt) | ArgoCD Manifest (Wave 8) | `dc01.ad.lambertlab.us` | <span class="pill pill-iscsi">iSCSI LUN (80 GB)</span> |
 | **Windows 11 Workstation** | Virtualization | `vms` (KubeVirt) | ArgoCD Manifest (Wave 8) | `win11.ad.lambertlab.us` | <span class="pill pill-iscsi">iSCSI LUN (64 GB)</span> |
 | **Power BI Report Server (`pbirs01`)** | Virtualization | `vms` (KubeVirt) | ArgoCD Manifest (Wave 8) | `pbirs01.ad.lambertlab.us` | <span class="pill pill-iscsi">iSCSI LUN (80 GB)</span> |

@@ -26,7 +26,7 @@ To ensure that dependencies are strictly met during cluster bootstrap or disaste
 5.  **Wave 4 (SDN Networks & Dual-Homed DNS):** `kube-ovn-networks` (`ovn-ad-vpc` Subnet & NAD), `coredns` (AD forwarder & Multus secondary interface patch).
 6.  **Wave 5 (Ingress & Compute Operators):** `traefik` (ingress controller DaemonSet), `cert-manager`, `external-secrets`, `vault`, `cdi`, `kubevirt`, `nvidia-gpu-operator`, `eck-operator`.
 7.  **Wave 6 (Ingress Config, Certificates & Runtimes):** `traefik-config` (middlewares, TLSStore), `cert-manager-config` (ClusterIssuer, wildcard cert), `external-secrets-config` (vault-backend), `cdi-config`, `kubevirt-config`, `elasticsearch`, `oauth2-proxy`.
-8.  **Wave 7 (Management Platforms & Observability):** `argocd` (HA & edge ingress), `headlamp`, `external-services`, `guacamole`, `kibana`, `logstash`, `fleet-server`.
+8.  **Wave 7 (Management Platforms & Observability):** `argocd` (HA & edge ingress), `headlamp`, `tailscale-operator`, `external-services`, `guacamole`, `kibana`, `logstash`, `fleet-server`.
 9.  **Wave 8 (Workloads, VMs & Consumer Apps):** `dc01`, `win11`, `opnsense`, `homarr`, `ntfy`, `jellyfin`, `prowlarr`, `radarr`, `sonarr`, `palworld`.
 10. **Wave 9 (Host Telemetry & Day-2 Operations):** `elastic-agent` (syslog, audit, container logs to Fleet), `autoops`.
 
