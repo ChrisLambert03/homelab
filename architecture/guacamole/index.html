@@ -79,7 +79,7 @@
 <meta property="twitter:description" content="Hybrid Cloud, KubeVirt, and GitOps Infrastructure Documentation" />
 <meta property="twitter:image" content="https://docs.lambertlab.us/assets/images/social/architecture/guacamole.png" />
 <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1326,10 +1326,12 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 <h3 id="1-zero-custom-image-internal-pki-trust-initcontainer">1. Zero-Custom-Image Internal PKI Trust (InitContainer)</h3>
 <p>Rather than maintaining custom container builds just to trust the internal Active Directory Certificate Authority (<code>lambertlab-DC01-CA</code>), an ephemeral <code>initContainer</code> dynamically merges the internal root CA into the upstream JVM truststore (<code>cacerts</code>) at pod startup—enabling strict <strong>LDAPS (<code>:636</code>)</strong> TLS hostname verification natively over CoreDNS.</p>
 <h3 id="2-dual-directory-auth-chaining-break-glass-safety">2. Dual-Directory Auth Chaining &amp; Break-Glass Safety</h3>
-<p>Guacamole chains three authentication backends with ordered precedence:
-1. <strong>Microsoft Entra ID (OIDC):</strong> Enforces Web SSO + MFA for day-to-day interactive engineering access.
-2. <strong>Active Directory LDAPS:</strong> Maps domain security group memberships directly to host connection entitlements.
-3. <strong>PostgreSQL Local Fallback:</strong> Preserves emergency local administrator recovery if cloud OIDC is unreachable.</p>
+<p>Guacamole chains three authentication backends with ordered precedence:</p>
+<ol>
+<li><strong>Microsoft Entra ID (OIDC):</strong> Enforces Web SSO + MFA for day-to-day interactive engineering access.</li>
+<li><strong>Active Directory LDAPS:</strong> Maps domain security group memberships directly to host connection entitlements.</li>
+<li><strong>PostgreSQL Local Fallback:</strong> Preserves emergency local administrator recovery if cloud OIDC is unreachable.</li>
+</ol>
 <h3 id="3-direct-geneve-l2-connectivity-via-multus-cni">3. Direct Geneve L2 Connectivity via Multus CNI</h3>
 <p>Standard pods route egress through overlay NAT; instead, Guacamole attaches a dual-homed Multus interface (<code>net1</code>) straight into the <strong>Kube-OVN <code>ovn-ad-vpc</code></strong> subnet (<code>10.10.0.0/24</code>). RDP and LDAPS traffic traverse the software-defined L2 fabric with sub-millisecond latency and zero NAT translation.</p>
 <h3 id="4-resource-isolation-proxy-hardening">4. Resource Isolation &amp; Proxy Hardening</h3>
@@ -1357,7 +1359,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 01:37:05 UTC">December 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 02:09:36 UTC">December 6, 2026</span>
   </span>
 
     

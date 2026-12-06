@@ -77,7 +77,7 @@
 <meta property="twitter:description" content="Hybrid Cloud, KubeVirt, and GitOps Infrastructure Documentation" />
 <meta property="twitter:image" content="https://docs.lambertlab.us/assets/images/social/catalog/security-tools.png" />
 <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1060,6 +1060,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#quick-reference-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Quick Reference Matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#workload-directory" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1116,10 +1127,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-centralized-elastic-stack-elastic-agent-enterprise-siem" class="md-nav__link">
+  <a href="#4-centralized-elastic-stack-elastic-agent-siem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Centralized Elastic Stack &amp; Elastic Agent (Enterprise SIEM)
+        4. Centralized Elastic Stack &amp; Elastic Agent (SIEM)
       
     </span>
   </a>
@@ -1229,6 +1240,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#quick-reference-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Quick Reference Matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#workload-directory" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1285,10 +1307,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-centralized-elastic-stack-elastic-agent-enterprise-siem" class="md-nav__link">
+  <a href="#4-centralized-elastic-stack-elastic-agent-siem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Centralized Elastic Stack &amp; Elastic Agent (Enterprise SIEM)
+        4. Centralized Elastic Stack &amp; Elastic Agent (SIEM)
       
     </span>
   </a>
@@ -1383,120 +1405,191 @@
 <h1 id="service-catalog-security-productivity-tools">Service Catalog: Security &amp; Productivity Tools</h1>
 <p>This section documents secrets orchestration, centralized Security Information and Event Management (SIEM) observability, developer environments, homelab dashboards, and management utilities supporting <strong>LambertLab</strong>.</p>
 <hr />
+<h2 id="quick-reference-matrix">📊 Quick Reference Matrix</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Service</th>
+<th style="text-align: left;">Namespace / Host</th>
+<th style="text-align: left;">Sync Wave</th>
+<th style="text-align: left;">Endpoint</th>
+<th style="text-align: left;">Storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>HashiCorp Vault</strong></td>
+<td style="text-align: left;"><code>security</code></td>
+<td style="text-align: left;"><code>Wave 5</code></td>
+<td style="text-align: left;"><code>https://vault.lambertlab.us</code></td>
+<td style="text-align: left;"><span class="pill pill-longhorn">Longhorn 1 GiB</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>External Secrets Operator</strong></td>
+<td style="text-align: left;"><code>external-secrets</code> (<code>v2.15.0</code>)</td>
+<td style="text-align: left;"><code>Wave 5 / 6</code></td>
+<td style="text-align: left;">In-Cluster API (<code>vault-backend</code>)</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OAuth2-Proxy</strong></td>
+<td style="text-align: left;"><code>security</code></td>
+<td style="text-align: left;"><code>Wave 6</code></td>
+<td style="text-align: left;"><code>https://auth.lambertlab.us</code></td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Aqua Trivy Operator</strong></td>
+<td style="text-align: left;"><code>trivy-system</code> (<code>0.38.1</code>)</td>
+<td style="text-align: left;"><code>Wave 6</code></td>
+<td style="text-align: left;">Headlamp (<code>headlamp_trivy</code>)</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral (24h TTL)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Elastic Stack &amp; Agent</strong></td>
+<td style="text-align: left;"><code>observability</code> / <code>kube-system</code></td>
+<td style="text-align: left;"><code>Wave 5–9</code></td>
+<td style="text-align: left;"><code>https://kibana.lambertlab.us</code></td>
+<td style="text-align: left;"><span class="pill pill-nvme">Local NVMe (<code>workstation</code>)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Homarr Dashboard</strong></td>
+<td style="text-align: left;"><code>observability</code></td>
+<td style="text-align: left;"><code>Wave 8</code></td>
+<td style="text-align: left;"><code>https://homarr.lambertlab.us</code></td>
+<td style="text-align: left;"><span class="pill pill-longhorn">Longhorn 2 GiB</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ntfy Notifications</strong></td>
+<td style="text-align: left;"><code>observability</code></td>
+<td style="text-align: left;"><code>Wave 8</code></td>
+<td style="text-align: left;"><code>https://ntfy.lambertlab.us</code></td>
+<td style="text-align: left;"><span class="pill pill-longhorn">Longhorn Retain</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Beszel Hub &amp; Agents</strong></td>
+<td style="text-align: left;"><code>lenovo</code> / Nodes (Docker)</td>
+<td style="text-align: left;">Standalone</td>
+<td style="text-align: left;"><code>https://beszel.lambertlab.us</code></td>
+<td style="text-align: left;"><span class="pill pill-nvme">Local Docker Volume</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Zero-Trust Network Policies</strong></td>
+<td style="text-align: left;">Cluster-wide</td>
+<td style="text-align: left;"><code>Wave 1</code></td>
+<td style="text-align: left;">Cilium eBPF Ingress ACLs</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
+</tr>
+</tbody>
+</table>
+<hr />
 <h2 id="workload-directory">🔒 Workload Directory</h2>
 <h3 id="1-hashicorp-vault">1. HashiCorp Vault</h3>
+<p><strong>Namespace:</strong> <code>security</code> (<code>AppProject: security</code>) · <strong>Wave:</strong> <code>Wave 5</code> · <strong>Endpoint:</strong> <code>https://vault.lambertlab.us</code> · <span class="pill pill-longhorn">Longhorn 1 GiB</span></p>
+<p>Centralized cryptographic secrets engine and identity broker.</p>
+<details class="note">
+<summary>Storage, Auth &amp; Secrets Scope</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>security</code></li>
-<li><strong>AppProject:</strong> <code>security</code></li>
-<li><strong>Sync Wave:</strong> <code>Wave 5</code></li>
-<li><strong>Ingress Endpoint:</strong> <code>https://vault.lambertlab.us</code></li>
-<li><strong>Architectural Role:</strong> Centralized cryptographic secrets engine and identity broker.</li>
 <li><strong>Storage Backend:</strong> 1 GiB distributed Longhorn block storage with <code>longhorn-retain</code> StorageClass.</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Stores Cloudflare API tokens, Tailscale authentication keys, database passwords, and Active Directory service account credentials.</li>
 <li>Native Kubernetes authentication engine granting cluster pods time-limited, scoped tokens based on ServiceAccounts.</li>
 <li>Integrated with Microsoft Entra ID via OIDC SSO for administrative console access.</li>
 </ul>
+</details>
 <hr />
 <h3 id="2-external-secrets-operator-eso">2. External Secrets Operator (ESO)</h3>
+<p><strong>Namespace:</strong> <code>external-secrets</code> · <strong>Version:</strong> Helm <code>v2.15.0</code> · <strong>Waves:</strong> <code>Wave 5</code> (Operator), <code>Wave 6</code> (<code>ClusterSecretStore</code> &amp; <code>ExternalSecret</code>) · <span class="pill pill-ephemeral">Ephemeral</span></p>
+<p>Kubernetes operator dynamically synchronizing external secret backends into native Kubernetes Secret objects.</p>
+<details class="note">
+<summary>Vault Backend &amp; Secret Sync Details</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>external-secrets</code></li>
-<li><strong>Version:</strong> Helm <code>v2.15.0</code></li>
-<li><strong>Sync Waves:</strong> <code>Wave 5</code> (Operator &amp; Webhooks), <code>Wave 6</code> (<code>ClusterSecretStore</code> &amp; <code>ExternalSecret</code> manifests)</li>
-<li><strong>Architectural Role:</strong> Kubernetes operator dynamically synchronizing external secret backends into native Kubernetes Secret objects.</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Configures <code>ClusterSecretStore</code> named <code>vault-backend</code> pointing directly to in-cluster HashiCorp Vault (<code>http://vault.security.svc:8200</code>).</li>
 <li>Authenticates using a scoped Vault token via <code>tokenSecretRef</code> stored in <code>external-secrets/vault-token</code>.</li>
 <li>Eliminates plaintext secrets from Git repositories while allowing workloads across all namespaces to consume standard Kubernetes secrets declaratively via <code>ExternalSecret</code> manifests (such as <code>kibana-secure-settings</code> in <code>observability</code>, <code>oauth2-proxy-auth</code> in <code>security</code>, and <code>argocd-oidc-secret</code> in <code>argocd</code>).</li>
 </ul>
+</details>
 <hr />
 <h3 id="3-oauth2-proxy-traefik-forwardauth">3. OAuth2-Proxy &amp; Traefik ForwardAuth</h3>
+<p><strong>Namespace:</strong> <code>security</code> · <strong>Wave:</strong> <code>Wave 6</code> · <strong>Endpoint:</strong> <code>https://auth.lambertlab.us</code> · <span class="pill pill-ephemeral">Ephemeral</span></p>
+<p>Zero-Trust authentication gateway leveraging Microsoft Entra ID (OIDC) to protect internal applications via Traefik <code>ForwardAuth</code> middlewares.</p>
+<details class="note">
+<summary>ForwardAuth &amp; Session Configuration</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>security</code></li>
-<li><strong>Sync Wave:</strong> <code>Wave 6</code></li>
-<li><strong>Ingress Endpoint:</strong> <code>https://auth.lambertlab.us</code></li>
-<li><strong>Architectural Role:</strong> Zero-Trust authentication gateway leveraging Microsoft Entra ID (OIDC) to protect internal applications via Traefik <code>ForwardAuth</code> middlewares.</li>
-<li><strong>Key Configuration:</strong></li>
-<li>Configured with the <strong><code>static://202</code> upstream pattern</strong>. Instead of proxying traffic directly, it acts purely as an authentication oracle for Traefik. It returns HTTP 202 (Accepted) for valid sessions, instructing Traefik to allow the request through to the target backend.</li>
+<li>Configured with the <strong><code>static://202</code> upstream pattern</strong>: acts purely as an authentication oracle for Traefik, returning HTTP 202 (Accepted) for valid sessions.</li>
 <li>Bound to the primary Microsoft Entra ID tenant via OIDC SSO.</li>
 <li>Secures wildcard subdomains (<code>cookie-domain: .lambertlab.us</code>), allowing a single login event at the perimeter to grant access across all protected internal portals.</li>
 <li>Synchronizes Entra ID group claims into headers for downstream application RBAC.</li>
 </ul>
+</details>
 <hr />
 <h3 id="3a-aqua-trivy-operator-continuous-vulnerability-config-auditing">3a. Aqua Trivy Operator (Continuous Vulnerability &amp; Config Auditing)</h3>
+<p><strong>Namespace:</strong> <code>trivy-system</code> · <strong>Version:</strong> Helm <code>0.38.1</code> (App <code>0.36.1</code>) · <strong>Wave:</strong> <code>Wave 6</code> · <span class="pill pill-ephemeral">Ephemeral (24h TTL)</span></p>
+<p>In-cluster continuous vulnerability, configuration audit, exposed secret, and RBAC assessment scanner emitting native Kubernetes CRDs (<code>VulnerabilityReport</code>, <code>ConfigAuditReport</code>, <code>ExposedSecretReport</code>, <code>RbacAssessmentReport</code>).</p>
+<details class="note">
+<summary>Scanner &amp; Headlamp Integration</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>trivy-system</code></li>
-<li><strong>Version:</strong> Helm <code>0.38.1</code> (App <code>0.36.1</code>)</li>
-<li><strong>Sync Wave:</strong> <code>Wave 6</code></li>
-<li><strong>Architectural Role:</strong> In-cluster continuous vulnerability, configuration audit, exposed secret, and RBAC assessment scanner emitting native Kubernetes CRDs (<code>VulnerabilityReport</code>, <code>ConfigAuditReport</code>, <code>ExposedSecretReport</code>, <code>RbacAssessmentReport</code>).</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Configured with <code>operator.builtInTrivyServer: true</code>, <code>trivy.ignoreUnfixed: true</code>, <code>operator.scanJobsConcurrentLimit: 2</code>, and <code>operator.scannerReportTTL: "24h"</code> to cache <code>trivy-db</code> in-cluster and re-scan running workloads every 24 hours.</li>
 <li>Visualized in Headlamp (<code>https://headlamp.lambertlab.us</code>) via the <code>headlamp_trivy</code> (<code>0.3.2</code>) plugin.</li>
 </ul>
+</details>
 <hr />
-<h3 id="4-centralized-elastic-stack-elastic-agent-enterprise-siem">4. Centralized Elastic Stack &amp; Elastic Agent (Enterprise SIEM)</h3>
+<h3 id="4-centralized-elastic-stack-elastic-agent-siem">4. Centralized Elastic Stack &amp; Elastic Agent (SIEM)</h3>
+<p><strong>Namespaces:</strong> <code>observability</code> (ECK on <code>workstation</code>) &amp; <code>kube-system</code> (DaemonSet) · <strong>Waves:</strong> <code>Wave 5–9</code> · <strong>Endpoints:</strong> <code>https://kibana.lambertlab.us</code>, <code>https://fleet.lambertlab.us</code>, <code>https://es.lambertlab.us</code> (<code>:12201</code> GELF) · <span class="pill pill-nvme">Local NVMe (<code>workstation</code>)</span></p>
+<p>Security Information and Event Management (SIEM), identity entity analytics, and distributed telemetry pipeline.</p>
+<details class="note">
+<summary>ILM, Ingestion Pipelines &amp; Endpoint Security</summary>
 <ul>
-<li><strong>Host Environment:</strong> Kubernetes <code>observability</code> (ECK Operator-managed Elasticsearch, Logstash, Kibana on <code>workstation</code>) &amp; <code>kube-system</code> (Elastic Agent DaemonSet)</li>
-<li><strong>Sync Waves:</strong> <code>Wave 5</code> (ECK Operator), <code>Wave 6</code> (Elasticsearch Cluster), <code>Wave 7</code> (Kibana, Logstash, Fleet Server), <code>Wave 9</code> (Elastic Agent DaemonSet)</li>
-<li><strong>Ingress Endpoints:</strong> <code>https://kibana.lambertlab.us</code>, <code>https://fleet.lambertlab.us</code>, <code>https://es.lambertlab.us</code> (Logstash on <code>:12201</code> GELF)</li>
-<li><strong>Architectural Role:</strong> Production-level Security Information and Event Management (SIEM), identity entity analytics, and distributed telemetry pipeline.</li>
 <li><strong>Storage Backend:</strong> Dedicated local NVMe storage (<code>/home/chris/services/elasticsearch/data</code>) on <code>workstation</code>.</li>
-<li><strong>Key Configuration:</strong></li>
-<li><strong>Single-Node ILM Invariant:</strong> Single-node cluster enforcing <code>number_of_replicas: 0</code> (<code>shards [1]/[0]</code>) via <code>logs@custom</code> and <code>metrics@custom</code> to preserve solid <code>GREEN</code> cluster health and prevent Index Lifecycle Management (ILM) stalls.</li>
-<li><strong>Perimeter Firewall &amp; DNS Telemetry:</strong> Dedicated Cilium L4 LoadBalancer VIP <code>10.0.0.210:5514</code> (UDP/TCP) in <code>kubernetes/observability/elastic-agent/service.yaml</code> ingesting RFC 5424 structured syslog from OPNsense (<code>filterlog</code> and <code>unbound</code>), enriched with automated MaxMind GeoIP and ASN mappings.</li>
-<li><strong>Active Directory &amp; Identity Ingestion (<code>dc01</code>):</strong> Native Windows Service Elastic Agent running on Windows Server 2025 Datacenter (<code>10.10.0.10</code>), ingesting Windows Security channel events and synchronizing domain users/devices via LDAPS (Port 636) with a dedicated read-only directory bind account.</li>
-<li><strong>Workstation Endpoint Security (EDR &amp; Malware Prevention):</strong> Native Elastic Agent and Elastic Defend (<code>endpoint-9.3.2</code>) running on Windows 11 (<code>win11-01</code>), streaming kernel process execution trees, DLL injection hooks, network socket attributions, and signatureless malware prevention into Kibana Security (<code>logs-endpoint.*</code>).</li>
-<li><strong>Docker Container Telemetry:</strong> Logstash GELF input on port 12201 (UDP/TCP) streaming container logs over Tailscale from standalone hosts (<code>lenovo</code>).</li>
-<li><strong>Cluster DaemonSet:</strong> Elastic Agent DaemonSet deployed in <code>kube-system</code> streaming Kubernetes node, container pod logs, and <code>kube-state-metrics</code>.</li>
-<li><strong>Curated SIEM Dashboards:</strong> Pre-staged official and custom dashboards including <code>Firewall - Dashboard [pfSense]</code>, <code>Unbound - Dashboard [pfSense]</code>, <code>[System Windows Security] User Logons</code>, <code>Failed and Blocked Accounts</code>, <code>User &amp; Group Management Events</code>, and <code>[Metrics System] Host overview</code>.</li>
-<li><strong>Kibana Memory Optimization:</strong> Tuned with <code>NODE_OPTIONS=--max-old-space-size=2048</code> and resource limits to prevent V8 JavaScript heap exhaustion during complex visual log queries.</li>
-<li><strong>Traefik Ingress:</strong> Secured with <code>default-admin-only-access</code> security middleware.</li>
+<li><strong>Single-Node ILM Invariant:</strong> Enforces <code>number_of_replicas: 0</code> (<code>shards [1]/[0]</code>) via <code>logs@custom</code> and <code>metrics@custom</code> to preserve solid <code>GREEN</code> cluster health and prevent ILM stalls.</li>
+<li><strong>Perimeter Firewall &amp; DNS Telemetry:</strong> Dedicated Cilium L4 LoadBalancer VIP <code>10.0.0.210:5514</code> (UDP/TCP) ingesting RFC 5424 structured syslog from OPNsense (<code>filterlog</code> and <code>unbound</code>), enriched with automated MaxMind GeoIP and ASN mappings.</li>
+<li><strong>Active Directory &amp; Identity Ingestion (<code>dc01</code>):</strong> Native Windows Service Elastic Agent on Windows Server 2025 (<code>10.10.0.10</code>), ingesting Windows Security events and synchronizing domain users/devices via LDAPS (<code>:636</code>).</li>
+<li><strong>Workstation Endpoint Security (EDR):</strong> Native Elastic Agent and Elastic Defend (<code>endpoint-9.3.2</code>) on Windows 11 (<code>win11-01</code>), streaming kernel process trees, DLL injection hooks, and malware prevention into Kibana Security (<code>logs-endpoint.*</code>).</li>
+<li><strong>Docker &amp; K8s Telemetry:</strong> Logstash GELF input (<code>:12201</code> UDP/TCP) for standalone Docker logs (<code>lenovo</code>) + Elastic Agent DaemonSet in <code>kube-system</code> for node, pod, and <code>kube-state-metrics</code>.</li>
+<li><strong>Curated SIEM Dashboards:</strong> Pre-staged dashboards including <code>Firewall - Dashboard [pfSense]</code>, <code>Unbound - Dashboard [pfSense]</code>, <code>[System Windows Security] User Logons</code>, <code>Failed and Blocked Accounts</code>, <code>User &amp; Group Management Events</code>, and <code>[Metrics System] Host overview</code>.</li>
+<li><strong>Kibana &amp; Ingress:</strong> Tuned with <code>NODE_OPTIONS=--max-old-space-size=2048</code> and secured with <code>default-admin-only-access</code>.</li>
 </ul>
+</details>
 <hr />
 <h3 id="5-homarr-dashboard">5. Homarr Dashboard</h3>
+<p><strong>Namespace:</strong> <code>observability</code> (<code>AppProject: observability</code>) · <strong>Wave:</strong> <code>Wave 8</code> · <strong>Endpoint:</strong> <code>https://homarr.lambertlab.us</code> · <span class="pill pill-longhorn">Longhorn 2 GiB</span></p>
+<p>Customizable homelab landing portal and application launcher.</p>
+<details class="note">
+<summary>Storage, TLS &amp; Secrets</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>observability</code></li>
-<li><strong>AppProject:</strong> <code>observability</code></li>
-<li><strong>Sync Wave:</strong> <code>Wave 8</code></li>
-<li><strong>Ingress Endpoint:</strong> <code>https://homarr.lambertlab.us</code></li>
-<li><strong>Architectural Role:</strong> Customizable homelab landing portal and application launcher.</li>
 <li><strong>Storage Backend:</strong> Distributed Longhorn Block Storage (<code>homarr-data</code> PVC, 2 GiB).</li>
-<li><strong>Key Configuration:</strong></li>
-<li>Displays real-time operational status and ping health across all cluster services.</li>
+<li>Displays real-time operational status and ping health across cluster services.</li>
 <li>Secured via Traefik HTTPS termination using the cluster-wide default TLSStore.</li>
-<li>Secrets Management: Database encryption key (<code>SECRET_ENCRYPTION_KEY</code>) dynamically synchronized from HashiCorp Vault (<code>secret/data/homelab</code>) via <code>ExternalSecret</code> (<code>homarr-secrets</code>).</li>
+<li>Database encryption key (<code>SECRET_ENCRYPTION_KEY</code>) synced from HashiCorp Vault (<code>secret/data/homelab</code>) via <code>ExternalSecret</code> (<code>homarr-secrets</code>).</li>
 </ul>
+</details>
 <hr />
 <h3 id="6-ntfy-push-notification-service">6. Ntfy Push Notification Service</h3>
+<p><strong>Namespace:</strong> <code>observability</code> (<code>AppProject: observability</code>) · <strong>Wave:</strong> <code>Wave 8</code> · <strong>Endpoint:</strong> <code>https://ntfy.lambertlab.us</code> · <span class="pill pill-longhorn">Longhorn Retain</span></p>
+<p>Lightweight, HTTP-based publish-subscribe push notification service.</p>
+<details class="note">
+<summary>Storage &amp; GitOps Configuration</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>observability</code></li>
-<li><strong>AppProject:</strong> <code>observability</code></li>
-<li><strong>Sync Wave:</strong> <code>Wave 8</code></li>
-<li><strong>Ingress Endpoint:</strong> <code>https://ntfy.lambertlab.us</code></li>
-<li><strong>Architectural Role:</strong> Lightweight, HTTP-based publish-subscribe push notification service.</li>
-<li><strong>Storage Backend:</strong> Persistent volume backed by Longhorn with <code>longhorn-retain</code> policy.</li>
-<li><strong>Key Configuration:</strong></li>
+<li>Persistent volume backed by Longhorn with <code>longhorn-retain</code> policy.</li>
 <li>Configured with <code>ignoreDifferences</code> on StatefulSet <code>volumeClaimTemplates</code> to prevent ArgoCD GitOps drift.</li>
 <li>Dispatches real-time alerts from backup scripts, CI/CD pipelines, and health monitors directly to mobile devices.</li>
 </ul>
+</details>
 <hr />
 <h3 id="7-beszel-hub-distributed-agents">7. Beszel Hub &amp; Distributed Agents</h3>
+<p><strong>Hosts:</strong> Hub on <code>lenovo</code> (Docker); Agents on <code>lenovo</code>, <code>optiplex</code>, <code>workstation</code> · <strong>Engine:</strong> Terraform Docker · <strong>Endpoint:</strong> <code>https://beszel.lambertlab.us</code> · <span class="pill pill-nvme">Local Docker Volume</span></p>
+<p>Lightweight resource telemetry, CPU/RAM utilization tracking, and hardware monitoring.</p>
+<details class="note">
+<summary>Deployment &amp; Telemetry Details</summary>
 <ul>
-<li><strong>Host Environments:</strong> Beszel Hub on <code>lenovo</code> (Docker), Beszel Agents on <code>lenovo</code>, <code>optiplex</code>, and <code>workstation</code> (Docker)</li>
-<li><strong>Management Engine:</strong> Terraform Docker provider (<code>docker/lenovo/app-beszel.tf</code>, <code>app-beszel-agent.tf</code>)</li>
-<li><strong>Ingress Endpoint:</strong> <code>https://beszel.lambertlab.us</code></li>
-<li><strong>Architectural Role:</strong> Ultra-lightweight resource telemetry, CPU/RAM utilization tracking, and hardware monitoring.</li>
-<li><strong>Key Configuration:</strong></li>
-<li>Hub runs natively in Docker on <code>lenovo</code> with persistent local host storage (<code>/home/chris/services/beszel/beszel_data</code>), deliberately kept outside Kubernetes for low overhead.</li>
-<li>Distributed <code>beszel-agent</code> containers mount <code>/var/run/docker.sock</code> and <code>/dev/dri</code> to report CPU, memory, per-container metrics, disk I/O, and GPU utilization without the resource footprint of Prometheus exporters.</li>
+<li>Managed via <code>docker/lenovo/app-beszel.tf</code> and <code>app-beszel-agent.tf</code>.</li>
+<li>Hub runs natively in Docker on <code>lenovo</code> with persistent local host storage (<code>/home/chris/services/beszel/beszel_data</code>), kept outside Kubernetes for low overhead.</li>
+<li>Distributed <code>beszel-agent</code> containers mount <code>/var/run/docker.sock</code> and <code>/dev/dri</code> to report CPU, memory, per-container metrics, disk I/O, and GPU utilization.</li>
 </ul>
+</details>
 <hr />
-<h3 id="8-external-services-suite-externalname-integrations">8. External Services Suite (ExternalName Integrations)</h3>
-<ul>
-<li><strong>Namespace:</strong> <code>external</code> (Managed via <code>kubernetes/apps/external-services.yaml</code>)</li>
-<li><strong>Sync Wave:</strong> <code>Wave 7</code></li>
-<li><strong>Architectural Role:</strong> Standalone node services, containers, and network appliances mapped into Kubernetes via <code>type: ExternalName</code> Services backed by CoreDNS static LAN host resolution (<code>*.lan</code>):</li>
-</ul>
+<h3 id="8-external-services-suite-externalname-integrations">8. External Services Suite (<code>ExternalName</code> Integrations)</h3>
+<p><strong>Namespace:</strong> <code>external</code> (<code>kubernetes/apps/external-services.yaml</code>) · <strong>Wave:</strong> <code>Wave 7</code></p>
+<p>Standalone node services, containers, and network appliances mapped into Kubernetes via <code>type: ExternalName</code> Services backed by CoreDNS static LAN host resolution (<code>*.lan</code>):</p>
 <table>
 <thead>
 <tr>
@@ -1541,16 +1634,16 @@
 </table>
 <hr />
 <h3 id="9-zero-trust-network-policies">9. Zero-Trust Network Policies</h3>
+<p><strong>Namespace:</strong> Cluster-wide (<code>kubernetes/network-policies</code>) · <strong>AppProject:</strong> <code>security</code> · <strong>Wave:</strong> <code>Wave 1</code> · <span class="pill pill-ephemeral">Ephemeral</span></p>
+<p>Declarative namespace-level network isolation rules enforcing default-deny ingress semantics across <code>security</code>, <code>media</code>, <code>observability</code>, and <code>gaming</code> namespaces.</p>
+<details class="note">
+<summary>Policy Rules &amp; Exceptions</summary>
 <ul>
-<li><strong>Namespace:</strong> Cluster-wide (<code>kubernetes/network-policies</code>)</li>
-<li><strong>AppProject:</strong> <code>security</code></li>
-<li><strong>Sync Wave:</strong> <code>Wave 1</code></li>
-<li><strong>Architectural Role:</strong> Declarative namespace-level network isolation rules enforcing default-deny ingress semantics across security, media, observability, and gaming namespaces.</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Enforces <code>policyTypes: [Ingress]</code> across target namespaces to restrict unauthorized lateral pod-to-pod movement while preserving outbound egress and DNS functionality.</li>
 <li>Allows cross-namespace ingress exclusively from <code>traefik</code> and CoreDNS (<code>kube-system</code>).</li>
-<li>Dedicated gaming policy (<code>gaming-default-deny</code>) allows incoming player traffic on ports 8211/UDP, 25575/TCP, and 8212/TCP from <code>0.0.0.0/0</code> directly to the Palworld LoadBalancer VIP (<code>10.0.0.205</code>).</li>
+<li>Dedicated gaming policy (<code>gaming-default-deny</code>) allows incoming player traffic on ports <code>8211/UDP</code>, <code>25575/TCP</code>, and <code>8212/TCP</code> from <code>0.0.0.0/0</code> directly to the Palworld LoadBalancer VIP (<code>10.0.0.205</code>).</li>
 </ul>
+</details>
 
 
 
@@ -1571,7 +1664,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 05:02:16 UTC">December 2, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 02:31:47 UTC">December 6, 2026</span>
   </span>
 
     

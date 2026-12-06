@@ -79,7 +79,7 @@
 <meta property="twitter:description" content="Hybrid Cloud, KubeVirt, and GitOps Infrastructure Documentation" />
 <meta property="twitter:image" content="https://docs.lambertlab.us/assets/images/social/catalog/infrastructure.png" />
 <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -978,6 +978,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#quick-reference-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Quick Reference Matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#workload-directory" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1297,6 +1308,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#quick-reference-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Quick Reference Matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#workload-directory" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1517,203 +1539,327 @@
 <h1 id="service-catalog-core-infrastructure-networking">Service Catalog: Core Infrastructure &amp; Networking</h1>
 <p>This section details the foundational control plane components, software-defined networking fabrics, storage drivers, and hypervisor operators supporting the <strong>LambertLab</strong> cluster.</p>
 <hr />
+<h2 id="quick-reference-matrix">📊 Quick Reference Matrix</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Namespace</th>
+<th style="text-align: left;">Version</th>
+<th style="text-align: left;">Sync Wave</th>
+<th style="text-align: left;">Endpoint / Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>ArgoCD HA</strong></td>
+<td style="text-align: left;"><code>argocd</code></td>
+<td style="text-align: left;">Helm HA</td>
+<td style="text-align: left;"><code>Wave 7</code> (<code>0</code> AppProjects)</td>
+<td style="text-align: left;"><code>https://argocd.lambertlab.us</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Headlamp</strong></td>
+<td style="text-align: left;"><code>headlamp</code></td>
+<td style="text-align: left;">Helm <code>0.46.0</code></td>
+<td style="text-align: left;"><code>Wave 7</code></td>
+<td style="text-align: left;"><code>https://headlamp.lambertlab.us</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Traefik Ingress</strong></td>
+<td style="text-align: left;"><code>kube-system</code></td>
+<td style="text-align: left;">Helm <code>43.0.0</code></td>
+<td style="text-align: left;"><code>Wave 5 / 6</code></td>
+<td style="text-align: left;">Ports <code>80</code>, <code>443</code> (Edge)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cert-Manager</strong></td>
+<td style="text-align: left;"><code>cert-manager</code></td>
+<td style="text-align: left;">Helm <code>v1.21.3</code></td>
+<td style="text-align: left;"><code>Wave 5 / 6</code></td>
+<td style="text-align: left;"><code>*.lambertlab.us</code> ACME DNS-01</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Kube-OVN</strong></td>
+<td style="text-align: left;"><code>kube-system</code> / <code>vms</code></td>
+<td style="text-align: left;">Helm <code>v1.17.2</code></td>
+<td style="text-align: left;"><code>Wave 3 / 4</code></td>
+<td style="text-align: left;"><code>ovn-ad-vpc</code> (<code>10.10.0.0/24</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Multus CNI</strong></td>
+<td style="text-align: left;"><code>kube-system</code></td>
+<td style="text-align: left;">Helm <code>v4.3.104</code></td>
+<td style="text-align: left;"><code>Wave 2</code></td>
+<td style="text-align: left;">Multi-network NADs</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CoreDNS AD Forwarder</strong></td>
+<td style="text-align: left;"><code>kube-system</code></td>
+<td style="text-align: left;">Config Patch</td>
+<td style="text-align: left;"><code>Wave 4</code></td>
+<td style="text-align: left;"><code>ad.lambertlab.us:53</code> → <code>10.10.0.10</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tailscale Subnet Router</strong></td>
+<td style="text-align: left;"><code>optiplex</code> (Host)</td>
+<td style="text-align: left;">Host Daemon</td>
+<td style="text-align: left;">Standalone</td>
+<td style="text-align: left;">LAN + <code>10.10.0.0/24</code> Mesh</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NVIDIA GPU Operator</strong></td>
+<td style="text-align: left;"><code>gpu-operator</code></td>
+<td style="text-align: left;">Helm</td>
+<td style="text-align: left;"><code>Wave 5</code></td>
+<td style="text-align: left;"><code>workstation</code> RTX A4500</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Longhorn CSI</strong></td>
+<td style="text-align: left;"><code>longhorn-system</code></td>
+<td style="text-align: left;">Helm <code>1.13.0</code></td>
+<td style="text-align: left;"><code>Wave 3</code></td>
+<td style="text-align: left;"><code>https://longhorn.lambertlab.us</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>KubeVirt &amp; CDI</strong></td>
+<td style="text-align: left;"><code>kubevirt</code> / <code>cdi</code></td>
+<td style="text-align: left;"><code>v1.10.0</code> / <code>v1.66.1</code></td>
+<td style="text-align: left;"><code>Wave 5 / 6</code></td>
+<td style="text-align: left;"><code>https://cdi.lambertlab.us</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TerraMaster TOS</strong></td>
+<td style="text-align: left;"><code>external</code></td>
+<td style="text-align: left;">Appliance OS</td>
+<td style="text-align: left;"><code>Wave 7</code></td>
+<td style="text-align: left;"><code>https://nas.lambertlab.us</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ECK Operator</strong></td>
+<td style="text-align: left;"><code>observability</code></td>
+<td style="text-align: left;">Helm <code>3.5.0</code></td>
+<td style="text-align: left;"><code>Wave 5</code></td>
+<td style="text-align: left;">Elastic CRDs</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Metrics Server</strong></td>
+<td style="text-align: left;"><code>kube-system</code></td>
+<td style="text-align: left;">Helm <code>3.14.0</code></td>
+<td style="text-align: left;"><code>Wave 2</code></td>
+<td style="text-align: left;"><code>metrics.k8s.io</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cilium eBPF CNI</strong></td>
+<td style="text-align: left;"><code>kube-system</code></td>
+<td style="text-align: left;">Helm <code>1.20.5</code></td>
+<td style="text-align: left;"><code>Wave 1 / 2</code></td>
+<td style="text-align: left;">Primary CNI + L2 LB (<code>10.0.0.202–215</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>etcd-defrag</strong></td>
+<td style="text-align: left;"><code>kube-system</code></td>
+<td style="text-align: left;">Helm <code>1.7.3</code></td>
+<td style="text-align: left;"><code>Wave 2</code></td>
+<td style="text-align: left;"><code>0 */12 * * *</code> CronJob</td>
+</tr>
+</tbody>
+</table>
+<hr />
 <h2 id="workload-directory">🛠️ Workload Directory</h2>
 <h3 id="1-argocd-high-availability-ha">1. ArgoCD High Availability (HA)</h3>
+<p><strong>Namespace:</strong> <code>argocd</code> · <strong>Sync Wave:</strong> <code>Wave 7</code> (<code>Wave 0</code> AppProjects) · <strong>Endpoint:</strong> <code>https://argocd.lambertlab.us</code> · <span class="pill pill-ephemeral">Redis HA Sentinel</span></p>
+<p>GitOps continuous delivery engine reconciling cluster state against <code>origin/main</code> across ordered synchronization waves.</p>
+<details class="note">
+<summary>HA Architecture, SSO &amp; RBAC</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>argocd</code></li>
-<li><strong>Sync Wave:</strong> <code>Wave 7</code> (AppProjects in <code>Wave 0</code>)</li>
-<li><strong>Ingress Endpoint:</strong> <code>https://argocd.lambertlab.us</code></li>
-<li><strong>Architectural Role:</strong> GitOps continuous delivery engine. Reconciles cluster state against <code>origin/main</code> across deterministic synchronization waves.</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Multi-replica application controller and Redis Sentinel high availability.</li>
 <li>Integration with Microsoft Entra ID OIDC for admin SSO.</li>
 <li>Default-deny RBAC policy (<code>policy.default: role:''</code>) preventing unauthorized view access.</li>
-<li>Traefik IngressRoute with custom internal <code>ServersTransport</code> supporting insecure backend transport.</li>
+<li>Traefik <code>IngressRoute</code> with custom internal <code>ServersTransport</code> supporting insecure backend transport.</li>
 </ul>
+</details>
 <hr />
 <h3 id="1a-headlamp-kubernetes-web-ui">1a. Headlamp Kubernetes Web UI</h3>
+<p><strong>Namespace:</strong> <code>headlamp</code> · <strong>Version:</strong> Helm <code>0.46.0</code> · <strong>Wave:</strong> <code>Wave 7</code> · <strong>Endpoint:</strong> <code>https://headlamp.lambertlab.us</code> · <span class="pill pill-ephemeral">Ephemeral</span></p>
+<p>Extensible Kubernetes cluster dashboard for inspecting workloads, pods, logs, CRDs, and events.</p>
+<details class="note">
+<summary>Plugins &amp; Ingress Configuration</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>headlamp</code></li>
-<li><strong>Version:</strong> Helm <code>0.46.0</code> (App <code>0.46.0</code>)</li>
-<li><strong>Sync Wave:</strong> <code>Wave 7</code></li>
-<li><strong>Ingress Endpoint:</strong> <code>https://headlamp.lambertlab.us</code></li>
-<li><strong>Architectural Role:</strong> Extensible Kubernetes cluster dashboard for inspecting workloads, pods, logs, CRDs, and events.</li>
-<li><strong>Key Configuration:</strong></li>
-<li>Deployed in-cluster (<code>cluster-admin</code> ServiceAccount) behind Traefik with <code>default-https-redirect</code> and <code>default-admin-only-access</code> (LAN &amp; Tailscale IP allowlist).</li>
+<li>Deployed in-cluster (<code>cluster-admin</code> ServiceAccount) behind Traefik with <code>default-https-redirect</code> and <code>default-admin-only-access</code>.</li>
 <li><code>pluginsManager</code> enabled with <code>headlamp_kubevirt</code> (<code>0.3.1</code>) for KubeVirt VM/VMI/DataVolume management and <code>headlamp_trivy</code> (<code>0.3.2</code>) for Trivy Operator security reports.</li>
 </ul>
+</details>
 <hr />
 <h3 id="2-traefik-edge-ingress-controller">2. Traefik Edge Ingress Controller</h3>
+<p><strong>Namespace:</strong> <code>kube-system</code> · <strong>Version:</strong> Helm <code>43.0.0</code> · <strong>Waves:</strong> <code>Wave 5</code> (DaemonSet), <code>Wave 6</code> (Middlewares &amp; TLSStore) · <strong>Ports:</strong> <code>80</code>, <code>443</code> · <span class="pill pill-ephemeral">Ephemeral</span></p>
+<p>Cluster edge reverse proxy terminating external client TLS and enforcing security middlewares.</p>
+<details class="note">
+<summary>TLS, ACLs &amp; Client IP Preservation</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>kube-system</code></li>
-<li><strong>Version:</strong> Helm <code>43.0.0</code></li>
-<li><strong>Sync Waves:</strong> <code>Wave 5</code> (DaemonSet Controller), <code>Wave 6</code> (Middlewares &amp; TLSStore)</li>
-<li><strong>Endpoints:</strong> Ports 80 (HTTP redirect), 443 (HTTPS termination)</li>
-<li><strong>Architectural Role:</strong> Cluster edge reverse proxy terminating external client TLS and enforcing security middlewares.</li>
-<li><strong>Key Configuration:</strong></li>
-<li>Wildcard TLSStore configured in <code>kube-system</code> referencing <code>lambertlab-wildcard-tls</code>.</li>
+<li>Wildcard <code>TLSStore</code> configured in <code>kube-system</code> referencing <code>lambertlab-wildcard-tls</code>.</li>
 <li>Security middlewares: <code>default-https-redirect</code> and <code>default-admin-only-access</code> restricting administrative dashboards.</li>
 <li>Direct Tailscale multi-A round-robin ingress preserving remote client source IPs without intermediate SNAT.</li>
 </ul>
+</details>
 <hr />
 <h3 id="3-cert-manager">3. Cert-Manager</h3>
+<p><strong>Namespace:</strong> <code>cert-manager</code> · <strong>Version:</strong> Helm <code>v1.21.3</code> · <strong>Waves:</strong> <code>Wave 5</code> (Operator), <code>Wave 6</code> (<code>ClusterIssuer</code> &amp; Certificate) · <span class="pill pill-ephemeral">Ephemeral</span></p>
+<p>Automated TLS x509 certificate management via Let's Encrypt ACME.</p>
+<details class="note">
+<summary>DNS-01 &amp; Secret Sync Configuration</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>cert-manager</code></li>
-<li><strong>Version:</strong> Helm <code>v1.21.3</code></li>
-<li><strong>Sync Waves:</strong> <code>Wave 5</code> (Operator &amp; Webhooks), <code>Wave 6</code> (ExternalSecret, ClusterIssuer, Wildcard Certificate)</li>
-<li><strong>Architectural Role:</strong> Automated TLS x509 certificate management.</li>
-<li><strong>Key Configuration:</strong></li>
 <li><code>ClusterIssuer</code> utilizing Let's Encrypt ACME with Cloudflare DNS-01 API challenges.</li>
 <li>Issues wildcard certificate <code>*.lambertlab.us</code> stored in <code>kube-system</code>.</li>
 <li>Cloudflare API tokens stored in HashiCorp Vault and synchronized via External Secrets Operator.</li>
 </ul>
+</details>
 <hr />
 <h3 id="4-kube-ovn-software-defined-l2-vpc-ovn-ad-vpc">4. Kube-OVN Software-Defined L2 VPC (<code>ovn-ad-vpc</code>)</h3>
+<p><strong>Namespaces:</strong> <code>kube-system</code> (Engine) &amp; <code>vms</code> (Networks) · <strong>Version:</strong> Helm <code>v1.17.2</code> · <strong>Waves:</strong> <code>Wave 3</code> (Engine), <code>Wave 4</code> (Subnets &amp; NADs) · <span class="pill pill-ephemeral">Ephemeral</span></p>
+<p>Software-Defined Networking (SDN) overlay providing isolated Layer 2 VPCs, embedded IPAM, and Geneve UDP encapsulation.</p>
+<details class="note">
+<summary>Geneve Overlay, OVSDB Raft &amp; DHCP</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>kube-system</code> (Engine) &amp; <code>vms</code> (Networks)</li>
-<li><strong>Version:</strong> Helm <code>v1.17.2</code> (Secondary CNI)</li>
-<li><strong>Sync Waves:</strong> <code>Wave 3</code> (Operator &amp; Engine), <code>Wave 4</code> (Subnets &amp; NADs)</li>
-<li><strong>Architectural Role:</strong> Software-Defined Networking (SDN) overlay providing isolated Layer 2 VPCs, embedded IPAM, and Geneve UDP encapsulation.</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Replaces legacy NMState Linux host bridge (<code>br-lab0</code>) with Geneve UDP encapsulation, eliminating host bridge boot-race lockouts, multicast VXLAN limits, and host <code>iptables</code> <code>FORWARD</code> drops.</li>
-<li>VPC Subnet <code>ovn-ad-vpc</code> (<code>10.10.0.0/24</code>) configured with placeholder gateway <code>10.10.0.254</code> and <code>disableGatewayCheck: true</code> to bypass ARP reachability probes and allow the virtualized OPNsense firewall to claim <code>10.10.0.1</code>.</li>
-<li>High-Availability OVN central databases: Deploys a 3-node OVSDB Raft cluster for OVN Northbound &amp; Southbound databases across control-plane nodes (<code>opti74</code>, <code>opti76</code>, <code>optiplex</code>).</li>
+<li>VPC Subnet <code>ovn-ad-vpc</code> (<code>10.10.0.0/24</code>) configured with placeholder gateway <code>10.10.0.254</code> and <code>disableGatewayCheck: true</code> to bypass ARP reachability probes and allow OPNsense to claim <code>10.10.0.1</code>.</li>
+<li>Deploys a 3-node OVSDB Raft cluster for OVN Northbound &amp; Southbound databases across control-plane nodes (<code>opti74</code>, <code>opti76</code>, <code>optiplex</code>).</li>
 <li>Embedded DHCP server delivering Active Directory DNS (<code>10.10.0.10</code>) and default gateway (<code>10.10.0.1</code>) directly to virtual machines and secondary pod interfaces.</li>
-<li><em>(Archived Infrastructure: The NMState Operator and Linux host bridge policies have been completely archived and pruned from ArgoCD in favor of Kube-OVN).</em></li>
+<li><em>(Archived Infrastructure: NMState Operator and Linux host bridge policies have been pruned from ArgoCD.)</em></li>
 </ul>
+</details>
 <hr />
 <h3 id="5-multus-cni-thick-cni-daemonset">5. Multus CNI (Thick CNI DaemonSet)</h3>
+<p><strong>Namespace:</strong> <code>kube-system</code> · <strong>Version:</strong> Helm <code>v4.3.104</code> · <strong>Wave:</strong> <code>Wave 2</code> · <span class="pill pill-ephemeral">Ephemeral</span></p>
+<p>Multi-network interface plugin enabling pods and VMs to attach directly to multiple network fabrics.</p>
+<details class="note">
+<summary>NADs, <code>managedTap</code> &amp; QoS Tuning</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>kube-system</code></li>
-<li><strong>Version:</strong> Helm <code>v4.3.104</code> (Thick CNI DaemonSet)</li>
-<li><strong>Sync Wave:</strong> <code>Wave 2</code></li>
-<li><strong>Architectural Role:</strong> Multi-network interface plugin enabling pods and VMs to attach directly to multiple network fabrics.</li>
-<li><strong>Key Configuration:</strong></li>
 <li><code>NetworkAttachmentDefinition</code> named <code>ovn-ad-vpc</code> mapped to provider <code>ovn-ad-vpc.vms.ovn</code>.</li>
-<li>Intercepts secondary interface attachments for Apache Guacamole (dynamic DHCP) and CoreDNS forwarders.</li>
-<li>Pairs with KubeVirt's <code>managedTap</code> network binding plugin to provide KVM virtual machines with direct Layer 2 connectivity without DHCP lease interception.</li>
-<li>Resource tuning: Operates burstable QoS (<code>requests: 100m, 100Mi</code> with no hard limits) to absorb concurrent CNI creation bursts during node reboots without kernel OOM-kills.</li>
+<li>Attaches secondary interfaces for Apache Guacamole (dynamic DHCP) and CoreDNS forwarders.</li>
+<li>Pairs with KubeVirt's <code>managedTap</code> network binding plugin to give KVM virtual machines direct Layer 2 connectivity without DHCP lease interception.</li>
+<li>Operates burstable QoS (<code>requests: 100m, 100Mi</code> with no hard limits) to absorb concurrent CNI creation bursts during node reboots without kernel OOM-kills.</li>
 </ul>
+</details>
 <hr />
 <h3 id="6-coredns-active-directory-conditional-forwarder">6. CoreDNS Active Directory Conditional Forwarder</h3>
+<p><strong>Namespace:</strong> <code>kube-system</code> · <strong>Wave:</strong> <code>Wave 4</code> · <strong>Forwarder:</strong> <code>ad.lambertlab.us:53</code> → <code>10.10.0.10</code> · <span class="pill pill-ephemeral">Ephemeral</span></p>
+<p>In-cluster DNS resolver providing Active Directory hostname resolution via dual-homed Multus attachment.</p>
+<details class="note">
+<summary>Health Checking &amp; Multus Attachment</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>kube-system</code></li>
-<li><strong>Sync Wave:</strong> <code>Wave 4</code></li>
-<li><strong>Architectural Role:</strong> In-cluster DNS resolver providing transparent Active Directory hostname resolution.</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Configured via <code>kubernetes/config/coredns/coredns.yaml</code> and <code>coredns-patch.yaml</code>.</li>
 <li>Conditional zone forwarder for <code>ad.lambertlab.us:53</code> pointing to DC01 (<code>10.10.0.10</code>).</li>
-<li>Enforces active health checking: <code>health_check 5s</code> and <code>max_fails 2</code>, failing fast when DC01 reboots to eliminate 30+ second application UDP lookup timeouts.</li>
+<li>Enforces active health checking (<code>health_check 5s</code>, <code>max_fails 2</code>), failing fast when DC01 reboots to eliminate 30+ second UDP lookup timeouts.</li>
 <li>Dual-homed pod attachment via Multus annotation <code>k8s.v1.cni.cncf.io/networks: vms/ovn-ad-vpc</code>.</li>
 </ul>
+</details>
 <hr />
 <h3 id="7-tailscale-operator-mesh-gateway">7. Tailscale Operator &amp; Mesh Gateway</h3>
+<p><strong>Host:</strong> <code>optiplex</code> (Subnet Router) · <strong>In-Cluster Operator:</strong> Inactive / Commented Out · <span class="pill pill-ephemeral">Host System</span></p>
+<p>Zero-trust WireGuard mesh overlay networking without open public firewall ports.</p>
+<details class="note">
+<summary>Subnet Routing &amp; Cloudflare DNS</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>tailscale</code></li>
-<li><strong>Sync Wave:</strong> Inactive / Commented Out</li>
-<li><strong>Architectural Role:</strong> Zero-trust WireGuard mesh overlay networking.</li>
-<li><strong>Key Configuration:</strong></li>
-<li>Enables remote access without open public firewall ports.</li>
 <li>High-availability subnet router running on <code>optiplex</code> advertising both the primary physical LAN and Kube-OVN VPC overlay (<code>10.10.0.0/24</code>).</li>
-<li>Automated DNS automation via Terraform Cloudflare provider referencing Tailscale node IPs.</li>
+<li>Automated DNS management via Terraform Cloudflare provider referencing Tailscale node IPs.</li>
 </ul>
+</details>
 <hr />
 <h3 id="8-nvidia-gpu-operator">8. NVIDIA GPU Operator</h3>
+<p><strong>Namespace:</strong> <code>gpu-operator</code> · <strong>Wave:</strong> <code>Wave 5</code> · <strong>Target Node:</strong> <code>workstation</code> · <span class="pill pill-nvme">Host Driver / Passthrough</span></p>
+<p>Automates management of NVIDIA software components on GPU worker nodes (<code>workstation</code>).</p>
+<details class="note">
+<summary>GPU Provisioning Details</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>gpu-operator</code></li>
-<li><strong>Sync Wave:</strong> <code>Wave 5</code></li>
-<li><strong>Architectural Role:</strong> Automates management of NVIDIA software components on GPU worker nodes (<code>workstation</code>).</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Probes and provisions NVIDIA drivers, Container Toolkit, and Kubernetes device plugins for the host <strong>RTX A4500 (20 GB VRAM)</strong>.</li>
 <li>Exposes <code>nvidia.com/gpu</code> schedulable resources for hardware-accelerated transcoding (Jellyfin, Tdarr).</li>
 </ul>
+</details>
 <hr />
 <h3 id="9-longhorn-distributed-block-storage">9. Longhorn Distributed Block Storage</h3>
+<p><strong>Namespace:</strong> <code>longhorn-system</code> · <strong>Version:</strong> Helm <code>1.13.0</code> · <strong>Wave:</strong> <code>Wave 3</code> · <strong>Endpoint:</strong> <code>https://longhorn.lambertlab.us</code> · <span class="pill pill-longhorn">Longhorn CSI</span></p>
+<p>Highly available, distributed cloud-native block storage across node SSDs/NVMes.</p>
+<details class="note">
+<summary>Replication, Retain Policy &amp; ArgoCD Config</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>longhorn-system</code></li>
-<li><strong>Sync Wave:</strong> <code>Wave 3</code></li>
-<li><strong>Ingress Endpoint:</strong> <code>https://longhorn.lambertlab.us</code></li>
-<li><strong>Architectural Role:</strong> Highly available, distributed cloud-native block storage.</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Synchronous block replication (2x–3x) across physical node SSDs/NVMes.</li>
 <li>Custom StorageClass <code>longhorn-retain</code> with <code>reclaimPolicy: Retain</code> protecting databases and stateful volume claims from accidental deletion.</li>
 <li>Automated snapshot scheduling and volume backup integration.</li>
 <li>Deployed via upstream Helm chart (<code>longhorn:1.13.0</code>) with <code>preUpgradeChecker.jobEnabled: false</code> per <a href="https://longhorn.io/docs/1.13.0/deploy/install/install-with-argocd/">Longhorn Argo CD guidelines</a>.</li>
 </ul>
+</details>
 <hr />
 <h3 id="10-kubevirt-operator-containerized-data-importer-cdi">10. KubeVirt Operator &amp; Containerized Data Importer (CDI)</h3>
+<p><strong>Namespaces:</strong> <code>kubevirt</code>, <code>cdi</code> · <strong>Versions:</strong> KubeVirt <code>v1.10.0</code>, CDI <code>v1.66.1</code> · <strong>Waves:</strong> <code>Wave 5</code> (Operators), <code>Wave 6</code> (Config) · <strong>Endpoint:</strong> <code>https://cdi.lambertlab.us</code> · <span class="pill pill-longhorn">Longhorn Scratch</span></p>
+<p>KVM virtualization management and virtual disk ingestion engine.</p>
+<details class="note">
+<summary>Decoupled GitOps &amp; Upload Proxy</summary>
 <ul>
-<li><strong>Namespaces:</strong> <code>kubevirt</code>, <code>cdi</code></li>
-<li><strong>Versions:</strong> KubeVirt <code>v1.10.0</code>, CDI <code>v1.66.1</code></li>
-<li><strong>Sync Wave:</strong> Decoupled into <code>Wave 5</code> (Operators &amp; CRDs) and <code>Wave 6</code> (Runtime Config &amp; Ingress)</li>
-<li><strong>Ingress Endpoint:</strong> <code>https://cdi.lambertlab.us</code> (CDI uploadproxy)</li>
-<li><strong>Architectural Role:</strong> KVM virtualization management and virtual disk ingestion engine.</li>
-<li><strong>Key Configuration:</strong></li>
-<li>Decoupled GitOps architecture (<code>kubevirt</code> / <code>cdi</code> in Wave 5 and <code>kubevirt-config</code> / <code>cdi-config</code> in Wave 6) eliminating cold-start webhook race conditions.</li>
-<li>Native virtualization running on Linux KVM/QEMU hypervisor.</li>
-<li>Facilitates live VM lifecycle operations (<code>virtctl</code>).</li>
+<li>Decoupled GitOps architecture (<code>kubevirt</code>/<code>cdi</code> in Wave 5 and <code>kubevirt-config</code>/<code>cdi-config</code> in Wave 6) eliminating cold-start webhook race conditions.</li>
+<li>Native virtualization running on Linux KVM/QEMU hypervisor with <code>virtctl</code> lifecycle operations.</li>
 <li>Traefik custom <code>ServersTransport</code> proxying <code>cdi-uploadproxy</code> with certificate validation bypass.</li>
 </ul>
+</details>
 <hr />
 <h3 id="11-terramaster-tos-web-portal">11. TerraMaster TOS Web Portal</h3>
+<p><strong>Namespace:</strong> <code>external</code> (<code>kubernetes/apps/external-services.yaml</code>) · <strong>Wave:</strong> <code>Wave 7</code> · <strong>Endpoint:</strong> <code>https://nas.lambertlab.us</code> (<code>nas.lan:8181</code>) · <span class="pill pill-ephemeral">Appliance OS</span></p>
+<p>Centralized storage appliance operating system web management console.</p>
+<details class="note">
+<summary>Ingress &amp; ACL Configuration</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>external</code> (Managed via <code>kubernetes/apps/external-services.yaml</code>)</li>
-<li><strong>Sync Wave:</strong> <code>Wave 7</code></li>
-<li><strong>Ingress Endpoint:</strong> <code>https://nas.lambertlab.us</code></li>
-<li><strong>Backend Target:</strong> Port 8181 on <code>nas.lan</code> via Kubernetes <code>type: ExternalName</code> Service</li>
-<li><strong>Architectural Role:</strong> Centralized storage appliance operating system web management console.</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Traefik Ingress with automatic wildcard TLS termination (<code>*.lambertlab.us</code>).</li>
-<li>Protected by the <code>default-admin-only-access</code> Traefik middleware, restricting appliance access to administrative Tailscale clients.</li>
-<li>Enables secure browser management of iSCSI target LUNs, NFS pools, and hardware health over HTTPS.</li>
+<li>Protected by <code>default-admin-only-access</code> Traefik middleware, restricting appliance access to administrative Tailscale clients.</li>
+<li>Enables browser management of iSCSI target LUNs, NFS pools, and hardware health over HTTPS.</li>
 </ul>
+</details>
 <hr />
 <h3 id="12-elastic-cloud-on-kubernetes-eck-operator">12. Elastic Cloud on Kubernetes (ECK) Operator</h3>
+<p><strong>Namespace:</strong> <code>observability</code> · <strong>Version:</strong> Helm <code>3.5.0</code> · <strong>Wave:</strong> <code>Wave 5</code> · <span class="pill pill-ephemeral">Ephemeral Controller</span></p>
+<p>Kubernetes operator automating provisioning and lifecycle management of the Elastic Stack (Elasticsearch, Kibana, Logstash, Beats, and Elastic Agent).</p>
+<details class="note">
+<summary>Controller &amp; CRD Details</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>observability</code></li>
-<li><strong>Version:</strong> Helm <code>3.5.0</code></li>
-<li><strong>Sync Wave:</strong> <code>Wave 5</code></li>
-<li><strong>Architectural Role:</strong> Kubernetes operator automating the provisioning, orchestration, and lifecycle management of the Elastic Stack (Elasticsearch, Kibana, Logstash, Beats, and Elastic Agent).</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Deployed via official Elastic Helm repository (<code>https://helm.elastic.co</code>, chart: <code>eck-operator</code>).</li>
 <li>Manages global Custom Resource Definitions (<code>kibanas</code>, <code>elasticsearches</code>, <code>logstashes</code>, <code>agents</code>).</li>
 <li>Resource-bounded controller with <code>100m</code> CPU / <code>150Mi</code> RAM baseline requests and <code>1000m</code> CPU / <code>1Gi</code> RAM burst limits.</li>
 </ul>
+</details>
 <hr />
 <h3 id="13-kubernetes-metrics-server">13. Kubernetes Metrics Server</h3>
+<p><strong>Namespace:</strong> <code>kube-system</code> · <strong>Version:</strong> Helm <code>3.14.0</code> · <strong>Wave:</strong> <code>Wave 2</code> · <span class="pill pill-ephemeral">Ephemeral</span></p>
+<p>Core metrics aggregator exposing <code>metrics.k8s.io</code> for <code>kubectl top node</code>, <code>kubectl top pod</code>, and autoscaling pipelines.</p>
+<details class="note">
+<summary>TLS &amp; Aggregation Layer</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>kube-system</code></li>
-<li><strong>Version:</strong> Helm <code>3.14.0</code> (upstream <code>kubernetes-sigs/metrics-server</code>)</li>
-<li><strong>Sync Wave:</strong> <code>Wave 2</code></li>
-<li><strong>Architectural Role:</strong> Core metrics aggregator exposing the <code>metrics.k8s.io</code> API for <code>kubectl top node</code>, <code>kubectl top pod</code>, and autoscaling pipelines.</li>
-<li><strong>Key Configuration:</strong></li>
-<li>Configured with <code>--kubelet-insecure-tls</code> to scrape Kubelet Summary APIs over HTTPS across nodes without rejecting self-signed Kubelet serving certificates.</li>
+<li>Configured with <code>--kubelet-insecure-tls</code> to scrape Kubelet Summary APIs over HTTPS without rejecting self-signed Kubelet serving certificates.</li>
 <li>Registers <code>v1beta1.metrics.k8s.io</code> directly with the Kubernetes API aggregation layer.</li>
 </ul>
+</details>
 <hr />
 <h3 id="14-cilium-ebpf-cni-l2-announcement">14. Cilium eBPF CNI &amp; L2 Announcement</h3>
+<p><strong>Namespace:</strong> <code>kube-system</code> · <strong>Version:</strong> Helm <code>1.20.5</code> · <strong>Waves:</strong> <code>Wave 1</code> (eBPF CNI), <code>Wave 2</code> (L2 Pools) · <span class="pill pill-ephemeral">Ephemeral</span></p>
+<p>Primary cluster CNI providing eBPF <code>kube-proxy</code> replacement, pod IPAM, network policies, and Layer 2 service load balancing.</p>
+<details class="note">
+<summary>eBPF &amp; L2 LoadBalancer Details</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>kube-system</code></li>
-<li><strong>Version:</strong> Helm <code>1.20.5</code></li>
-<li><strong>Sync Waves:</strong> <code>Wave 1</code> (eBPF CNI &amp; IPAM), <code>Wave 2</code> (<code>cilium-config</code> L2 pools &amp; announcement policies)</li>
-<li><strong>Architectural Role:</strong> Primary cluster CNI providing eBPF kube-proxy replacement, pod IPAM, network policies, and Layer 2 service load balancing.</li>
-<li><strong>Key Configuration:</strong></li>
-<li>eBPF routing replacing iptables kube-proxy.</li>
-<li><code>CiliumLoadBalancerIPPool</code> (<code>lan-pool</code>, 10.0.0.202–215) providing bare-metal LoadBalancer IPs.</li>
+<li>eBPF routing replacing <code>iptables</code> <code>kube-proxy</code>.</li>
+<li><code>CiliumLoadBalancerIPPool</code> (<code>lan-pool</code>, <code>10.0.0.202–215</code>) providing bare-metal LoadBalancer IPs.</li>
 <li>Node-targeted L2 announcement policies (e.g., pinning Palworld VIPs to <code>opti74</code>).</li>
 </ul>
+</details>
 <hr />
 <h3 id="15-etcd-automated-defragmentation-etcd-defrag">15. etcd Automated Defragmentation (<code>etcd-defrag</code>)</h3>
+<p><strong>Namespace:</strong> <code>kube-system</code> · <strong>Version:</strong> Helm <code>1.7.3</code> (<code>etcd v3.7.4</code>) · <strong>Wave:</strong> <code>Wave 2</code> · <span class="pill pill-nvme">Host <code>/etc/kubernetes/pki/etcd</code></span></p>
+<p>Twice-daily scheduled database hygiene job to prevent <code>bbolt</code> freelist bloat and eliminate peer snapshot storms across control-plane nodes.</p>
+<details class="note">
+<summary>CronJob &amp; Quorum Safety</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>kube-system</code></li>
-<li><strong>Version:</strong> Helm <code>1.7.3</code> (upstream <code>christianhuth/etcd-defrag</code>, <code>etcd</code> <code>v3.7.4</code>)</li>
-<li><strong>Sync Wave:</strong> <code>Wave 2</code></li>
-<li><strong>Architectural Role:</strong> Twice-daily scheduled database hygiene job to prevent bbolt freelist bloat and eliminate control-plane peer snapshot storms across control-plane nodes.</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Deployed as a <code>CronJob</code> scheduled every 12 hours (<code>0 */12 * * *</code>).</li>
 <li>Uses <code>hostNetwork: true</code> with <code>hostAccess</code> mounting <code>/etc/kubernetes/pki/etcd/</code> certificates directly from control-plane nodes.</li>
 <li>Runs <code>etcdctl defrag --cluster</code> to discover all cluster endpoints (<code>opti74</code>, <code>opti76</code>, <code>optiplex</code>) and sequentially defragment each member without impacting Raft consensus or write availability.</li>
 </ul>
+</details>
 
 
 
@@ -1734,7 +1880,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 01:30:24 UTC">December 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 02:31:47 UTC">December 6, 2026</span>
   </span>
 
     

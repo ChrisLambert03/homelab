@@ -79,7 +79,7 @@
 <meta property="twitter:description" content="Hybrid Cloud, KubeVirt, and GitOps Infrastructure Documentation" />
 <meta property="twitter:image" content="https://docs.lambertlab.us/assets/images/social/catalog/workstations-vms.png" />
 <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1006,6 +1006,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#quick-reference-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Quick Reference Matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#workload-directory" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1198,6 +1209,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#quick-reference-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Quick Reference Matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#workload-directory" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1319,107 +1341,164 @@
 <h1 id="service-catalog-virtual-machines-identity">Service Catalog: Virtual Machines &amp; Identity</h1>
 <p>This section documents the virtual machines, edge routing firewalls, and remote access gateways operating under <strong>KubeVirt</strong> and Kubernetes.</p>
 <hr />
+<h2 id="quick-reference-matrix">📊 Quick Reference Matrix</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Service</th>
+<th style="text-align: left;">Runtime / Namespace</th>
+<th style="text-align: left;">Sync Wave</th>
+<th style="text-align: left;">Endpoint / IP</th>
+<th style="text-align: left;">Storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>DC01 (AD DS / DNS / CA)</strong></td>
+<td style="text-align: left;"><code>vms</code> (<code>VirtualMachine</code>)</td>
+<td style="text-align: left;"><code>Wave 8</code></td>
+<td style="text-align: left;"><code>dc01.ad.lambertlab.us</code> (<code>10.10.0.10</code>)</td>
+<td style="text-align: left;"><span class="pill pill-iscsi">iSCSI LUN (80 GB)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Windows 11 (<code>win11</code>)</strong></td>
+<td style="text-align: left;"><code>vms</code> (<code>VirtualMachine</code>)</td>
+<td style="text-align: left;"><code>Wave 8</code></td>
+<td style="text-align: left;"><code>win11.ad.lambertlab.us</code> (<code>ovn-ad-vpc</code>)</td>
+<td style="text-align: left;"><span class="pill pill-iscsi">iSCSI LUN (64 GB)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OPNsense Firewall</strong></td>
+<td style="text-align: left;"><code>vms</code> (<code>VirtualMachine</code>)</td>
+<td style="text-align: left;"><code>Wave 8</code></td>
+<td style="text-align: left;"><code>https://opnsense.lambertlab.us</code> (<code>10.10.0.1</code>)</td>
+<td style="text-align: left;"><span class="pill pill-iscsi">iSCSI LUN (40 GB)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>KubeVirt Manager</strong></td>
+<td style="text-align: left;"><code>kubevirt-manager</code></td>
+<td style="text-align: left;"><code>Wave 7</code></td>
+<td style="text-align: left;"><code>https://kubevirt-manager.lambertlab.us</code></td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Apache Guacamole</strong></td>
+<td style="text-align: left;"><code>guacamole</code></td>
+<td style="text-align: left;"><code>Wave 7</code></td>
+<td style="text-align: left;"><code>https://guacamole.lambertlab.us</code></td>
+<td style="text-align: left;"><span class="pill pill-longhorn">Longhorn 6 GiB (PostgreSQL)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SQL Server 2022 (<code>sql01</code>)</strong></td>
+<td style="text-align: left;"><code>vms</code> (<code>StatefulSet</code>)</td>
+<td style="text-align: left;"><code>Wave 8</code></td>
+<td style="text-align: left;"><code>sql01.ad.lambertlab.us</code> (<code>10.10.0.19</code>)</td>
+<td style="text-align: left;"><span class="pill pill-iscsi">iSCSI LUN (50 GB)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Power BI Report Server (<code>pbirs01</code>)</strong></td>
+<td style="text-align: left;"><code>vms</code> (<code>VirtualMachine</code>)</td>
+<td style="text-align: left;"><code>Wave 8</code></td>
+<td style="text-align: left;"><code>pbirs01.ad.lambertlab.us</code> (<code>10.10.0.20</code>)</td>
+<td style="text-align: left;"><span class="pill pill-iscsi">iSCSI LUN (80 GB)</span></td>
+</tr>
+</tbody>
+</table>
+<hr />
 <h2 id="workload-directory">🖥️ Workload Directory</h2>
 <h3 id="1-dc01-active-directory-domain-controller">1. DC01: Active Directory Domain Controller</h3>
+<p><strong>Namespace:</strong> <code>vms</code> (<code>VirtualMachine</code>) · <strong>OS:</strong> Windows Server 2025 Standard · <strong>Wave:</strong> <code>Wave 8</code> · <strong>IP:</strong> <code>10.10.0.10</code> (<code>dc01.ad.lambertlab.us</code>) · <span class="pill pill-iscsi">iSCSI LUN (80 GB)</span></p>
+<p>Primary Domain Controller providing Active Directory Domain Services (AD DS), DNS, Kerberos authentication, and LDAPS (<code>:636</code>).</p>
+<details class="note">
+<summary>Hardware, Storage &amp; Identity Configuration</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>vms</code> (KubeVirt <code>VirtualMachine</code>)</li>
-<li><strong>Operating System:</strong> Windows Server 2025 Standard</li>
-<li><strong>Sync Wave:</strong> <code>Wave 8</code></li>
-<li><strong>Internal IP:</strong> <code>10.10.0.10</code> (Static on <code>ovn-ad-vpc</code> via Kube-OVN IPAM)</li>
-<li><strong>FQDN:</strong> <code>dc01.ad.lambertlab.us</code></li>
 <li><strong>Hardware Profile:</strong> 4 vCPU, 8 GiB RAM, host-passthrough CPU topology.</li>
 <li><strong>Storage Backend:</strong> Dedicated 80 GB raw iSCSI block LUN (<code>iqn.2026-09.us.lambertlab:dc01-disk</code>) on TerraMaster SAN.</li>
-<li><strong>Architectural Role:</strong> Primary Domain Controller providing Active Directory Domain Services (AD DS), DNS, Kerberos authentication, and LDAPS (Port 636).</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Red Hat VirtIO paravirtualized SCSI storage (<code>viostor</code>) and network (<code>NetKVM</code>) drivers.</li>
 <li>VirtIO USB tablet device for pixel-perfect VNC mouse coordination.</li>
 <li>Hosts <strong>Microsoft Entra Connect Sync</strong> with a least-privilege AD connector account, <strong>Password Hash Synchronization (PHS)</strong>, and <strong>Seamless Single Sign-On</strong> to Entra ID.</li>
 <li>Internal Enterprise CA (<code>lambertlab-DC01-CA</code>) providing certificates for domain-joined services.</li>
 </ul>
+</details>
 <hr />
 <h3 id="2-windows-11-enterprise-workstation-win11">2. Windows 11 Enterprise Workstation (<code>win11</code>)</h3>
+<p><strong>Namespace:</strong> <code>vms</code> (<code>VirtualMachine</code>) · <strong>OS:</strong> Windows 11 Enterprise LTSC · <strong>Wave:</strong> <code>Wave 8</code> · <strong>FQDN:</strong> <code>win11.ad.lambertlab.us</code> (DHCP on <code>ovn-ad-vpc</code>) · <span class="pill pill-iscsi">iSCSI LUN (64 GB)</span></p>
+<p>Domain-joined administrative workstation for centralized infrastructure management, Active Directory administration, and remote engineering.</p>
+<details class="note">
+<summary>Hardware, Attestation &amp; Sysprep Configuration</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>vms</code> (KubeVirt <code>VirtualMachine</code>)</li>
-<li><strong>Operating System:</strong> Windows 11 Enterprise LTSC</li>
-<li><strong>Sync Wave:</strong> <code>Wave 8</code></li>
-<li><strong>Internal IP:</strong> Dynamic DHCP via Kube-OVN IPAM (e.g. active lease <code>10.10.0.11</code>)</li>
-<li><strong>FQDN:</strong> <code>win11.ad.lambertlab.us</code></li>
 <li><strong>Hardware Profile:</strong> 4 vCPU, 8 GiB RAM, host-passthrough CPU topology.</li>
 <li><strong>Storage Backend:</strong> Dedicated 64 GB raw iSCSI block LUN (<code>iqn.2026-09.us.lambertlab:win11-boot</code>) on TerraMaster SAN.</li>
-<li><strong>Architectural Role:</strong> Domain-joined administrative workstation for centralized infrastructure management, Active Directory administration, and remote engineering.</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Hardware-enforced OVMF UEFI Secure Boot and persistent virtual TPM 2.0 (<code>swtpm</code>) backed by Longhorn storage.</li>
 <li>Full KVM Hyper-V enlightened hypercall suite (<code>tlbflush</code>, <code>ipi</code>, <code>synictimer</code>, <code>frequencies</code>, <code>relaxed</code>, <code>vapic</code>, <code>spinlocks</code>).</li>
 <li>Automated Sysprep specialization via declarative <code>unattend.xml</code> answer file mounted via Kubernetes Secret (<code>win11-unattend-secret</code>).</li>
 <li>Dynamic machine naming (<code>WIN-*</code>) and automated domain join via a least-privilege delegated directory join account.</li>
 </ul>
+</details>
 <hr />
 <h3 id="3-opnsense-firewall-routing-gateway">3. OPNsense Firewall &amp; Routing Gateway</h3>
+<p><strong>Namespace:</strong> <code>vms</code> (<code>VirtualMachine</code>) · <strong>OS:</strong> FreeBSD 14 / OPNsense · <strong>Wave:</strong> <code>Wave 8</code> · <strong>Endpoint:</strong> <code>https://opnsense.lambertlab.us</code> · <span class="pill pill-iscsi">iSCSI LUN (40 GB)</span></p>
+<p>Virtualized edge perimeter router, NAT gateway, and security firewall for <code>ovn-ad-vpc</code>.</p>
+<details class="note">
+<summary>Hardware, Storage &amp; Routing Configuration</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>vms</code> (KubeVirt <code>VirtualMachine</code>)</li>
-<li><strong>Operating System:</strong> FreeBSD 14 / OPNsense</li>
-<li><strong>Sync Wave:</strong> <code>Wave 8</code></li>
-<li><strong>Ingress Endpoint:</strong> <code>https://opnsense.lambertlab.us</code></li>
 <li><strong>Hardware Profile:</strong> 4 vCPU, 4 GiB RAM.</li>
 <li><strong>Storage Backend:</strong> Dedicated 40 GB raw iSCSI block LUN (<code>iqn.2026-09.us.lambertlab:opnsense-boot</code>) on TerraMaster SAN; NFS installer mount (<code>/Volume4/isos-store/opnsense</code>).</li>
-<li><strong>Architectural Role:</strong> Virtualized edge perimeter router, NAT gateway, and security firewall.</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Multi-NIC topology: primary Cilium interface for pod masquerade and secondary Multus interface on <code>ovn-ad-vpc</code> (<code>10.10.0.1</code>) serving as the default gateway.</li>
 <li>Internal hairpin routing directing <code>100.64.0.0/10</code> LAN queries to the Traefik Ingress Service ClusterIP (port 443).</li>
-<li>Traefik Ingress with custom backend HTTPS serverstransport.</li>
+<li>Traefik Ingress with custom backend HTTPS <code>ServersTransport</code>.</li>
 </ul>
+</details>
 <hr />
 <h3 id="4-kubevirt-manager-web-ui">4. KubeVirt Manager Web UI</h3>
+<p><strong>Namespace:</strong> <code>kubevirt-manager</code> · <strong>Wave:</strong> <code>Wave 7</code> · <strong>Endpoint:</strong> <code>https://kubevirt-manager.lambertlab.us</code> · <span class="pill pill-ephemeral">Ephemeral</span></p>
+<p>Web-based management graphical interface for KubeVirt virtual machines, disks, and network attachments.</p>
+<details class="note">
+<summary>Ingress &amp; API Priority Configuration</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>kubevirt-manager</code></li>
-<li><strong>Sync Wave:</strong> <code>Wave 7</code></li>
-<li><strong>Ingress Endpoint:</strong> <code>https://kubevirt-manager.lambertlab.us</code></li>
-<li><strong>Architectural Role:</strong> Intuitive, web-based management graphical interface for KubeVirt virtual machines, disks, and network attachments.</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Traefik zero-buffering middleware (<code>traefik.ingress.kubernetes.io/buffering: maxrequestbodybytes: 0</code>) enabling low-latency WebSocket streaming for NoVNC and serial VM consoles.</li>
 <li>Kubernetes <code>FlowSchema</code> configuration prioritizing API server requests from KubeVirt Manager to eliminate console throttling during heavy cluster load.</li>
 </ul>
+</details>
 <hr />
 <h3 id="5-apache-guacamole-gateway">5. Apache Guacamole Gateway</h3>
+<p><strong>Namespace:</strong> <code>guacamole</code> · <strong>Wave:</strong> <code>Wave 7</code> · <strong>Endpoint:</strong> <code>https://guacamole.lambertlab.us</code> · <span class="pill pill-longhorn">Longhorn 6 GiB (PostgreSQL)</span></p>
+<p>Clientless HTML5 remote desktop gateway providing browser-based RDP and SSH access.</p>
+<details class="note">
+<summary>SDN, PKI &amp; Auth Chaining Configuration</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>guacamole</code></li>
-<li><strong>Sync Wave:</strong> <code>Wave 7</code></li>
-<li><strong>Ingress Endpoint:</strong> <code>https://guacamole.lambertlab.us</code></li>
-<li><strong>Architectural Role:</strong> Clientless HTML5 remote desktop gateway providing browser-based RDP and SSH access.</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Multus CNI secondary interface <code>net1</code> attached to <code>vms/ovn-ad-vpc</code> via dynamic DHCP allocation for direct wire-speed VM access.</li>
-<li>InitContainer automated injection of internal Active Directory Root CA into Java truststore (<code>cacerts</code>).</li>
+<li><code>initContainer</code> automated injection of internal Active Directory Root CA (<code>lambertlab-DC01-CA</code>) into Java truststore (<code>cacerts</code>) to enable strict LDAPS (<code>:636</code>) group lookup and TLS hostname verification.</li>
 <li>Dual authentication chaining via <code>EXTENSION_PRIORITY: "*,openid"</code>, supporting Microsoft Entra ID OIDC SSO while preserving local <code>guacadmin</code> emergency recovery.</li>
 <li>Backend PostgreSQL database running on Longhorn distributed storage with <code>longhorn-retain</code> policy.</li>
-<li><code>guacd</code> resource limit (<code>cpu: 2000m</code>) preventing thread pool exhaustion on 32-thread Xeon compute nodes.</li>
 </ul>
+</details>
 <hr />
 <h3 id="6-sql-server-2022-database-engine-sql01">6. SQL Server 2022 Database Engine (<code>sql01</code>)</h3>
+<p><strong>Namespace:</strong> <code>vms</code> (<code>StatefulSet</code>) · <strong>Image:</strong> <code>mcr.microsoft.com/mssql/server:2022-latest</code> · <strong>Wave:</strong> <code>Wave 8</code> · <strong>IP:</strong> <code>10.10.0.19</code> (<code>sql01.ad.lambertlab.us</code>) · <span class="pill pill-iscsi">iSCSI LUN (50 GB)</span></p>
+<p>On-premises SQL Server database engine on Linux hosting the Power BI Report Server catalog (<code>ReportServer</code>, <code>ReportServerTempDB</code>) and lab reporting datasets.</p>
+<details class="note">
+<summary>Resources, Storage &amp; Credentials</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>vms</code> (Kubernetes <code>StatefulSet</code>)</li>
-<li><strong>Container Image:</strong> <code>mcr.microsoft.com/mssql/server:2022-latest</code> (Developer Edition)</li>
-<li><strong>Sync Wave:</strong> <code>Wave 8</code></li>
-<li><strong>Internal IP:</strong> <code>10.10.0.19</code> (Static on <code>ovn-ad-vpc</code> via Multus <code>net1</code>)</li>
-<li><strong>FQDN:</strong> <code>sql01.ad.lambertlab.us</code> (Static A + PTR record on <code>DC01</code> in <code>ad.lambertlab.us</code> and <code>0.10.10.in-addr.arpa</code>)</li>
 <li><strong>Resource Profile:</strong> <code>500m</code>–<code>2</code> CPU, <code>2 GiB</code>–<code>4 GiB</code> RAM (<code>MSSQL_MEMORY_LIMIT_MB=3072</code>).</li>
 <li><strong>Storage Backend:</strong> Dedicated 50 GB iSCSI block LUN (<code>iqn.2026-11.us.lambertlab:sql01-data</code>) on TerraMaster SAN (<code>ext4</code>, <code>fsGroup: 10001</code>).</li>
-<li><strong>Architectural Role:</strong> On-premises SQL Server database engine on Linux hosting the Power BI Report Server catalog (<code>ReportServer</code>, <code>ReportServerTempDB</code>) and lab reporting datasets.</li>
-<li><strong>Key Configuration:</strong></li>
+<li><strong>DNS:</strong> Static A + PTR record on <code>DC01</code> in <code>ad.lambertlab.us</code> and <code>0.10.10.in-addr.arpa</code>.</li>
 <li>SQL Server Agent (<code>MSSQL_AGENT_ENABLED=true</code>) enabled for scheduled report refreshes and subscriptions.</li>
 <li><code>sa</code> credentials synced from HashiCorp Vault (<code>secret/data/homelab</code>) via External Secrets Operator (<code>sql01-auth</code>).</li>
 </ul>
+</details>
 <hr />
 <h3 id="7-power-bi-report-server-pbirs01">7. Power BI Report Server (<code>pbirs01</code>)</h3>
+<p><strong>Namespace:</strong> <code>vms</code> (<code>VirtualMachine</code>) · <strong>OS:</strong> Windows Server 2025 Standard · <strong>Wave:</strong> <code>Wave 8</code> · <strong>IP:</strong> <code>10.10.0.20</code> (<code>pbirs01.ad.lambertlab.us</code>) · <span class="pill pill-iscsi">iSCSI LUN (80 GB)</span></p>
+<p>Domain-joined on-premises reporting portal (<code>OU=Servers</code>) hosting interactive Power BI (<code>.pbix</code>) dashboards and paginated SSRS (<code>.rdl</code>) reports backed by <code>sql01</code>.</p>
+<details class="note">
+<summary>Hardware, Storage &amp; Golden Image</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>vms</code> (KubeVirt <code>VirtualMachine</code>)</li>
-<li><strong>Operating System:</strong> Windows Server 2025 Standard</li>
-<li><strong>Sync Wave:</strong> <code>Wave 8</code></li>
-<li><strong>Internal IP:</strong> <code>10.10.0.20</code> (Static on <code>ovn-ad-vpc</code> via Kube-OVN IPAM)</li>
-<li><strong>FQDN:</strong> <code>pbirs01.ad.lambertlab.us</code></li>
 <li><strong>Hardware Profile:</strong> 4 vCPU, 8 GiB RAM, host-passthrough CPU topology (<code>timezone: America/New_York</code>).</li>
-<li><strong>Storage Backend:</strong> Dedicated 80 GB iSCSI block LUN (<code>iqn.2026-11.us.lambertlab:pbirs01-boot</code>) on TerraMaster SAN; zero-touch <code>sysprep-disk</code> (<code>win2025-unattend-secret</code>) and <code>nas-isos-virtio-pvc</code>.</li>
-<li><strong>Architectural Role:</strong> Domain-joined on-premises reporting portal (<code>OU=Servers</code>) hosting interactive Power BI (<code>.pbix</code>) dashboards and paginated SSRS (<code>.rdl</code>) reports backed by <code>sql01</code>. Baseline generalized image captured to <code>/Volume4/isos-store/win2025-golden.qcow2</code>.</li>
+<li><strong>Storage Backend:</strong> Dedicated 80 GB iSCSI block LUN (<code>iqn.2026-11.us.lambertlab:pbirs01-boot</code>) on TerraMaster SAN; unattended <code>sysprep-disk</code> (<code>win2025-unattend-secret</code>) and <code>nas-isos-virtio-pvc</code>.</li>
+<li>Baseline generalized image captured to <code>/Volume4/isos-store/win2025-golden.qcow2</code>.</li>
 </ul>
+</details>
 
 
 
@@ -1440,7 +1519,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 14:54:50 UTC">December 4, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 02:31:47 UTC">December 6, 2026</span>
   </span>
 
     

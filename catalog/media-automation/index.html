@@ -79,7 +79,7 @@
 <meta property="twitter:description" content="Hybrid Cloud, KubeVirt, and GitOps Infrastructure Documentation" />
 <meta property="twitter:image" content="https://docs.lambertlab.us/assets/images/social/catalog/media-automation.png" />
 <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1034,6 +1034,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#quick-reference-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Quick Reference Matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#workload-directory" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1187,6 +1198,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#quick-reference-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Quick Reference Matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#workload-directory" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1297,83 +1319,142 @@
 <h1 id="service-catalog-media-automation">Service Catalog: Media &amp; Automation</h1>
 <p>This section documents the automated media indexing, hardware-accelerated transcoding pipelines, streaming platforms, and dedicated game servers operating within the <strong>LambertLab</strong> ecosystem.</p>
 <hr />
+<h2 id="quick-reference-matrix">📊 Quick Reference Matrix</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Service</th>
+<th style="text-align: left;">Namespace / Host</th>
+<th style="text-align: left;">Sync Wave</th>
+<th style="text-align: left;">Endpoint</th>
+<th style="text-align: left;">Storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Jellyfin</strong></td>
+<td style="text-align: left;"><code>media</code></td>
+<td style="text-align: left;"><code>Wave 8</code></td>
+<td style="text-align: left;"><code>https://jellyfin.lambertlab.us</code></td>
+<td style="text-align: left;"><span class="pill pill-nvme">Host NVMe (15Gi)</span> <span class="pill pill-nfs">Bulk NFS</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sonarr</strong></td>
+<td style="text-align: left;"><code>media</code></td>
+<td style="text-align: left;"><code>Wave 8</code></td>
+<td style="text-align: left;"><code>https://sonarr.lambertlab.us</code></td>
+<td style="text-align: left;"><span class="pill pill-iscsi">iSCSI LUN (20 GB)</span> <span class="pill pill-nfs">Bulk NFS</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Radarr</strong></td>
+<td style="text-align: left;"><code>media</code></td>
+<td style="text-align: left;"><code>Wave 8</code></td>
+<td style="text-align: left;"><code>https://radarr.lambertlab.us</code></td>
+<td style="text-align: left;"><span class="pill pill-iscsi">iSCSI LUN (20 GB)</span> <span class="pill pill-nfs">Bulk NFS</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Prowlarr</strong></td>
+<td style="text-align: left;"><code>media</code></td>
+<td style="text-align: left;"><code>Wave 8</code></td>
+<td style="text-align: left;"><code>https://prowlarr.lambertlab.us</code></td>
+<td style="text-align: left;"><span class="pill pill-iscsi">iSCSI LUN (2 GB)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tdarr</strong></td>
+<td style="text-align: left;"><code>workstation</code> (Docker)</td>
+<td style="text-align: left;">Standalone</td>
+<td style="text-align: left;"><code>https://tdarr.lambertlab.us</code></td>
+<td style="text-align: left;"><span class="pill pill-nfs">14TB TerraMaster NFS</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Palworld Server</strong></td>
+<td style="text-align: left;"><code>gaming</code> (<code>opti74</code>)</td>
+<td style="text-align: left;"><code>Wave 8</code></td>
+<td style="text-align: left;"><code>10.0.0.205:8211</code></td>
+<td style="text-align: left;"><span class="pill pill-longhorn">Longhorn 1-Replica (25Gi)</span></td>
+</tr>
+</tbody>
+</table>
+<hr />
 <h2 id="workload-directory">🎬 Workload Directory</h2>
 <h3 id="1-jellyfin-media-server">1. Jellyfin Media Server</h3>
+<p><strong>Namespace:</strong> <code>media</code> · <strong>Sync Wave:</strong> <code>Wave 8</code> · <strong>Endpoint:</strong> <code>https://jellyfin.lambertlab.us</code> · <span class="pill pill-nvme">Host NVMe (15Gi)</span> <span class="pill pill-nfs">Bulk NFS</span></p>
+<p>Privacy-focused, open-source media streaming server with GPU-accelerated 4K HDR transcoding.</p>
+<details class="note">
+<summary>Storage, Hardware &amp; Configuration</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>media</code></li>
-<li><strong>Sync Wave:</strong> <code>Wave 8</code></li>
-<li><strong>Ingress Endpoint:</strong> <code>https://jellyfin.lambertlab.us</code></li>
-<li><strong>Architectural Role:</strong> Privacy-focused, high-performance open-source media streaming server.</li>
-<li><strong>Storage Backend:</strong> Persistent application configuration and transcode cache on host NVMe (<code>/home/chris/services/k3s-jellyfin/config</code> on <code>workstation</code>, 15Gi <code>hostPath</code>); media libraries mounted via ReadWriteMany (RWX) NFS shares directly from the TerraMaster NAS 14TB pool (<code>/Volume1/data</code>).</li>
+<li><strong>Storage Backend:</strong> Persistent config and transcode cache on host NVMe (<code>/home/chris/services/k3s-jellyfin/config</code> on <code>workstation</code>, 15Gi <code>hostPath</code>); media libraries mounted via <code>ReadWriteMany</code> (RWX) NFS from the TerraMaster NAS 14TB pool (<code>/Volume1/data</code>).</li>
 <li><strong>Hardware Acceleration:</strong></li>
 <li>Scheduled with node affinity targeting <code>workstation</code>.</li>
 <li>Passes through the <strong>NVIDIA RTX A4500 (20 GB VRAM)</strong> via <code>nvidia.com/gpu: 1</code> resource requests.</li>
 <li>Enables zero-overhead NVENC (hardware encoding) and NVDEC (hardware decoding) across 4K HDR HEVC/H.265 streams with tone-mapping.</li>
 </ul>
+</details>
 <hr />
 <h3 id="2-sonarr">2. Sonarr</h3>
+<p><strong>Namespace:</strong> <code>media</code> · <strong>Sync Wave:</strong> <code>Wave 8</code> · <strong>Endpoint:</strong> <code>https://sonarr.lambertlab.us</code> · <span class="pill pill-iscsi">iSCSI LUN (20 GB)</span> <span class="pill pill-nfs">Bulk NFS</span></p>
+<p>Automated TV series collection manager and download scheduler.</p>
+<details class="note">
+<summary>Storage &amp; Configuration</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>media</code></li>
-<li><strong>Sync Wave:</strong> <code>Wave 8</code></li>
-<li><strong>Ingress Endpoint:</strong> <code>https://sonarr.lambertlab.us</code></li>
-<li><strong>Architectural Role:</strong> Automated TV series collection manager and download scheduler.</li>
-<li><strong>Storage Backend:</strong> Dedicated 20 GB raw iSCSI block LUN (<code>iqn.2026-06.us.lambertlab:sonarr-config</code> on TerraMaster SAN) for application database and settings; ReadWriteMany NFS mount (<code>/Volume1/data</code>) for media library organization.</li>
+<li><strong>Storage Backend:</strong> Dedicated 20 GB raw iSCSI block LUN (<code>iqn.2026-06.us.lambertlab:sonarr-config</code> on TerraMaster SAN) for application database and settings; <code>ReadWriteMany</code> NFS mount (<code>/Volume1/data</code>) for media library organization.</li>
 <li><strong>Key Configuration:</strong></li>
 <li>Reconciles television series monitoring, season upgrades, and file renaming.</li>
 <li>Integrates with Prowlarr for upstream indexer coordination.</li>
 </ul>
+</details>
 <hr />
 <h3 id="3-radarr">3. Radarr</h3>
+<p><strong>Namespace:</strong> <code>media</code> · <strong>Sync Wave:</strong> <code>Wave 8</code> · <strong>Endpoint:</strong> <code>https://radarr.lambertlab.us</code> · <span class="pill pill-iscsi">iSCSI LUN (20 GB)</span> <span class="pill pill-nfs">Bulk NFS</span></p>
+<p>Automated movie collection manager and quality profile scheduler.</p>
+<details class="note">
+<summary>Storage &amp; Configuration</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>media</code></li>
-<li><strong>Sync Wave:</strong> <code>Wave 8</code></li>
-<li><strong>Ingress Endpoint:</strong> <code>https://radarr.lambertlab.us</code></li>
-<li><strong>Architectural Role:</strong> Automated movie collection manager and quality profile scheduler.</li>
-<li><strong>Storage Backend:</strong> Dedicated 20 GB raw iSCSI block LUN (<code>iqn.2026-06.us.lambertlab:radarr-config</code> on TerraMaster SAN) for movie database and configurations; ReadWriteMany NFS mount (<code>/Volume1/data</code>) for media library management.</li>
+<li><strong>Storage Backend:</strong> Dedicated 20 GB raw iSCSI block LUN (<code>iqn.2026-06.us.lambertlab:radarr-config</code> on TerraMaster SAN) for movie database and configurations; <code>ReadWriteMany</code> NFS mount (<code>/Volume1/data</code>) for media library management.</li>
 <li><strong>Key Configuration:</strong></li>
 <li>Tracks release dates, monitors wanted films, and orchestrates automatic quality upgrades.</li>
 <li>Configured with custom quality definitions and format scoring for optimal video/audio codec matching.</li>
 <li>Shared NFS volume claims with Sonarr and Jellyfin for unified library management.</li>
 </ul>
+</details>
 <hr />
 <h3 id="4-prowlarr">4. Prowlarr</h3>
+<p><strong>Namespace:</strong> <code>media</code> · <strong>Sync Wave:</strong> <code>Wave 8</code> · <strong>Endpoint:</strong> <code>https://prowlarr.lambertlab.us</code> · <span class="pill pill-iscsi">iSCSI LUN (2 GB)</span></p>
+<p>Centralized indexer proxy integrating Usenet and BitTorrent feeds.</p>
+<details class="note">
+<summary>Storage &amp; Configuration</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>media</code></li>
-<li><strong>Sync Wave:</strong> <code>Wave 8</code></li>
-<li><strong>Ingress Endpoint:</strong> <code>https://prowlarr.lambertlab.us</code></li>
-<li><strong>Architectural Role:</strong> Centralized indexer proxy integrating Usenet and BitTorrent feeds.</li>
 <li><strong>Storage Backend:</strong> Dedicated 2 GB raw iSCSI block LUN (<code>iqn.2026-06.us.lambertlab:prowlarr-config</code> on TerraMaster SAN) for indexer SQLite database and configurations.</li>
 <li><strong>Key Configuration:</strong></li>
 <li>Manages and tests upstream tracker connections and rate limits.</li>
 <li>Synchronizes indexers automatically across both Sonarr and Radarr via in-cluster API endpoints, eliminating redundant manual configuration.</li>
 </ul>
+</details>
 <hr />
 <h3 id="5-tdarr-transcoding-node">5. Tdarr Transcoding Node</h3>
+<p><strong>Host:</strong> <code>workstation</code> (Docker via Terraform <code>docker/workstation/app-tdarr.tf</code>) · <strong>Sync Wave:</strong> Standalone · <strong>Endpoint:</strong> <code>https://tdarr.lambertlab.us</code> · <span class="pill pill-nfs">14TB TerraMaster NFS</span></p>
+<p>Distributed, automated media library transcoder and audio/video standardization pipeline.</p>
+<details class="note">
+<summary>Hardware &amp; Configuration</summary>
 <ul>
-<li><strong>Host Environment:</strong> <code>workstation</code> (Docker Engine managed via Terraform <code>docker/workstation/app-tdarr.tf</code>)</li>
-<li><strong>Sync Wave:</strong> Standalone Host Engine</li>
-<li><strong>Ingress Endpoint:</strong> <code>https://tdarr.lambertlab.us</code></li>
-<li><strong>Architectural Role:</strong> Distributed, automated media library transcoder and audio/video standardization pipeline.</li>
-<li><strong>Key Configuration:</strong></li>
 <li>Mounts the host NVIDIA GPU device (<code>/dev/dri</code> and NVIDIA runtime) for batch transcoding video libraries to space-efficient AV1 or HEVC formats.</li>
 <li>Directly accesses the high-throughput 14TB TerraMaster NFS pool for line-rate read/write processing.</li>
 <li>Runs as a containerized worker communicating with the central Tdarr server coordinator.</li>
 </ul>
+</details>
 <hr />
 <h3 id="6-palworld-dedicated-game-server">6. Palworld Dedicated Game Server</h3>
+<p><strong>Namespace:</strong> <code>gaming</code> (<code>AppProject: gaming</code>) · <strong>Sync Wave:</strong> <code>Wave 8</code> · <strong>LoadBalancer VIP:</strong> <code>10.0.0.205</code> (<code>opti74</code>) · <span class="pill pill-longhorn">Longhorn 1-Replica (25Gi)</span></p>
+<p>Dedicated multi-player game server pinned to <code>opti74</code> with Cilium L2 VIP exposure (<code>8211/UDP</code>, <code>25575/TCP</code>, <code>8212/TCP</code>).</p>
+<details class="note">
+<summary>Scheduling, Storage &amp; Network Isolation</summary>
 <ul>
-<li><strong>Namespace:</strong> <code>gaming</code></li>
-<li><strong>AppProject:</strong> <code>gaming</code></li>
-<li><strong>Sync Wave:</strong> <code>Wave 8</code></li>
-<li><strong>Network Ports:</strong> Port 8211 UDP (Game), 25575 TCP (RCON), 8212 TCP (REST API)</li>
-<li><strong>LoadBalancer VIP:</strong> <code>10.0.0.205</code> announced exclusively by <code>opti74</code> via Cilium L2 announcement policy (<code>palworld-l2-policy</code>).</li>
-<li><strong>Architectural Role:</strong> Dedicated, high-performance multi-player game server.</li>
-<li><strong>Key Configuration:</strong></li>
-<li>Pod pinned deterministically to <code>opti74</code> via <code>nodeSelector: kubernetes.io/hostname: opti74</code> to isolate gaming memory consumption from core manager workloads.</li>
-<li>Backed by a single-replica retained Longhorn persistent volume claim (<code>palworld-pvc</code> via <code>longhorn-1-replica</code>) to guarantee player progression survives cluster sync waves without multi-node replica storage overhead.</li>
+<li>Pod pinned to <code>opti74</code> via <code>nodeSelector: kubernetes.io/hostname: opti74</code> to isolate gaming memory consumption from core manager workloads.</li>
+<li>Backed by a single-replica retained Longhorn PVC (<code>palworld-pvc</code> via <code>longhorn-1-replica</code>) so player progression survives cluster sync waves without multi-node replica storage overhead.</li>
 <li>Configured with memory limits (<code>limits.memory: 10Gi</code>) and auto-restart policies to manage game server memory leaks.</li>
-<li>Network Isolation: Secured under <code>gaming-default-deny</code> NetworkPolicy, explicitly permitting UDP 8211, TCP 25575, and TCP 8212 from <code>0.0.0.0/0</code> directly to the LoadBalancer VIP while keeping pod-to-pod ingress strictly bounded.</li>
+<li><strong>Network Isolation:</strong> Secured under <code>gaming-default-deny</code> NetworkPolicy, explicitly permitting <code>8211/UDP</code>, <code>25575/TCP</code>, and <code>8212/TCP</code> from <code>0.0.0.0/0</code> directly to the LoadBalancer VIP while keeping pod-to-pod ingress strictly bounded.</li>
 </ul>
+</details>
 
 
 
@@ -1394,7 +1475,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 01:37:05 UTC">December 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 02:31:47 UTC">December 6, 2026</span>
   </span>
 
     
