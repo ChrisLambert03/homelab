@@ -72,7 +72,6 @@ Workloads are logically grouped into four functional categories:
 | **Trivy Operator** | Security | `trivy-system` | ArgoCD Helm (Wave 6) | In-Cluster CRDs (Headlamp) | <span class="pill pill-ephemeral">Ephemeral (24h TTL)</span> |
 | **ArgoCD HA** | Infrastructure | `argocd` | ArgoCD Helm (Wave 7) | `argocd.lambertlab.us` | <span class="pill pill-ephemeral">Redis HA Sentinel</span> |
 | **Headlamp** | Infrastructure | `headlamp` | ArgoCD Helm (Wave 7) | `headlamp.lambertlab.us` | <span class="pill pill-ephemeral">Ephemeral</span> |
-| **KubeVirt Manager** | Virtualization | `kubevirt-manager` | ArgoCD Helm (Wave 7) | `kubevirt-manager.lambertlab.us` | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **Apache Guacamole** | Remote Access | `guacamole` | ArgoCD Helm (Wave 7) | `guacamole.lambertlab.us` | <span class="pill pill-longhorn">Longhorn 6 GiB (PostgreSQL)</span> |
 | **Kibana** | SIEM / Logging | `observability` | ECK Operator (Wave 7) | `kibana.lambertlab.us` | <span class="pill pill-ephemeral">Ephemeral (`workstation`)</span> |
 | **Logstash** | SIEM / Logging | `observability` | ECK Operator (Wave 7) | Port 12201 (GELF UDP/TCP) | <span class="pill pill-ephemeral">Ephemeral (`workstation`)</span> |

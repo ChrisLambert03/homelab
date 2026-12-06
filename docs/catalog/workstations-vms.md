@@ -11,7 +11,6 @@ This section documents the virtual machines, edge routing firewalls, and remote 
 | **DC01 (AD DS / DNS / CA)** | `vms` (`VirtualMachine`) | `Wave 8` | `dc01.ad.lambertlab.us` (`10.10.0.10`) | <span class="pill pill-iscsi">iSCSI LUN (80 GB)</span> |
 | **Windows 11 (`win11`)** | `vms` (`VirtualMachine`) | `Wave 8` | `win11.ad.lambertlab.us` (`ovn-ad-vpc`) | <span class="pill pill-iscsi">iSCSI LUN (64 GB)</span> |
 | **OPNsense Firewall** | `vms` (`VirtualMachine`) | `Wave 8` | `https://opnsense.lambertlab.us` (`10.10.0.1`) | <span class="pill pill-iscsi">iSCSI LUN (40 GB)</span> |
-| **KubeVirt Manager** | `kubevirt-manager` | `Wave 7` | `https://kubevirt-manager.lambertlab.us` | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **Apache Guacamole** | `guacamole` | `Wave 7` | `https://guacamole.lambertlab.us` | <span class="pill pill-longhorn">Longhorn 6 GiB (PostgreSQL)</span> |
 | **SQL Server 2022 (`sql01`)** | `vms` (`StatefulSet`) | `Wave 8` | `sql01.ad.lambertlab.us` (`10.10.0.19`) | <span class="pill pill-iscsi">iSCSI LUN (50 GB)</span> |
 | **Power BI Report Server (`pbirs01`)** | `vms` (`VirtualMachine`) | `Wave 8` | `pbirs01.ad.lambertlab.us` (`10.10.0.20`) | <span class="pill pill-iscsi">iSCSI LUN (80 GB)</span> |
@@ -64,18 +63,7 @@ Virtualized edge perimeter router, NAT gateway, and security firewall for `ovn-a
 
 ---
 
-### 4. KubeVirt Manager Web UI
-**Namespace:** `kubevirt-manager` · **Wave:** `Wave 7` · **Endpoint:** `https://kubevirt-manager.lambertlab.us` · <span class="pill pill-ephemeral">Ephemeral</span>
-
-Web-based management graphical interface for KubeVirt virtual machines, disks, and network attachments.
-
-??? note "Ingress & API Priority Configuration"
-    * Traefik zero-buffering middleware (`traefik.ingress.kubernetes.io/buffering: maxrequestbodybytes: 0`) enabling low-latency WebSocket streaming for NoVNC and serial VM consoles.
-    * Kubernetes `FlowSchema` configuration prioritizing API server requests from KubeVirt Manager to eliminate console throttling during heavy cluster load.
-
----
-
-### 5. Apache Guacamole Gateway
+### 4. Apache Guacamole Gateway
 **Namespace:** `guacamole` · **Wave:** `Wave 7` · **Endpoint:** `https://guacamole.lambertlab.us` · <span class="pill pill-longhorn">Longhorn 6 GiB (PostgreSQL)</span>
 
 Clientless HTML5 remote desktop gateway providing browser-based RDP and SSH access.
@@ -88,7 +76,7 @@ Clientless HTML5 remote desktop gateway providing browser-based RDP and SSH acce
 
 ---
 
-### 6. SQL Server 2022 Database Engine (`sql01`)
+### 5. SQL Server 2022 Database Engine (`sql01`)
 **Namespace:** `vms` (`StatefulSet`) · **Image:** `mcr.microsoft.com/mssql/server:2022-latest` · **Wave:** `Wave 8` · **IP:** `10.10.0.19` (`sql01.ad.lambertlab.us`) · <span class="pill pill-iscsi">iSCSI LUN (50 GB)</span>
 
 On-premises SQL Server database engine on Linux hosting the Power BI Report Server catalog (`ReportServer`, `ReportServerTempDB`) and lab reporting datasets.
@@ -102,7 +90,7 @@ On-premises SQL Server database engine on Linux hosting the Power BI Report Serv
 
 ---
 
-### 7. Power BI Report Server (`pbirs01`)
+### 6. Power BI Report Server (`pbirs01`)
 **Namespace:** `vms` (`VirtualMachine`) · **OS:** Windows Server 2025 Standard · **Wave:** `Wave 8` · **IP:** `10.10.0.20` (`pbirs01.ad.lambertlab.us`) · <span class="pill pill-iscsi">iSCSI LUN (80 GB)</span>
 
 Domain-joined on-premises reporting portal (`OU=Servers`) hosting interactive Power BI (`.pbix`) dashboards and paginated SSRS (`.rdl`) reports backed by `sql01`.
