@@ -66,7 +66,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1173,11 +1173,24 @@
 
 
   
+    <a href="https://github.com/ChrisLambert03/homelab/blob/main/docs/reliability/platform-migrations.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
   
 
 
 <h1 id="architectural-evolution-platform-migrations">Architectural Evolution &amp; Platform Migrations</h1>
 <p>Rather than staying on static initial setups, <strong>LambertLab</strong> continuously evolves toward cleaner cloud-native patterns—migrating infrastructure when real-world bottlenecks (driver hangs, bridge carrier races, proxy timeouts, or single-point Docker sprawl) emerge.</p>
+<div class="admonition info">
+<p class="admonition-title">Case Study Scope</p>
+<ul>
+<li><strong>Control Plane &amp; CNI:</strong> <code>K3s + Flannel</code> → <code>kubeadm HA (v1.37) + Cilium eBPF</code></li>
+<li><strong>Observability:</strong> <code>Docker Compose ELK</code> → <code>ECK Operator (9.x) + Elastic AutoOps</code></li>
+<li><strong>VM Networking:</strong> <code>NMState VXLAN Bridge (br-lab0)</code> → <code>Kube-OVN Geneve SDN + managedTap</code></li>
+</ul>
+</div>
 <hr />
 <h2 id="1-legacy-k3s-vanilla-ha-kubeadm-v137-cilium-ebpf">1. Legacy K3s → Vanilla HA <code>kubeadm</code> (<code>v1.37</code>) &amp; Cilium eBPF</h2>
 <p><strong>Problem:</strong> An embedded single-binary K3s + Flannel topology limited low-level control-plane observability, kernel-level eBPF routing, and standard multi-master <code>kubeadm</code> tooling.</p>
@@ -1321,6 +1334,8 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -1384,10 +1399,14 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.expand", "navigation.top", "navigation.instant", "search.highlight", "search.share", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.expand", "navigation.top", "navigation.instant", "search.highlight", "search.share", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/tablesort-init.js"></script>
       
         <script src="../../assets/javascripts/panzoom.min.js"></script>
       

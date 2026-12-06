@@ -64,7 +64,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1190,11 +1190,16 @@
 
 
   
+    <a href="https://github.com/ChrisLambert03/homelab/blob/main/docs/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
   
 
 
 <h1 id="lambertlab-enterprise-infrastructure-platform-engineering">LambertLab Enterprise Infrastructure &amp; Platform Engineering</h1>
-<p><a href="https://github.com/ChrisLambert03/homelab/actions/workflows/ci.yaml"><img alt="Homelab CI" src="https://github.com/ChrisLambert03/homelab/actions/workflows/ci.yaml/badge.svg" /></a>
+<p><a href="https://github.com/ChrisLambert03/homelab/actions/workflows/trufflehog.yaml"><img alt="Secret Scan (TruffleHog)" src="https://github.com/ChrisLambert03/homelab/actions/workflows/trufflehog.yaml/badge.svg" /></a>
 <a href="https://github.com/ChrisLambert03/homelab/actions/workflows/docs.yml"><img alt="Deploy Documentation" src="https://github.com/ChrisLambert03/homelab/actions/workflows/docs.yml/badge.svg" /></a>
 <img alt="Kubernetes" src="https://img.shields.io/badge/Kubernetes-kubeadm_v1.37-326CE5?logo=kubernetes&amp;logoColor=white" />
 <img alt="GitOps" src="https://img.shields.io/badge/GitOps-ArgoCD_HA-EF6036?logo=argo&amp;logoColor=white" />
@@ -1307,24 +1312,83 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Explore visual diagrams, system boundaries, and architectural trade-offs across each infrastructure layer:</p>
+<div class="grid cards" markdown>
 <ul>
-<li><strong><a href="architecture/hardware/">Hardware &amp; Quorum Topology</a></strong> — Heterogeneous bare-metal fleet, 2/3 stacked <code>etcd</code> HA, and dual-socket GPU workload isolation.</li>
-<li><strong><a href="architecture/gitops/">GitOps &amp; Infrastructure as Code</a></strong> — ArgoCD 10-wave dependency orchestration, Terraform/Ansible automation, and pre-merge CI validation.</li>
-<li><strong><a href="architecture/networking/">Networking &amp; Zero-Trust Ingress</a></strong> — Cilium eBPF, Kube-OVN Geneve L2 VPC, Split-Horizon DNS, and two-tier Traefik ingress filtering.</li>
-<li><strong><a href="architecture/storage/">Tiered Storage &amp; SAN</a></strong> — Matching iSCSI SAN LUNs, replicated Longhorn CSI, NFSv4 pools, and node-pinned NVMe to workload I/O profiles.</li>
-<li><strong><a href="architecture/identity/">Hybrid Identity &amp; Endpoints</a></strong> — Windows Server 2025 AD + Entra Connect Sync (Seamless SSO), native Kubernetes Entra RBAC, LAPS, and vTPM BitLocker.</li>
-<li><strong><a href="architecture/virtualization/">KubeVirt Virtualization</a></strong> — Secure Boot + vTPM 2.0 Windows VMs, automated Sysprep pipelines, line-rate SAN flashing, and <code>managedTap</code> SDN.</li>
-<li><strong><a href="architecture/guacamole/">Guacamole Zero-Client Bastion</a></strong> — Multi-provider OIDC/LDAPS auth chaining, dynamic JVM PKI injection, and direct VPC access.</li>
-<li><strong><a href="architecture/logging/">Enterprise SIEM, EDR &amp; Telemetry</a></strong> — 4-tier ECK telemetry pipelines (OPNsense, AD, EDR, K8s), AutoOps diagnostics, and single-node ILM stability.</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 19h1a1 1 0 0 1 1 1h7v2h-7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1H2v-2h7a1 1 0 0 1 1-1h1v-2H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-7zM4 3h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m5 4h1V5H9zm0 8h1v-2H9zM5 5v2h2V5zm0 8v2h2v-2z"/></svg></span> <strong>Hardware &amp; Quorum Topology</strong></p>
+<hr />
+<p>Heterogeneous bare-metal fleet, 2/3 stacked <code>etcd</code> HA, and dual-socket GPU workload isolation.</p>
+<p><a href="architecture/hardware/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Explore Hardware</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 14c-3.36 0-4.46 1.35-4.82 2.24C9.25 16.7 10 17.76 10 19a3 3 0 0 1-3 3 3 3 0 0 1-3-3c0-1.31.83-2.42 2-2.83V7.83A2.99 2.99 0 0 1 4 5a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.31-.83 2.42-2 2.83v5.29c.88-.65 2.16-1.12 4-1.12 2.67 0 3.56-1.34 3.85-2.23A3.01 3.01 0 0 1 14 7a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.34-.88 2.5-2.09 2.86C17.65 11.29 16.68 14 13 14m-6 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1M7 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m10 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1"/></svg></span> <strong>GitOps &amp; Infrastructure as Code</strong></p>
+<hr />
+<p>ArgoCD 10-wave dependency orchestration, Terraform/Ansible automation, and pre-merge CI validation.</p>
+<p><a href="architecture/gitops/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Explore GitOps</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 11c0 5.55-3.84 10.74-9 12-5.16-1.26-9-6.45-9-12V5l9-4 9 4zm-9 10c3.75-1 7-5.46 7-9.78V6.3l-7-3.12L5 6.3v4.92C5 15.54 8.25 20 12 21m2.8-10V9.5C14.8 8.1 13.4 7 12 7S9.2 8.1 9.2 9.5V11c-.6 0-1.2.6-1.2 1.2v3.5c0 .7.6 1.3 1.2 1.3h5.5c.7 0 1.3-.6 1.3-1.2v-3.5c0-.7-.6-1.3-1.2-1.3m-1.3 0h-3V9.5c0-.8.7-1.3 1.5-1.3s1.5.5 1.5 1.3z"/></svg></span> <strong>Networking &amp; Zero-Trust Ingress</strong></p>
+<hr />
+<p>Cilium eBPF, Kube-OVN Geneve L2 VPC, Split-Horizon DNS, and two-tier Traefik ingress filtering.</p>
+<p><a href="architecture/networking/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Explore Networking</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 5c-1.11 0-2 .89-2 2v10c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V7c0-1.11-.89-2-2-2zm.5 2a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1M7 7h13v10H7zm1 1v8h3V8zm4 0v8h3V8zm4 0v8h3V8zM9 9h1v1H9zm4 0h1v1h-1zm4 0h1v1h-1z"/></svg></span> <strong>Tiered Storage &amp; SAN</strong></p>
+<hr />
+<p>Matching iSCSI SAN LUNs, replicated Longhorn CSI, NFSv4 pools, and node-pinned NVMe to workload I/O profiles.</p>
+<p><a href="architecture/storage/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Explore Storage</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5.8 10C5.4 8.8 4.3 8 3 8c-1.7 0-3 1.3-3 3s1.3 3 3 3c1.3 0 2.4-.8 2.8-2H7v2h2v-2h2v-2zM3 12c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1m13-8c-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4m0 6.1c-1.2 0-2.1-.9-2.1-2.1s.9-2.1 2.1-2.1 2.1.9 2.1 2.1-.9 2.1-2.1 2.1m0 2.9c-2.7 0-8 1.3-8 4v3h16v-3c0-2.7-5.3-4-8-4m6.1 5.1H9.9V17c0-.6 3.1-2.1 6.1-2.1s6.1 1.5 6.1 2.1z"/></svg></span> <strong>Hybrid Identity &amp; Endpoints</strong></p>
+<hr />
+<p>Windows Server 2025 AD + Entra Connect Sync (Seamless SSO), native Kubernetes Entra RBAC, LAPS, and vTPM BitLocker.</p>
+<p><a href="architecture/identity/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Explore Identity</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.11 0-2 .89-2 2v8c0 1.11.89 2 2 2h12c1.11 0 2-.89 2-2V4c0-1.11-.89-2-2-2zm0 2h12v8H6zM4 15c-1.11 0-2 .89-2 2v3c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2v-3c0-1.11-.89-2-2-2zm4 2h12v3H8zm1 .75v1.5h4v-1.5zm6 0v1.5h4v-1.5z"/></svg></span> <strong>KubeVirt Virtualization</strong></p>
+<hr />
+<p>Secure Boot + vTPM 2.0 Windows VMs, automated Sysprep pipelines, line-rate SAN flashing, and Kube-OVN Layer-2 SDN.</p>
+<p><a href="architecture/virtualization/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Explore Virtualization</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7v2H8v2h8v-2h-2v-2h7a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2M3 4h18v12H3M15 5l-3.5 3.5L15 12l1.4-1.4-2.1-2.1 2.1-2.1M9 8 7.6 9.4l2.1 2.1-2.1 2.1L9 15l3.5-3.5"/></svg></span> <strong>Clientless RDP/SSH Bastion (Guacamole)</strong></p>
+<hr />
+<p>Multi-provider OIDC/LDAPS auth chaining, dynamic JVM PKI injection, and direct VPC access.</p>
+<p><a href="architecture/guacamole/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Explore Guacamole</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m5.86 10.31C16.23 21.22 14.28 22.45 12 23c-2.56-.61-4.7-2.07-6.42-4.37C3.86 16.34 3 13.8 3 11V5l9-4 9 4v6c0 2.39-.64 4.61-1.92 6.67l-2.91-2.91c.52-.79.83-1.76.83-2.76a5 5 0 0 0-5-5 5 5 0 0 0-5 5 5 5 0 0 0 5 5c1 0 1.97-.31 2.76-.83z"/></svg></span> <strong>Enterprise SIEM, EDR &amp; Telemetry</strong></p>
+<hr />
+<p>4-tier ECK telemetry pipelines (OPNsense, AD, EDR, K8s), AutoOps diagnostics, and single-node ILM stability.</p>
+<p><a href="architecture/logging/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Explore SIEM &amp; Logging</a></p>
+</li>
 </ul>
+</div>
 </div>
 <div class="tabbed-block">
 <p>Inspect every deployed application and how the platform evolved to solve real production engineering constraints:</p>
+<div class="grid cards" markdown>
 <ul>
-<li><strong><a href="catalog/">Platform Service Catalog</a></strong> — Unified Sync Wave <code>0–9</code> deployment matrix across infrastructure, virtualization, security, and media workloads.</li>
-<li><strong><a href="reliability/disaster-recovery/">Disaster Recovery &amp; Resilience</a></strong> — Deterministic cold-boot recovery chain, quorum preservation rules, and dual-identity break-glass safeguards.</li>
-<li><strong><a href="reliability/platform-migrations/">Platform Evolution &amp; Migrations</a></strong> — Architectural case studies covering <code>K3s → kubeadm HA</code>, <code>Docker → ECK Operator + AutoOps</code>, and <code>VXLAN → Kube-OVN SDN</code>.</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 11h8V3H3m2 2h4v4H5m8 12h8v-8h-8m2 2h4v4h-4M3 21h8v-8H3m2 2h4v4H5m8-16v8h8V3m-2 6h-4V5h4Z"/></svg></span> <strong>Platform Service Catalog</strong></p>
+<hr />
+<p>Unified Sync Wave <code>0–9</code> deployment matrix across infrastructure, virtualization, security, and media workloads.</p>
+<p><a href="catalog/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Open Service Catalog</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9H0l4 4 4-4H5a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.5 0-2.91-.5-4.06-1.3L6.5 19.14A9.1 9.1 0 0 0 12 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9m2 9a2 2 0 0 0-2-2 2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2"/></svg></span> <strong>Disaster Recovery &amp; Resilience</strong></p>
+<hr />
+<p>Deterministic cold-boot recovery chain, quorum preservation rules, and dual-identity break-glass safeguards.</p>
+<p><a href="reliability/disaster-recovery/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> View DR Runbook</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m21 9-4-4v3h-7v2h7v3M7 11l-4 4 4 4v-3h7v-2H7z"/></svg></span> <strong>Platform Evolution &amp; Migrations</strong></p>
+<hr />
+<p>Architectural case studies covering <code>K3s → kubeadm HA</code>, <code>Docker → ECK Operator + AutoOps</code>, and <code>VXLAN → Kube-OVN SDN</code>.</p>
+<p><a href="reliability/platform-migrations/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Read Case Studies</a></p>
+</li>
 </ul>
+</div>
 </div>
 </div>
 </div>
@@ -1378,6 +1442,8 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -1441,10 +1507,14 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.expand", "navigation.top", "navigation.instant", "search.highlight", "search.share", "search.suggest", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.expand", "navigation.top", "navigation.instant", "search.highlight", "search.share", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="javascripts/tablesort.min.js"></script>
+      
+        <script src="javascripts/tablesort-init.js"></script>
       
         <script src="assets/javascripts/panzoom.min.js"></script>
       

@@ -66,7 +66,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1082,6 +1082,11 @@
 
 
   
+    <a href="https://github.com/ChrisLambert03/homelab/blob/main/docs/catalog/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
   
 
 
@@ -1116,7 +1121,7 @@
 <td style="text-align: left;"><code>kube-system</code></td>
 <td style="text-align: left;">ArgoCD Helm (Wave 1)</td>
 <td style="text-align: left;"><code>hubble.lambertlab.us</code></td>
-<td style="text-align: left;">Ephemeral</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Network Policies</strong></td>
@@ -1124,7 +1129,7 @@
 <td style="text-align: left;">Cluster-wide</td>
 <td style="text-align: left;">ArgoCD Manifest (Wave 1)</td>
 <td style="text-align: left;">In-Cluster CNI Enforcement</td>
-<td style="text-align: left;">Ephemeral</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Multus CNI</strong></td>
@@ -1132,7 +1137,7 @@
 <td style="text-align: left;"><code>kube-system</code></td>
 <td style="text-align: left;">ArgoCD Manifest (Wave 2)</td>
 <td style="text-align: left;">Host CNI Plugins</td>
-<td style="text-align: left;">Ephemeral</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Metrics Server</strong></td>
@@ -1140,7 +1145,7 @@
 <td style="text-align: left;"><code>kube-system</code></td>
 <td style="text-align: left;">ArgoCD Helm (Wave 2)</td>
 <td style="text-align: left;">In-Cluster API (<code>metrics.k8s.io</code>)</td>
-<td style="text-align: left;">Ephemeral</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>etcd-defrag</strong></td>
@@ -1148,7 +1153,7 @@
 <td style="text-align: left;"><code>kube-system</code></td>
 <td style="text-align: left;">ArgoCD Helm CronJob (Wave 2)</td>
 <td style="text-align: left;">In-Cluster <code>etcd</code> Cluster</td>
-<td style="text-align: left;">Host <code>/etc/kubernetes/pki/etcd</code></td>
+<td style="text-align: left;"><span class="pill pill-nvme">Host <code>/etc/kubernetes/pki/etcd</code></span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Kube-OVN</strong></td>
@@ -1156,7 +1161,7 @@
 <td style="text-align: left;"><code>kube-system</code></td>
 <td style="text-align: left;">ArgoCD Helm (Wave 3)</td>
 <td style="text-align: left;">In-Cluster SDN Engine</td>
-<td style="text-align: left;">Ephemeral</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Longhorn</strong></td>
@@ -1164,7 +1169,7 @@
 <td style="text-align: left;"><code>longhorn-system</code></td>
 <td style="text-align: left;">ArgoCD Helm (Wave 3)</td>
 <td style="text-align: left;"><code>longhorn.lambertlab.us</code></td>
-<td style="text-align: left;">Distributed Replicated Block</td>
+<td style="text-align: left;"><span class="pill pill-longhorn">Longhorn CSI</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Kube-OVN Networks</strong></td>
@@ -1172,7 +1177,7 @@
 <td style="text-align: left;"><code>vms</code></td>
 <td style="text-align: left;">ArgoCD Manifest (Wave 4)</td>
 <td style="text-align: left;">L2 VPC Subnet (<code>ovn-ad-vpc</code>)</td>
-<td style="text-align: left;">Ephemeral</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>CoreDNS Forwarder</strong></td>
@@ -1180,7 +1185,7 @@
 <td style="text-align: left;"><code>kube-system</code></td>
 <td style="text-align: left;">ArgoCD Manifest (Wave 4)</td>
 <td style="text-align: left;">Port 53 (ClusterIP)</td>
-<td style="text-align: left;">Ephemeral</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Traefik Ingress</strong></td>
@@ -1188,7 +1193,7 @@
 <td style="text-align: left;"><code>kube-system</code></td>
 <td style="text-align: left;">ArgoCD Helm DaemonSet (Wave 5/6)</td>
 <td style="text-align: left;">Ports 80, 443 (Edge)</td>
-<td style="text-align: left;">Ephemeral</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Cert-Manager</strong></td>
@@ -1196,7 +1201,7 @@
 <td style="text-align: left;"><code>cert-manager</code></td>
 <td style="text-align: left;">ArgoCD Helm (Wave 5/6)</td>
 <td style="text-align: left;">In-Cluster API</td>
-<td style="text-align: left;">Ephemeral</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>External Secrets Operator</strong></td>
@@ -1204,7 +1209,7 @@
 <td style="text-align: left;"><code>external-secrets</code></td>
 <td style="text-align: left;">ArgoCD Helm (Wave 5/6)</td>
 <td style="text-align: left;">In-Cluster API (<code>vault-backend</code>)</td>
-<td style="text-align: left;">Ephemeral</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>HashiCorp Vault</strong></td>
@@ -1212,7 +1217,7 @@
 <td style="text-align: left;"><code>security</code></td>
 <td style="text-align: left;">ArgoCD Manifest (Wave 5)</td>
 <td style="text-align: left;"><code>vault.lambertlab.us</code></td>
-<td style="text-align: left;">1 GiB Longhorn Retained</td>
+<td style="text-align: left;"><span class="pill pill-longhorn">Longhorn 1 GiB</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>KubeVirt Operator &amp; Config</strong></td>
@@ -1220,7 +1225,7 @@
 <td style="text-align: left;"><code>kubevirt</code></td>
 <td style="text-align: left;">ArgoCD Kustomize (Wave 5/6)</td>
 <td style="text-align: left;">In-Cluster API</td>
-<td style="text-align: left;">Ephemeral</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>CDI Operator &amp; Config</strong></td>
@@ -1228,7 +1233,7 @@
 <td style="text-align: left;"><code>cdi</code></td>
 <td style="text-align: left;">ArgoCD Kustomize (Wave 5/6)</td>
 <td style="text-align: left;"><code>cdi.lambertlab.us</code></td>
-<td style="text-align: left;">Longhorn Scratch</td>
+<td style="text-align: left;"><span class="pill pill-longhorn">Longhorn Scratch</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>NVIDIA GPU Operator</strong></td>
@@ -1236,7 +1241,7 @@
 <td style="text-align: left;"><code>gpu-operator</code></td>
 <td style="text-align: left;">ArgoCD Helm (Wave 5)</td>
 <td style="text-align: left;"><code>workstation</code> Host</td>
-<td style="text-align: left;">Host Driver / Passthrough</td>
+<td style="text-align: left;"><span class="pill pill-nvme">Host Driver / Passthrough</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>ECK Operator</strong></td>
@@ -1244,7 +1249,7 @@
 <td style="text-align: left;"><code>observability</code></td>
 <td style="text-align: left;">ArgoCD Helm (Wave 5)</td>
 <td style="text-align: left;">In-Cluster Operator API</td>
-<td style="text-align: left;">Ephemeral Controller</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Elasticsearch</strong></td>
@@ -1252,7 +1257,7 @@
 <td style="text-align: left;"><code>observability</code></td>
 <td style="text-align: left;">ECK Operator (Wave 6)</td>
 <td style="text-align: left;"><code>es.lambertlab.us</code> / <code>:9200</code></td>
-<td style="text-align: left;">Dedicated Local NVMe (<code>workstation</code>)</td>
+<td style="text-align: left;"><span class="pill pill-nvme">Local NVMe (<code>workstation</code>)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>OAuth2-Proxy</strong></td>
@@ -1260,7 +1265,7 @@
 <td style="text-align: left;"><code>security</code></td>
 <td style="text-align: left;">ArgoCD Helm (Wave 6)</td>
 <td style="text-align: left;"><code>auth.lambertlab.us</code></td>
-<td style="text-align: left;">Ephemeral (<code>static://202</code>)</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Trivy Operator</strong></td>
@@ -1268,7 +1273,7 @@
 <td style="text-align: left;"><code>trivy-system</code></td>
 <td style="text-align: left;">ArgoCD Helm (Wave 6)</td>
 <td style="text-align: left;">In-Cluster CRDs (Headlamp)</td>
-<td style="text-align: left;">Ephemeral (24h Report TTL)</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral (24h TTL)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>ArgoCD HA</strong></td>
@@ -1276,7 +1281,7 @@
 <td style="text-align: left;"><code>argocd</code></td>
 <td style="text-align: left;">ArgoCD Helm (Wave 7)</td>
 <td style="text-align: left;"><code>argocd.lambertlab.us</code></td>
-<td style="text-align: left;">Redis HA Sentinel</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Redis HA Sentinel</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Headlamp</strong></td>
@@ -1284,7 +1289,7 @@
 <td style="text-align: left;"><code>headlamp</code></td>
 <td style="text-align: left;">ArgoCD Helm (Wave 7)</td>
 <td style="text-align: left;"><code>headlamp.lambertlab.us</code></td>
-<td style="text-align: left;">Ephemeral</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>KubeVirt Manager</strong></td>
@@ -1292,7 +1297,7 @@
 <td style="text-align: left;"><code>kubevirt-manager</code></td>
 <td style="text-align: left;">ArgoCD Helm (Wave 7)</td>
 <td style="text-align: left;"><code>kubevirt-manager.lambertlab.us</code></td>
-<td style="text-align: left;">Ephemeral</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Apache Guacamole</strong></td>
@@ -1300,7 +1305,7 @@
 <td style="text-align: left;"><code>guacamole</code></td>
 <td style="text-align: left;">ArgoCD Helm (Wave 7)</td>
 <td style="text-align: left;"><code>guacamole.lambertlab.us</code></td>
-<td style="text-align: left;">6 GiB Longhorn PostgreSQL</td>
+<td style="text-align: left;"><span class="pill pill-longhorn">Longhorn 6 GiB (PostgreSQL)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Kibana</strong></td>
@@ -1308,7 +1313,7 @@
 <td style="text-align: left;"><code>observability</code></td>
 <td style="text-align: left;">ECK Operator (Wave 7)</td>
 <td style="text-align: left;"><code>kibana.lambertlab.us</code></td>
-<td style="text-align: left;">Ephemeral (<code>workstation</code>)</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral (<code>workstation</code>)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Logstash</strong></td>
@@ -1316,7 +1321,7 @@
 <td style="text-align: left;"><code>observability</code></td>
 <td style="text-align: left;">ECK Operator (Wave 7)</td>
 <td style="text-align: left;">Port 12201 (GELF UDP/TCP)</td>
-<td style="text-align: left;">Ephemeral Pipeline (<code>workstation</code>)</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral (<code>workstation</code>)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Fleet Server</strong></td>
@@ -1324,7 +1329,7 @@
 <td style="text-align: left;"><code>observability</code></td>
 <td style="text-align: left;">ECK Operator (Wave 7)</td>
 <td style="text-align: left;"><code>fleet.lambertlab.us</code></td>
-<td style="text-align: left;">Ephemeral (Cluster Scheduled)</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>TerraMaster TOS</strong></td>
@@ -1332,7 +1337,7 @@
 <td style="text-align: left;"><code>external</code> / Appliance</td>
 <td style="text-align: left;">ExternalName &amp; Ingress (Wave 7)</td>
 <td style="text-align: left;"><code>nas.lambertlab.us</code></td>
-<td style="text-align: left;">Appliance OS</td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Appliance OS</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DC01 Active Directory</strong></td>
@@ -1340,7 +1345,7 @@
 <td style="text-align: left;"><code>vms</code> (KubeVirt)</td>
 <td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
 <td style="text-align: left;"><code>dc01.ad.lambertlab.us</code></td>
-<td style="text-align: left;">80 GB SAN iSCSI LUN</td>
+<td style="text-align: left;"><span class="pill pill-iscsi">iSCSI LUN (80 GB)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Windows 11 Workstation</strong></td>
@@ -1348,7 +1353,7 @@
 <td style="text-align: left;"><code>vms</code> (KubeVirt)</td>
 <td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
 <td style="text-align: left;"><code>win11.ad.lambertlab.us</code></td>
-<td style="text-align: left;">64 GB SAN iSCSI LUN</td>
+<td style="text-align: left;"><span class="pill pill-iscsi">iSCSI LUN (64 GB)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Power BI Report Server (<code>pbirs01</code>)</strong></td>
@@ -1356,7 +1361,7 @@
 <td style="text-align: left;"><code>vms</code> (KubeVirt)</td>
 <td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
 <td style="text-align: left;"><code>pbirs01.ad.lambertlab.us</code></td>
-<td style="text-align: left;">80 GB SAN iSCSI LUN</td>
+<td style="text-align: left;"><span class="pill pill-iscsi">iSCSI LUN (80 GB)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>SQL Server 2022 (<code>sql01</code>)</strong></td>
@@ -1364,7 +1369,7 @@
 <td style="text-align: left;"><code>vms</code> (<code>StatefulSet</code>)</td>
 <td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
 <td style="text-align: left;"><code>sql01.ad.lambertlab.us</code></td>
-<td style="text-align: left;">50 GB SAN iSCSI LUN</td>
+<td style="text-align: left;"><span class="pill pill-iscsi">iSCSI LUN (50 GB)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>OPNsense Firewall</strong></td>
@@ -1372,7 +1377,7 @@
 <td style="text-align: left;"><code>vms</code> (KubeVirt)</td>
 <td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
 <td style="text-align: left;"><code>opnsense.lambertlab.us</code></td>
-<td style="text-align: left;">40 GB SAN iSCSI LUN</td>
+<td style="text-align: left;"><span class="pill pill-iscsi">iSCSI LUN (40 GB)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Jellyfin</strong></td>
@@ -1380,7 +1385,7 @@
 <td style="text-align: left;"><code>media</code></td>
 <td style="text-align: left;">ArgoCD Multi-Source (Wave 8)</td>
 <td style="text-align: left;"><code>jellyfin.lambertlab.us</code></td>
-<td style="text-align: left;">Host NVMe (15Gi) + 14TB Bulk NFS</td>
+<td style="text-align: left;"><span class="pill pill-nvme">Host NVMe (15Gi)</span> <span class="pill pill-nfs">Bulk NFS</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Sonarr</strong></td>
@@ -1388,7 +1393,7 @@
 <td style="text-align: left;"><code>media</code></td>
 <td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
 <td style="text-align: left;"><code>sonarr.lambertlab.us</code></td>
-<td style="text-align: left;">20 GB SAN iSCSI LUN + Bulk NFS</td>
+<td style="text-align: left;"><span class="pill pill-iscsi">iSCSI LUN (20 GB)</span> <span class="pill pill-nfs">Bulk NFS</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Radarr</strong></td>
@@ -1396,7 +1401,7 @@
 <td style="text-align: left;"><code>media</code></td>
 <td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
 <td style="text-align: left;"><code>radarr.lambertlab.us</code></td>
-<td style="text-align: left;">20 GB SAN iSCSI LUN + Bulk NFS</td>
+<td style="text-align: left;"><span class="pill pill-iscsi">iSCSI LUN (20 GB)</span> <span class="pill pill-nfs">Bulk NFS</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Prowlarr</strong></td>
@@ -1404,7 +1409,7 @@
 <td style="text-align: left;"><code>media</code></td>
 <td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
 <td style="text-align: left;"><code>prowlarr.lambertlab.us</code></td>
-<td style="text-align: left;">2 GB SAN iSCSI LUN</td>
+<td style="text-align: left;"><span class="pill pill-iscsi">iSCSI LUN (2 GB)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Palworld Dedicated</strong></td>
@@ -1412,7 +1417,7 @@
 <td style="text-align: left;"><code>gaming</code></td>
 <td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
 <td style="text-align: left;"><code>10.0.0.205:8211</code> (<code>opti74</code>)</td>
-<td style="text-align: left;">Longhorn 1-Replica Volume (25Gi)</td>
+<td style="text-align: left;"><span class="pill pill-longhorn">Longhorn 1-Replica (25Gi)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Homarr Dashboard</strong></td>
@@ -1420,7 +1425,7 @@
 <td style="text-align: left;"><code>observability</code></td>
 <td style="text-align: left;">ArgoCD Manifest (Wave 8)</td>
 <td style="text-align: left;"><code>homarr.lambertlab.us</code></td>
-<td style="text-align: left;">Longhorn Distributed Storage (2 GiB)</td>
+<td style="text-align: left;"><span class="pill pill-longhorn">Longhorn 2 GiB</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Ntfy Notifications</strong></td>
@@ -1545,6 +1550,8 @@
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -1608,10 +1615,14 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.expand", "navigation.top", "navigation.instant", "search.highlight", "search.share", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.expand", "navigation.top", "navigation.instant", "search.highlight", "search.share", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../javascripts/tablesort.min.js"></script>
+      
+        <script src="../javascripts/tablesort-init.js"></script>
       
         <script src="../assets/javascripts/panzoom.min.js"></script>
       
