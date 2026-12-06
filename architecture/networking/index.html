@@ -79,7 +79,7 @@
 <meta property="twitter:description" content="Hybrid Cloud, KubeVirt, and GitOps Infrastructure Documentation" />
 <meta property="twitter:image" content="https://docs.lambertlab.us/assets/images/social/architecture/networking.png" />
 <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -640,6 +640,17 @@
     <span class="md-ellipsis">
       
         🌉 Kube-OVN Software-Defined L2 VPC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tailscale-subnet-routing-into-kube-ovn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 Tailscale Subnet Routing into Kube-OVN
       
     </span>
   </a>
@@ -1214,6 +1225,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tailscale-subnet-routing-into-kube-ovn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 Tailscale Subnet Routing into Kube-OVN
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#split-horizon-dns-active-health-checked-forwarding" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1373,6 +1395,47 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 <li><strong>Embedded IPAM &amp; DHCP:</strong> Delivers <code>10.10.0.0/24</code> leases, OPNsense gateway routing (<code>10.10.0.1</code>), and Active Directory DNS (<code>10.10.0.10</code>) natively to KubeVirt VMs and dual-homed pods (Guacamole, CoreDNS).</li>
 </ul>
 <hr />
+<h2 id="tailscale-subnet-routing-into-kube-ovn">🔗 Tailscale Subnet Routing into Kube-OVN</h2>
+<p>To give authorized Tailscale clients direct Layer 3 reachability into the isolated <code>ovn-ad-vpc</code> overlay (<code>10.10.0.0/24</code>) without exposing workloads publicly or funneling every session through Guacamole, the <strong>Tailscale Kubernetes Operator</strong> (<code>tailscale</code> namespace, ArgoCD Wave 7) deploys a dual-homed subnet router pod:</p>
+<div class="panzoom-box" data-key="alt" id="panzoom0" oncontextmenu="return false;">
+    <div class="panzoom-info-box panzoom-info-box-top">
+Hold "Alt" / "Option" to enable pan &amp; zoom
+</div>
+    <nav class="panzoom-nav panzoom-top-nav panzoom-nav-infobox-top">
+    <button class="panzoom-reset panzoom-button">
+    <svg class="panzoom-icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M125.7 160l50.3 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L48 224c-17.7 0-32-14.3-32-32L16 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 51.2L97.6 97.6c87.5-87.5 229.3-87.5 316.8 0s87.5 229.3 0 316.8s-229.3 87.5-316.8 0c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0c62.5 62.5 163.8 62.5 226.3 0s62.5-163.8 0-226.3s-163.8-62.5-226.3 0L125.7 160z"></path>
+    </svg>
+</button><button class="panzoom-max panzoom-button">
+    <svg class="panzoom-icon" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 32C14.3 32 0 46.3 0 64l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96z"></path>
+    </svg>
+</button><button class="panzoom-min panzoom-button panzoom-hidden">
+    <svg class="panzoom-icon" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M160 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96zM32 320c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM352 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 320c-17.7 0-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0z"></path>
+    </svg>
+</button>
+    </nav>
+    <pre class="mermaid"><code>flowchart LR
+    Client["Tailscale Client / lenovo"] --&gt;|"WireGuard / DERP (10.10.0.0/24 + ad.lambertlab.us)"| TS["ts-ovn-ad-vpc-router (k8s-ovn-ad-vpc)"]
+    subgraph Pod["Dual-Homed Subnet Router Pod"]
+        TS
+        ETH0["eth0: Cilium Pod Network"]
+        NET1["net1: Multus vms/ovn-ad-vpc (10.10.0.25)"]
+    end
+    NET1 --&gt;|"DNS 53 / LDAP 389"| DC01["DC01 (10.10.0.10)"]
+    NET1 --&gt;|"RDP 3389"| WIN11["WIN11-01 (10.10.0.24)"]
+    NET1 --&gt;|"TDS 1433"| SQL01["SQL01 (10.10.0.19)"]
+    NET1 --&gt;|"HTTPS 443"| PBIRS["PBIRS01 (10.10.0.20)"]</code></pre> 
+    
+</div>
+<ul>
+<li><strong><code>ProxyClass</code> + <code>Connector</code> Architecture:</strong> <code>ProxyClass/ovn-ad-vpc-multus</code> injects the <code>k8s.v1.cni.cncf.io/networks: vms/ovn-ad-vpc</code> Multus annotation onto the <code>Connector/ovn-ad-vpc-router</code> StatefulSet pod, giving it both a Cilium control-plane/WireGuard interface (<code>eth0</code>) and a native <code>ovn-ad-vpc</code> interface (<code>net1</code>) while advertising <code>10.10.0.0/24</code> to the tailnet.</li>
+<li><strong>Kube-OVN IPAM vs. VM DHCP:</strong> Unlike KubeVirt VMs that request DHCP leases over <code>managedTap</code>, the subnet-router pod receives its <code>10.10.0.25</code> address directly from Kube-OVN CNI IPAM at pod startup and releases it automatically on termination.</li>
+<li><strong>Tailscale Split DNS (<code>ad.lambertlab.us</code>):</strong> Tailscale Admin Console routes <code>ad.lambertlab.us</code> DNS queries directly to <code>DC01</code> (<code>10.10.0.10</code>) over <code>k8s-ovn-ad-vpc</code>, enabling seamless hostname resolution (<code>dc01.ad.lambertlab.us</code>, <code>win11-01.ad.lambertlab.us</code>, <code>pbirs01.ad.lambertlab.us</code>) across Tailscale clients.</li>
+<li><strong>Linux <code>--accept-routes</code> &amp; <code>table 52</code> Hygiene:</strong> Linux Tailscale clients must enable <code>tailscale set --accept-routes</code> to install <code>10.10.0.0/24</code> into routing table <code>52</code>. Because <code>table 52</code> takes precedence over the kernel <code>main</code> table, the physical LAN (<code>10.0.0.0/24</code>) is intentionally <strong>not</strong> advertised by any tailnet node—ensuring LAN workstations keep local <code>10.0.0.0/24</code> traffic on physical Ethernet (<code>eno1</code>) rather than hairpinning over Tailscale.</li>
+</ul>
+<hr />
 <h2 id="split-horizon-dns-active-health-checked-forwarding">🔍 Split-Horizon DNS &amp; Active Health-Checked Forwarding</h2>
 <div class="panzoom-box" data-key="alt" id="panzoom0" oncontextmenu="return false;">
     <div class="panzoom-info-box panzoom-info-box-top">
@@ -1442,7 +1505,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 02:09:36 UTC">December 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 06:42:08 UTC">December 6, 2026</span>
   </span>
 
     
