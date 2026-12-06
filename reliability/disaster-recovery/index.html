@@ -1195,7 +1195,7 @@
 
 
 <h1 id="disaster-recovery-quorum-resilience">Disaster Recovery &amp; Quorum Resilience</h1>
-<p><strong>LambertLab</strong> is architected around deterministic recovery sequencing, fault-tolerant control-plane consensus, and multi-layered break-glass access so single-node failures or complete site power outages recover cleanly without manual reconstruction.</p>
+<p><strong>LambertLab</strong> is architected around deterministic recovery sequencing, fault-tolerant control-plane consensus, and multi-layered break-glass access so single-node failures or complete site power outages recover without manual reconstruction.</p>
 <div class="admonition info">
 <p class="admonition-title">Recovery Profile</p>
 <ul>
@@ -1241,7 +1241,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 <h2 id="control-plane-quorum-lifecycle-safety">⚖️ Control-Plane Quorum &amp; Lifecycle Safety</h2>
 <ul>
 <li><strong>Zero-Downtime Maintenance:</strong> Rolling kernel and Kubernetes version upgrades execute strictly one node at a time against the 3-node stacked <code>etcd</code> quorum, with host package pinning (<code>apt-mark hold</code>) preventing accidental version skew.</li>
-<li><strong>Safe Node Replacement Rule:</strong> Replacing a hardware node always scales out (<code>3 → 4</code> quorum) and validates etcd synchronization <em>before</em> draining workloads and cleanly pruning the retired peer from Raft membership—avoiding fragile 2-node states where any single hiccup breaks consensus.</li>
+<li><strong>Safe Node Replacement Rule:</strong> Replacing a hardware node always scales out (<code>3 → 4</code> quorum) and validates etcd synchronization <em>before</em> draining workloads and safely pruning the retired peer from Raft membership—avoiding fragile 2-node states where any single hiccup breaks consensus.</li>
 <li><strong>Automated <code>etcd</code> Compaction &amp; Defragmentation:</strong> A scheduled <code>etcd-defrag</code> job (<code>Wave 2</code>) keeps <code>bbolt</code> database fragmentation minimal for fast peer snapshots and predictable API latency.</li>
 </ul>
 <hr />
@@ -1297,7 +1297,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 00:42:30 UTC">December 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 01:37:05 UTC">December 6, 2026</span>
   </span>
 
     

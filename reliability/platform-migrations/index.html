@@ -1244,7 +1244,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 </div>
 <ul>
 <li><strong>Engineering Solution:</strong> Took coordinated Vault Raft snapshots and Longhorn remote NFS backups, purged legacy CNI state, and bootstrapped an upstream <strong><code>kubeadm</code> HA</strong> cluster backed by a 3-node stacked <code>etcd</code> quorum, <strong><code>kube-vip</code></strong> L2 failover, and <strong>Cilium</strong> in pure <code>kube-proxy</code>-replacement eBPF mode.</li>
-<li><strong>Outcome:</strong> Deterministic upstream Kubernetes conformance, <code>O(1)</code> eBPF kernel service routing replacing <code>iptables</code> <code>kube-proxy</code> chains, native bare-metal L2 LoadBalancer VIPs with Hubble flow visibility, kernel-enforced Default-Deny <code>NetworkPolicies</code>, and seamless ArgoCD GitOps replay.</li>
+<li><strong>Outcome:</strong> Deterministic upstream Kubernetes conformance, <code>O(1)</code> eBPF kernel service routing replacing <code>iptables</code> <code>kube-proxy</code> chains, native bare-metal L2 LoadBalancer VIPs with Hubble flow visibility, kernel-enforced Default-Deny <code>NetworkPolicies</code>, and automated ArgoCD GitOps replay.</li>
 </ul>
 <hr />
 <h2 id="2-standalone-docker-elk-eck-operator-autoops-cloud-connect">2. Standalone Docker ELK → ECK Operator &amp; AutoOps Cloud Connect</h2>
@@ -1289,7 +1289,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     
 </div>
 <ul>
-<li><strong>Engineering Solution:</strong> Executed a <strong>config-only snapshot</strong> capturing dashboards, saved searches, and Fleet policies while leaving redundant historical logs behind; migrated to <strong>ECK Operator (<code>v3.5.0</code>)</strong> CRDs backed by Vault-synced secrets via External Secrets Operator, enforced <code>number_of_replicas: 0</code> cleanly through <code>@custom</code> templates, and deployed <strong>Elastic AutoOps Cloud Connect</strong> via remote Kustomize with a pipeline-client liveness probe.</li>
+<li><strong>Engineering Solution:</strong> Executed a <strong>config-only snapshot</strong> capturing dashboards, saved searches, and Fleet policies while leaving redundant historical logs behind; migrated to <strong>ECK Operator (<code>v3.5.0</code>)</strong> CRDs backed by Vault-synced secrets via External Secrets Operator, enforced <code>number_of_replicas: 0</code> through <code>@custom</code> templates, and deployed <strong>Elastic AutoOps Cloud Connect</strong> via remote Kustomize with a pipeline-client liveness probe.</li>
 <li><strong>Outcome:</strong> Full GitOps-driven observability, zero manual certificate management, stable <strong><code>GREEN</code></strong> single-node ILM pruning, and proactive cloud cluster diagnostics.</li>
 </ul>
 <hr />
@@ -1350,7 +1350,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 00:42:30 UTC">December 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 01:37:05 UTC">December 6, 2026</span>
   </span>
 
     

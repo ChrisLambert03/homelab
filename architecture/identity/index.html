@@ -1302,7 +1302,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 <tr>
 <td style="text-align: left;"><strong>Directory Topology</strong></td>
 <td style="text-align: left;">Separate <code>ad.lambertlab.us</code> forest with <code>lambertlab.us</code> UPN suffix</td>
-<td style="text-align: left;">Isolates internal AD DNS zones from public apex records while enabling seamless <code>user@lambertlab.us</code> cloud/on-prem sign-ins.</td>
+<td style="text-align: left;">Isolates internal AD DNS zones from public apex records while enabling consistent <code>user@lambertlab.us</code> cloud/on-prem sign-ins.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Sync Engine Architecture</strong></td>
@@ -1330,7 +1330,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 <h2 id="dual-identity-resilience-break-glass-pattern">🛡️ Dual-Identity Resilience (Break-Glass Pattern)</h2>
 <p>To eliminate single points of administrative failure across hybrid cloud and on-premises infrastructure:
 1. <strong>Cloud Break-Glass Administrator:</strong> A dedicated, MFA-enforced cloud-only Global Administrator in Microsoft Entra ID preserves full cloud tenant recovery even if the on-premises hypervisor or domain controller is offline.
-2. <strong>Unified Hybrid Operator Identity:</strong> Daily engineering workflows synchronize seamlessly from AD DS to Entra ID, providing one auditable identity across Windows administration, OpenID Connect SSO applications, and the Kubernetes control plane.</p>
+2. <strong>Unified Hybrid Operator Identity:</strong> Daily engineering workflows synchronize automatically from AD DS to Entra ID, providing one auditable identity across Windows administration, OpenID Connect SSO applications, and the Kubernetes control plane.</p>
 <hr />
 <h2 id="native-kubernetes-api-entra-id-rbac">🔐 Native Kubernetes API Entra ID RBAC</h2>
 <p>Rather than distributing long-lived, static <code>kubeconfig</code> client certificates, Kubernetes control-plane authorization binds directly to <strong>Microsoft Entra ID security groups</strong> via OIDC claims:</p>
@@ -1428,7 +1428,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 00:07:12 UTC">December 5, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 01:37:05 UTC">December 6, 2026</span>
   </span>
 
     
