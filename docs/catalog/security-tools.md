@@ -12,6 +12,7 @@ This section documents secrets orchestration, centralized Security Information a
 | **External Secrets Operator** | `external-secrets` (`v2.15.0`) | `Wave 5 / 6` | In-Cluster API (`vault-backend`) | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **OAuth2-Proxy** | `security` | `Wave 6` | `https://auth.lambertlab.us` | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **Aqua Trivy Operator** | `trivy-system` (`0.38.1`) | `Wave 6` | Headlamp (`headlamp_trivy`) | <span class="pill pill-ephemeral">Ephemeral (24h TTL)</span> |
+| **FleetDM (`osquery` / MDM)** | `fleetdm` (`v4.96.0`) | `Wave 7` | `https://fleetdm.lambertlab.us` | <span class="pill pill-iscsi">NAS iSCSI 10 GiB (MySQL)</span> + <span class="pill pill-ephemeral">Ephemeral (Valkey)</span> |
 | **Elastic Stack & Agent** | `observability` / `kube-system` | `Wave 5–9` | `https://kibana.lambertlab.us` | <span class="pill pill-nvme">Local NVMe (`workstation`)</span> |
 | **Homarr Dashboard** | `observability` | `Wave 8` | `https://homarr.lambertlab.us` | <span class="pill pill-longhorn">Longhorn 2 GiB</span> |
 | **Ntfy Notifications** | `observability` | `Wave 8` | `https://ntfy.lambertlab.us` | <span class="pill pill-longhorn">Longhorn Retain</span> |
@@ -68,6 +69,19 @@ In-cluster continuous vulnerability, configuration audit, exposed secret, and RB
 ??? note "Scanner & Headlamp Integration"
     * Configured with `operator.builtInTrivyServer: true`, `trivy.ignoreUnfixed: true`, `operator.scanJobsConcurrentLimit: 2`, and `operator.scannerReportTTL: "24h"` to cache `trivy-db` in-cluster and re-scan running workloads every 24 hours.
     * Visualized in Headlamp (`https://headlamp.lambertlab.us`) via the `headlamp_trivy` (`0.3.2`) plugin.
+
+---
+
+### 3b. FleetDM (`osquery` Visibility & Cross-Platform MDM)
+**Namespace:** `fleetdm` (`AppProject: security`) · **Version:** Helm `v7.0.34` (App `v4.96.0`) · **Wave:** `Wave 7` · **Endpoint:** `https://fleetdm.lambertlab.us` · <span class="pill pill-iscsi">NAS iSCSI 10 GiB (MySQL)</span>
+
+Cross-platform endpoint visibility, CVE inventory, compliance policy auditing, and global MDM server.
+
+??? note "Storage, Cache, Secrets & Ingress"
+    * **MySQL 8 Backend:** Dedicated `fleet-mysql` StatefulSet (`mysql:8.0`) backed by a static 10 GiB iSCSI LUN (`iqn.2026-12.us.lambertlab:fleetdm-mysql`) on the NAS (`10.0.0.60:3260`).
+    * **Cache:** Bundled Valkey (`redis.enabled: true`) running ephemerally via `emptyDir`.
+    * **Secrets:** Database credentials (`fleetdm_mysql_password`, `fleetdm_mysql_root_password`) synced from HashiCorp Vault (`secret/data/homelab`) via `ExternalSecret` (`fleet-mysql`).
+    * **Ingress & Security:** Exposed internally via Traefik Ingress (`default-https-redirect`, `default-admin-only-access`) with TLS terminated at the ingress and `readOnlyRootFilesystem: true` enforced on the Fleet server pod.
 
 ---
 
