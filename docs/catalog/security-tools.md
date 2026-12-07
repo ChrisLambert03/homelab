@@ -15,7 +15,7 @@ This section documents secrets orchestration, centralized Security Information a
 | **FleetDM (`osquery` / MDM)** | `fleetdm` (`v4.96.0`) | `Wave 6 / 7` | `https://fleetdm.lambertlab.us` | <span class="pill pill-iscsi">NAS iSCSI 10 GiB (MySQL)</span> + <span class="pill pill-ephemeral">Ephemeral (Valkey)</span> |
 | **Elastic Stack & Agent** | `observability` / `kube-system` | `Wave 5–9` | `https://kibana.lambertlab.us` | <span class="pill pill-nvme">Local NVMe (`workstation`)</span> |
 | **Homarr Dashboard** | `observability` | `Wave 8` | `https://homarr.lambertlab.us` | <span class="pill pill-longhorn">Longhorn 2 GiB</span> |
-| **Ntfy Notifications** | `observability` | `Wave 8` | `https://ntfy.lambertlab.us` | <span class="pill pill-longhorn">Longhorn Retain</span> |
+| **Ntfy Notifications** | `observability` | `Wave 8` | `https://ntfy.lambertlab.us` | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **Beszel Hub & Agents** | `lenovo` / Nodes (Docker) | Standalone | `https://beszel.lambertlab.us` | <span class="pill pill-nvme">Local Docker Volume</span> |
 | **Zero-Trust Network Policies** | Cluster-wide | `Wave 1` | Cilium eBPF Ingress ACLs | <span class="pill pill-ephemeral">Ephemeral</span> |
 
@@ -116,13 +116,13 @@ Customizable homelab landing portal and application launcher.
 ---
 
 ### 6. Ntfy Push Notification Service
-**Namespace:** `observability` (`AppProject: observability`) · **Wave:** `Wave 8` · **Endpoint:** `https://ntfy.lambertlab.us` · <span class="pill pill-longhorn">Longhorn Retain</span>
+**Namespace:** `observability` (`AppProject: observability`) · **Wave:** `Wave 8` · **Endpoint:** `https://ntfy.lambertlab.us` · <span class="pill pill-ephemeral">Ephemeral</span>
 
 Lightweight, HTTP-based publish-subscribe push notification service.
 
 ??? note "Storage & GitOps Configuration"
-    * Persistent volume backed by Longhorn with `longhorn-retain` policy.
-    * Configured with `ignoreDifferences` on StatefulSet `volumeClaimTemplates` to prevent ArgoCD GitOps drift.
+    * Ephemeral `emptyDir` cache (`/var/cache/ntfy/cache.db`) with `ntfy`'s default `12h` message retention.
+    * Deployed as a single-replica `Deployment` (`Recreate` strategy) with no Longhorn PVC overhead.
     * Dispatches real-time alerts from backup scripts, CI/CD pipelines, and health monitors directly to mobile devices.
 
 ---

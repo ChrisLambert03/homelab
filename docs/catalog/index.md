@@ -89,7 +89,7 @@ Workloads are logically grouped into four functional categories:
 | **Prowlarr** | Media | `media` | ArgoCD Manifest (Wave 8) | `prowlarr.lambertlab.us` | <span class="pill pill-iscsi">iSCSI LUN (2 GB)</span> |
 | **Palworld Dedicated** | Gaming | `gaming` | ArgoCD Manifest (Wave 8) | `10.0.0.205:8211` (`opti74`) | <span class="pill pill-longhorn">Longhorn 1-Replica (25Gi)</span> |
 | **Homarr Dashboard** | Observability | `observability` | ArgoCD Manifest (Wave 8) | `homarr.lambertlab.us` | <span class="pill pill-longhorn">Longhorn 2 GiB</span> |
-| **Ntfy Notifications** | Observability | `observability` | ArgoCD Manifest (Wave 8) | `ntfy.lambertlab.us` | <span class="pill pill-longhorn">Longhorn 1 GiB</span> |
+| **Ntfy Notifications** | Observability | `observability` | ArgoCD Manifest (Wave 8) | `ntfy.lambertlab.us` | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **Elastic Agent (Cluster DaemonSet)** | SIEM / Logging | `kube-system` | ArgoCD Helm (Wave 9) | In-Cluster Host DaemonSet | <span class="pill pill-ephemeral">Ephemeral DaemonSet</span> |
 | **Elastic Agent Syslog VIP** | SIEM / Logging | `observability` | ArgoCD Manifest (Wave 9) | `10.0.0.210:5514` (UDP/TCP) | <span class="pill pill-ephemeral">Cilium LB (`lan-pool`)</span> |
 | **Elastic Agent (Windows AD)** | SIEM / Identity | `vms` (`dc01`, `win11`, `pbirs01`) | Native Windows Service (GPO) | `fleet.lambertlab.us` / LDAPS `:636` | <span class="pill pill-ephemeral">Windows Host Service</span> |

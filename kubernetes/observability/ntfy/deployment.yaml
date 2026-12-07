@@ -1,14 +1,15 @@
 ---
 apiVersion: apps/v1
-kind: StatefulSet
+kind: Deployment
 metadata:
   name: ntfy
   labels:
     app: ntfy
 spec:
-  serviceName: ntfy
   replicas: 1
   revisionHistoryLimit: 3
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: ntfy
@@ -50,12 +51,6 @@ spec:
           volumeMounts:
             - name: cache
               mountPath: "/var/cache/ntfy"
-  volumeClaimTemplates:
-    - metadata:
-        name: cache
-      spec:
-        accessModes: ["ReadWriteOnce"]
-        storageClassName: longhorn-retain
-        resources:
-          requests:
-            storage: 1Gi
+      volumes:
+        - name: cache
+          emptyDir: {}
