@@ -76,3 +76,6 @@ spec:
             limits:
               cpu: "2"
               memory: 4Gi
+      volumes:
+        - name: logstash-data
+          emptyDir: {}
