@@ -22,6 +22,8 @@ spec:
         disabled: true
   podTemplate:
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: workstation
       containers:
         - name: kibana
           resources:
