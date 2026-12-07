@@ -23,7 +23,7 @@ spec:
         - key: "node.kubernetes.io/not-ready"
           operator: "Exists"
           effect: "NoExecute"
-      terminationGracePeriodSeconds: 300
+      terminationGracePeriodSeconds: 600
       domain:
         machine:
           type: q35

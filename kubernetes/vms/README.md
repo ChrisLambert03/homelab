@@ -174,7 +174,7 @@ devices:
 * **`blockMultiQueue: true`**: Allocates dedicated I/O submission and completion queues for each assigned vCPU, allowing parallel disk transactions without queuing bottlenecks.
 * **`inputs (type: tablet, bus: usb)`**: Implements absolute coordinate pointer tracking. Standard emulated USB mice pass relative coordinates, causing cursor escaping, desynchronization, and lag over VNC or remote management consoles. The tablet device ensures pixel-perfect coordinate mapping.
 * **`rng: {}`**: Exposes a VirtIO Hardware Random Number Generator to the guest OS. This passes host kernel entropy directly into the Windows cryptographic subsystem (`KSecDD`), preventing entropy exhaustion during TLS key generation and domain joins.
-* **`terminationGracePeriodSeconds: 300`**: Extends the pod shutdown window from the standard 60 seconds to 5 minutes. This ensures that when Windows installs OS updates during reboot or shutdown, Kubernetes will not issue an abrupt `SIGKILL`, preventing NTFS filesystem and update store corruption.
+* **`terminationGracePeriodSeconds: 600`** *(Windows)* / **`180`** *(OPNsense)*: Extends the pod shutdown window from the standard 30–60 seconds to 10 minutes for Windows VMs and 3 minutes for OPNsense. This ensures that when Windows installs OS updates or flushes AD/DB state during reboot or shutdown, Kubernetes will not issue an abrupt `SIGKILL`, preventing NTFS filesystem and update store corruption.
 
 ---
 
