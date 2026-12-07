@@ -77,7 +77,7 @@
 <meta property="twitter:description" content="Hybrid Cloud, KubeVirt, and GitOps Infrastructure Documentation" />
 <meta property="twitter:image" content="https://docs.lambertlab.us/assets/images/social/catalog/security-tools.png" />
 <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1493,7 +1493,7 @@
 <td style="text-align: left;"><code>observability</code></td>
 <td style="text-align: left;"><code>Wave 8</code></td>
 <td style="text-align: left;"><code>https://ntfy.lambertlab.us</code></td>
-<td style="text-align: left;"><span class="pill pill-longhorn">Longhorn Retain</span></td>
+<td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Beszel Hub &amp; Agents</strong></td>
@@ -1606,13 +1606,13 @@
 </details>
 <hr />
 <h3 id="6-ntfy-push-notification-service">6. Ntfy Push Notification Service</h3>
-<p><strong>Namespace:</strong> <code>observability</code> (<code>AppProject: observability</code>) · <strong>Wave:</strong> <code>Wave 8</code> · <strong>Endpoint:</strong> <code>https://ntfy.lambertlab.us</code> · <span class="pill pill-longhorn">Longhorn Retain</span></p>
+<p><strong>Namespace:</strong> <code>observability</code> (<code>AppProject: observability</code>) · <strong>Wave:</strong> <code>Wave 8</code> · <strong>Endpoint:</strong> <code>https://ntfy.lambertlab.us</code> · <span class="pill pill-ephemeral">Ephemeral</span></p>
 <p>Lightweight, HTTP-based publish-subscribe push notification service.</p>
 <details class="note">
 <summary>Storage &amp; GitOps Configuration</summary>
 <ul>
-<li>Persistent volume backed by Longhorn with <code>longhorn-retain</code> policy.</li>
-<li>Configured with <code>ignoreDifferences</code> on StatefulSet <code>volumeClaimTemplates</code> to prevent ArgoCD GitOps drift.</li>
+<li>Ephemeral <code>emptyDir</code> cache (<code>/var/cache/ntfy/cache.db</code>) with <code>ntfy</code>'s default <code>12h</code> message retention.</li>
+<li>Deployed as a single-replica <code>Deployment</code> (<code>Recreate</code> strategy) with no Longhorn PVC overhead.</li>
 <li>Dispatches real-time alerts from backup scripts, CI/CD pipelines, and health monitors directly to mobile devices.</li>
 </ul>
 </details>
@@ -1706,7 +1706,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 23:49:17 UTC">December 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 05:58:30 UTC">December 7, 2026</span>
   </span>
 
     
