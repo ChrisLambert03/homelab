@@ -38,6 +38,10 @@ agent:
           hostPath:
             path: /var/lib/dpkg
             type: Directory
+        - name: docker-sock
+          hostPath:
+            path: /var/run/docker.sock
+            type: Socket
       extraVolumeMounts:
         - name: etc-mid
           mountPath: /etc/machine-id
@@ -50,6 +54,9 @@ agent:
           readOnly: true
         - name: dpkg-db
           mountPath: /var/lib/dpkg
+          readOnly: true
+        - name: docker-sock
+          mountPath: /var/run/docker.sock
           readOnly: true
 
 system:
