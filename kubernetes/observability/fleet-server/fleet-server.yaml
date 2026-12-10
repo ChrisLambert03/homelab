@@ -79,6 +79,11 @@ spec:
           runAsUser: 0
         containers:
           - name: agent
+            env:
+              # ECK adds its Elasticsearch CA to the system trust store at startup.
+              # Use that store for both the internal service and the Traefik endpoint.
+              - name: FLEET_SERVER_ELASTICSEARCH_CA
+                value: ""
             volumeMounts:
               - name: etc-mid
                 mountPath: /etc/machine-id

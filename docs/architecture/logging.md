@@ -153,6 +153,8 @@ sequenceDiagram
 
 ---
 
+Fleet Server keeps its ECK Elasticsearch association for internal bootstrap. Its container uses the system CA bundle, which ECK augments with the internal Elasticsearch CA at startup. This lets Fleet Server also verify the public certificate presented by the Elasticsearch ingress.
+
 ## 🏛️ Fleet Governance & Cloud Operations
 
 | Fleet Policy | Scope | Primary Telemetry Integrations |
