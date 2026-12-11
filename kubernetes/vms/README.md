@@ -308,7 +308,7 @@ qemu-img convert -p -f qcow2 -O raw \
 > 1. **Bypasses Ingress Timeouts**: Completely avoids Traefik HTTP connection timeouts on massive multi-gigabyte transfers.
 > 2. **Eliminates Longhorn Scratch Overhead**: CDI requires a matching ephemeral scratch volume (64+ GiB) to stage QCOW2 conversions; `qemu-img` streams and converts on the fly with zero intermediate disk allocation.
 > 3. **Guaranteed Sector-0 Overwrite**: Writes raw sectors directly over any prior partition tables, EFI bootloaders, and NTFS structures, ensuring a completely clean OS state without needing manual zero-wipes.
-> 4. **Storage Lock Pre-requisite**: Always ensure the target VM is stopped (`virtctl stop <vm>`) and any lingering upload pods are cleared before flashing to avoid SCSI reservation conflicts.
+> 4. **Storage Lock Prerequisite**: Direct iSCSI writes require a stopped target VM (`virtctl stop <vm>`) and no lingering upload pods to avoid SCSI reservation conflicts.
 
 ---
 

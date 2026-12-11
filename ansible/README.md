@@ -9,13 +9,13 @@ This directory contains the Ansible playbooks, roles, and inventory configuratio
 
 ## 🔒 Vault & Secrets Integration
 
-Ansible playbooks interact with sensitive data (certificates, API tokens). Ensure your local environment is authenticated or that you provide the necessary vault decryption passwords when running playbooks. 
+Playbooks that access certificates or API tokens require an authenticated local environment or the applicable Vault decryption passwords.
 
-*If using `ansible-vault`, ensure your `.vault_pass` file is securely located and referenced in your environment.*
+When `ansible-vault` is used, the environment references a `.vault_pass` file stored in a secure location.
 
 ## 🚀 Playbooks & Bootstrapping Order
 
-When provisioning a bare-metal node from scratch, playbooks should generally be executed in the following order to resolve dependencies:
+Bare-metal provisioning generally follows the order below to satisfy playbook dependencies.
 
 ### 1. Base Node Configuration
 - **`tools.yml`**: Installs essential system utilities (curl, vim, htop, etc.).
@@ -37,13 +37,14 @@ When provisioning a bare-metal node from scratch, playbooks should generally be 
 ## 🛠️ Execution Conventions
 
 ### Prerequisites
-Before running playbooks, ensure all required Ansible Galaxy collections are installed:
+The playbooks require the Ansible Galaxy collections listed in `requirements.yml`.
+
 ```bash
 ansible-galaxy collection install -r requirements.yml
 ```
 
 ### Running Playbooks
-To run a playbook locally, ensure you are in the `ansible/` directory:
+The playbook examples run from the `ansible/` directory.
 
 ```bash
 # Run updates across the entire inventory
@@ -54,7 +55,8 @@ ansible-playbook -i homelab-nodes configure-docker.yml --limit workstation
 ```
 
 ### Linting
-Before committing changes, ensure your YAML syntax and Ansible structures pass linting:
+The pre-commit check validates YAML syntax and Ansible structure.
+
 ```bash
 ansible-lint .
 ```
