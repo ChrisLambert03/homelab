@@ -19,6 +19,10 @@ spec:
       values: |
         cdi:
           nriPluginEnabled: true
+        dcgmExporter:
+          env:
+            - name: DCGM_EXPORTER_KUBERNETES
+              value: "false"
   destination:
     server: https://kubernetes.default.svc
     namespace: gpu-operator

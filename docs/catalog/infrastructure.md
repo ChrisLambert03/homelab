@@ -139,6 +139,7 @@ Automates management of NVIDIA software components on GPU worker nodes (`worksta
 ??? note "GPU Provisioning Details"
     * Probes and provisions NVIDIA drivers, Container Toolkit, and Kubernetes device plugins for the host **RTX A4500 (20 GB VRAM)**.
     * Exposes `nvidia.com/gpu` schedulable resources for hardware-accelerated transcoding (Jellyfin, Tdarr).
+    * Configures the existing DCGM exporter to report device-level GPU metrics with Kubernetes pod mapping disabled. This covers both Kubernetes and host workloads on the GPU. Elastic Agent scrapes the same exporter endpoint.
 
 ---
 
