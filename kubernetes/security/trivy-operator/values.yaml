@@ -1,13 +1,22 @@
 ---
 operator:
+  # -- Use the chart's in-cluster Trivy server for client/server scanning.
   builtInTrivyServer: true
+  # -- Limit Trivy Operator to one scan job at a time to cap concurrent scan load.
   scanJobsConcurrentLimit: 1
+  # -- Set scanner reports to expire after 24 hours.
   scannerReportTTL: "24h"
+  # -- Scan workload container images for known vulnerabilities.
   vulnerabilityScannerEnabled: true
+  # -- Audit Kubernetes resource configurations for misconfigurations.
   configAuditScannerEnabled: true
+  # -- Scan workload container images for exposed secrets.
   exposedSecretScannerEnabled: true
+  # -- Check Kubernetes RBAC roles and bindings for risky permissions.
   rbacAssessmentScannerEnabled: true
 
 trivy:
+  # -- Exclude vulnerabilities that have no available fix from scan results.
   ignoreUnfixed: true
+  # -- Use ephemeral storage for the Trivy server instead of a persistent volume.
   storageClassEnabled: false
