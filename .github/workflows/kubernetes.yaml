@@ -38,7 +38,7 @@ jobs:
       - name: Kubeconform Schema Validation
         run: |
           kubeconform -summary \
-            -ignore-filename-pattern '(values\.yaml|-patch\.yaml|-crd\.yaml)$' \
+            -ignore-filename-pattern '(values\.yaml|-patch\.yaml|-crd\.yaml|(^|/)Chart\.yaml)$' \
             -schema-location default \
             -schema-location 'schemas/{{ .ResourceKind }}_{{ .ResourceAPIVersion }}.json' \
             -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{ .Group }}/{{ .ResourceKind }}_{{ .ResourceAPIVersion }}.json' \
