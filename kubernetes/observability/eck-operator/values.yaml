@@ -1,0 +1,18 @@
+---
+# -- Install the ECK custom resource definitions for Elastic Stack workloads.
+installCRDs: true
+
+# -- Run one ECK operator replica to reconcile Elastic Stack resources.
+replicaCount: 1
+
+resources:
+  requests:
+    # -- Request 100 millicores for the ECK operator.
+    cpu: 100m
+    # -- Request 150 MiB of memory for the ECK operator.
+    memory: 150Mi
+  limits:
+    # -- Cap the ECK operator at one CPU.
+    cpu: 1000m
+    # -- Cap the ECK operator at 1 GiB of memory.
+    memory: 1Gi
