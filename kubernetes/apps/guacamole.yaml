@@ -17,7 +17,7 @@ spec:
       ref: homelab
       path: kubernetes/infrastructure/guacamole
       directory:
-        exclude: 'values.yaml'
+        exclude: '{values.yaml,Chart.yaml}'
 
     # 2. Upstream HelmForge Guacamole Chart
     - repoURL: https://repo.helmforge.dev
