@@ -35,6 +35,7 @@ graph TD
 | **`opnsense`** | FreeBSD 14 / OPNsense | 4 vCPU / 4 GiB | 40 GB SAN iSCSI | Virtual Edge Firewall, Unbound Recursive DNS & VLAN Gateway |
 | **`win11`** | Windows 11 Enterprise | 4 vCPU / 8 GiB | 64 GB SAN iSCSI | Zero-Touch Domain-Joined Workstation (BitLocker, LAPS, Elastic Defend) |
 | **`pbirs01`** | Windows Server 2025 | 4 vCPU / 8 GiB | 80 GB SAN iSCSI | Power BI Report Server (`ad.lambertlab.us`) paired with Multus-attached `sql01` (`StatefulSet`) |
+| **`uems01`** | Windows Server 2025 | 4 vCPU / 8 GiB | 80 GiB SAN iSCSI | Dedicated VM for the on-premises ManageEngine Endpoint Central and MDM pilot |
 
 ---
 

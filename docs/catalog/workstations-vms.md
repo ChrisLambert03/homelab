@@ -98,4 +98,18 @@ Domain-joined on-premises reporting portal (`OU=Servers`) hosting interactive Po
 ??? note "Hardware, Storage & Golden Image"
     * **Hardware Profile:** 4 vCPU, 8 GiB RAM, host-passthrough CPU topology (`timezone: America/New_York`).
     * **Storage Backend:** Dedicated 80 GB iSCSI block LUN (`iqn.2026-11.us.lambertlab:pbirs01-boot`) on TerraMaster SAN; unattended `sysprep-disk` (`win2025-unattend-secret`) and `nas-isos-virtio-pvc`.
-    * Baseline generalized image captured to `/Volume4/isos-store/win2025-golden.qcow2`.
+    * Baseline generalized image available at `/Volume4/images/win2025-golden.qcow2`.
+
+---
+
+### 7. ManageEngine Endpoint Central VM (`uems01`)
+
+**Namespace:** `vms` (`VirtualMachine`) · **OS:** Windows Server 2025 · **Wave:** `Wave 8` · **Static IP:** `10.10.0.16` · <span class="pill pill-iscsi">iSCSI LUN (80 GiB)</span>
+
+Dedicated VM for the standard on-premises Endpoint Central installation with bundled PostgreSQL. The planned console is `https://uems01.ad.lambertlab.us:8383` once Windows specialization, AD DNS registration, and Endpoint Central setup are complete.
+
+??? note "Hardware, Storage & First Boot"
+    * **Hardware Profile:** 4 vCPU, 8 GiB RAM, and host-passthrough CPU on `workstation` (`America/New_York`).
+    * **Network:** KubeVirt `managedTap` on `ovn-ad-vpc`, with MAC `52:54:00:12:34:58`, default gateway `10.10.0.1`, and AD DNS `10.10.0.10`.
+    * **Storage Backend:** Dedicated TerraMaster target `iqn.2026-11.us.lambertlab:uems01-boot`, LUN `0`, with a retained PV. The boot disk uses the Windows Server 2025 golden image at `/Volume4/images/win2025-golden.qcow2`.
+    * **First Boot:** Uses `win2025-unattend-secret` for Windows specialization and domain join, plus `nas-isos-virtio-pvc` for drivers. Rename the guest to `UEMS01` after specialization and verify the server OU and DNS record before configuring the console.

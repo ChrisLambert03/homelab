@@ -1,0 +1,109 @@
+---
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: uems01
+  namespace: vms
+  labels:
+    app: uems
+spec:
+  runStrategy: RerunOnFailure
+  template:
+    metadata:
+      labels:
+        kubevirt.io/vm: uems01
+        app: uems
+      annotations:
+        ovn-ad-vpc.vms.ovn.kubernetes.io/ip_address: 10.10.0.16
+        ovn-ad-vpc.vms.ovn.kubernetes.io/mac_address: 52:54:00:12:34:58
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: workstation
+      tolerations:
+        - key: "node.kubernetes.io/unreachable"
+          operator: "Exists"
+          effect: "NoExecute"
+        - key: "node.kubernetes.io/not-ready"
+          operator: "Exists"
+          effect: "NoExecute"
+      terminationGracePeriodSeconds: 600
+      domain:
+        machine:
+          type: q35
+        cpu:
+          sockets: 1
+          cores: 4
+          threads: 1
+          model: host-passthrough
+        resources:
+          requests:
+            cpu: "4"
+            memory: 8Gi
+          limits:
+            cpu: "4"
+            memory: 8Gi
+        features:
+          acpi: {}
+          apic: {}
+          hyperv:
+            relaxed: {}
+            vapic: {}
+            spinlocks:
+              spinlocks: 8191
+            synic: {}
+            synictimer:
+              direct: {}
+            reset: {}
+            runtime: {}
+            tlbflush: {}
+            ipi: {}
+            vpindex: {}
+            frequencies: {}
+        clock:
+          timezone: "America/New_York"
+          timer:
+            hpet:
+              present: false
+            pit:
+              tickPolicy: delay
+            rtc:
+              tickPolicy: catchup
+            hyperv: {}
+        devices:
+          blockMultiQueue: true
+          inputs:
+            - type: tablet
+              bus: virtio
+              name: tablet
+          disks:
+            - name: boot-disk
+              disk:
+                bus: virtio
+              bootOrder: 1
+            - name: sysprep-disk
+              cdrom:
+                bus: sata
+            - name: virtio-drivers
+              cdrom:
+                bus: sata
+          interfaces:
+            - name: lab-lan
+              macAddress: 52:54:00:12:34:58
+              binding:
+                name: managedtap
+          rng: {}
+      networks:
+        - name: lab-lan
+          multus:
+            networkName: ovn-ad-vpc
+      volumes:
+        - name: boot-disk
+          persistentVolumeClaim:
+            claimName: uems01-boot-pvc
+        - name: sysprep-disk
+          sysprep:
+            secret:
+              name: win2025-unattend-secret
+        - name: virtio-drivers
+          persistentVolumeClaim:
+            claimName: nas-isos-virtio-pvc
