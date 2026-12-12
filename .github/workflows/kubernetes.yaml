@@ -35,6 +35,20 @@ jobs:
       - name: YAML Lint
         run: yamllint kubernetes/ .github/workflows/
 
+      - name: Check Helm override READMEs
+        run: |
+          /usr/bin/helm-docs --chart-search-root kubernetes \
+            --template-files ./helm-overrides.gotmpl --dry-run >/dev/null
+          /usr/bin/helm-docs --chart-search-root kubernetes \
+            --template-files ./helm-overrides.gotmpl
+
+          readme_status=$(git status --porcelain --untracked-files=all -- 'kubernetes/**/README.md')
+          if [ -n "$readme_status" ]; then
+            echo "Regenerate the Helm override READMEs and commit them with the chart changes."
+            printf '%s\n' "$readme_status"
+            exit 1
+          fi
+
       - name: Kubeconform Schema Validation
         run: |
           kubeconform -summary \
