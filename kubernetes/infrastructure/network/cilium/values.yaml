@@ -1,34 +1,49 @@
 ---
 # Cilium Helm Values (eBPF Kube-Proxy Replacement & Multus Chaining)
 cni:
+  # -- Leave non-Cilium CNI configuration files in place so Multus can delegate primary networking to Cilium.
   exclusive: false
 
 hubble:
   relay:
+    # -- Aggregate network flows from Hubble agents across the cluster.
     enabled: true
   ui:
+    # -- Deploy the Hubble web UI for flow inspection and the service map.
     enabled: true
     ingress:
+      # -- Create an Ingress for the Hubble web UI.
       enabled: true
+      # -- Have Traefik serve the Hubble Ingress.
       className: "traefik"
       annotations:
+        # -- Attach the Hubble route to Traefik's HTTP and HTTPS entrypoints.
         traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+        # -- Apply the shared HTTPS redirect and admin access middlewares.
         traefik.ingress.kubernetes.io/router.middlewares: default-https-redirect@kubernetescrd,default-admin-only-access@kubernetescrd
+      # -- Serve the Hubble web UI at the configured hostname.
       hosts:
         - hubble.lambertlab.us
   tls:
     auto:
+      # -- Generate and renew Hubble certificates with the chart's certgen CronJob.
       method: cronJob
 
 ipam:
+  # -- Allocate pod IPs from the per-node PodCIDRs assigned by Kubernetes.
   mode: kubernetes
 
+# -- Bootstrap Cilium against the control-plane virtual IP before service routing is available.
 k8sServiceHost: "10.0.0.201"
+# -- Connect to the Kubernetes API over its secure port on the control-plane endpoint.
 k8sServicePort: 6443
+# -- Use Cilium's eBPF datapath for Kubernetes Service handling in place of kube-proxy.
 kubeProxyReplacement: true
 
 l2announcements:
+  # -- Announce eligible Service IPs on the local network according to Cilium L2 announcement policies.
   enabled: true
 
 k8s:
+  # -- Wait for Kubernetes to assign the node's IPv4 PodCIDR before Cilium initializes pod IP allocation.
   requireIPv4PodCIDR: true
