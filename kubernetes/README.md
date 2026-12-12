@@ -42,3 +42,15 @@ To maintain uniformity across domains, all applications generally follow this st
 *   `virtualmachine.yaml` (For KubeVirt resources)
 
 *Note: All manifests must pass `kubeconform` OpenAPI schema validation before being merged into the `main` branch. Custom Resource Definitions (CRDs) are validated against local schemas extracted directly from cluster CRDs and committed to `schemas/<kind>_<version>.json`.*
+
+## Helm override documentation
+
+Each chart directory has a generated `README.md` with the values we set. Edit the settings and their `# --` descriptions in `values.yaml`. The shared [Go template](helm-overrides.gotmpl) controls the table layout and labels the configured values **Our value**. The adjacent `Chart.yaml` lets `helm-docs` discover the directory and mirrors the version pinned in the Argo CD Application.
+
+From the repository root, preview the tables, then run the same command without `--dry-run` to write the READMEs.
+
+```bash
+helm-docs --chart-search-root kubernetes --template-files ./helm-overrides.gotmpl --dry-run
+```
+
+Commit the generated READMEs with the changes that produced them. Kubernetes CI regenerates them and fails if a README is missing or stale.
