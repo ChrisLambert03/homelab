@@ -11,7 +11,7 @@ metadata:
 spec:
   project: infrastructure
   sources:
-    # 1. Your Git Repo (defines $homelab alias and companion manifests, excludes values.yaml)
+    # 1. Local Git source for companion manifests and Helm overrides. The manifest scan excludes values.yaml.
     - repoURL: git@github.com:ChrisLambert03/homelab.git
       targetRevision: main
       ref: homelab
