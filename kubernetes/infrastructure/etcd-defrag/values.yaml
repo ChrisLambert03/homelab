@@ -2,43 +2,59 @@
 # values.yaml for christianhuth/etcd-defrag
 # Automated 12-hour sequential defragmentation of control-plane etcd members
 
-# Use host network to connect directly to 127.0.0.1:2379 and bypass pod CNI
+# -- Use the node network to reach the local etcd listener at 127.0.0.1:2379.
 hostNetwork: true
 
-# Run as root to allow reading the 0600-permission host certificates
 podSecurityContext:
+  # -- Run as UID 0 so etcdctl can read the root-owned certificate files.
   runAsUser: 0
+  # -- Run with root as the primary group.
   runAsGroup: 0
+  # -- Set root as the pod's supplemental filesystem group.
   fsGroup: 0
 
-# Schedule exclusively on control plane nodes
+# -- Schedule on nodes labeled as control-plane nodes.
 nodeSelector:
   node-role.kubernetes.io/control-plane: ""
 
+# -- Allow scheduling on control-plane nodes with the NoSchedule taint.
 tolerations:
   - key: node-role.kubernetes.io/control-plane
     operator: Exists
     effect: NoSchedule
 
 defrag:
+  # -- Create the defrag CronJob.
   enabled: true
   config:
-    # Discover all members (optiplex, opti74, opti76) and defrag them sequentially
+    # -- Discover all etcd members and defragment them sequentially.
     clusterWide: true
+    # -- Start member discovery from the local etcd listener.
     endpoints:
       - https://127.0.0.1:2379
+    # -- Require TLS for the etcd connection.
     insecureTransport: false
+    # -- Verify the etcd server certificate.
     insecureSkipTlsVerify: false
     pki:
       hostAccess:
+        # -- Mount the etcd certificate files from the control-plane host.
         enabled: true
+        # -- Host path to the CA certificate used to verify etcd.
         caFilePath: /etc/kubernetes/pki/etcd/ca.crt
+        # -- Host path to the certificate that etcdctl presents to etcd.
         certFilePath: /etc/kubernetes/pki/etcd/server.crt
+        # -- Host path to the private key that matches the presented certificate.
         keyFilePath: /etc/kubernetes/pki/etcd/server.key
+    # -- Use table output for etcdctl commands that support it.
     writeOut: table
   cronjob:
+    # -- Skip a scheduled run while the previous run is active.
     concurrencyPolicy: Forbid
-    # Run every 12 hours at 00:00 and 12:00 (prevents bbolt freelist from growing past ~70 MB between runs)
+    # -- Run at 00:00 and 12:00 in the CronJob controller's time zone.
+    # The 12-hour interval keeps the etcd database from growing too large between runs.
     schedule: "0 */12 * * *"
+    # -- Retain the three most recent successful Jobs.
     successfulJobsHistoryLimit: "3"
+    # -- Retain the most recent failed Job.
     failedJobsHistoryLimit: "1"
