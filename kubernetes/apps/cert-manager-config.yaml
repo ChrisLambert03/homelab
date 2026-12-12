@@ -15,7 +15,7 @@ spec:
     targetRevision: main
     path: kubernetes/config/cert-manager
     directory:
-      exclude: 'values.yaml'
+      exclude: '{values.yaml,Chart.yaml}'
   destination:
     server: https://kubernetes.default.svc
     namespace: cert-manager
