@@ -79,7 +79,7 @@
 <meta property="twitter:description" content="Hybrid Cloud, KubeVirt, and GitOps Infrastructure Documentation" />
 <meta property="twitter:image" content="https://docs.lambertlab.us/assets/images/social/catalog/workstations-vms.png" />
 <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1094,6 +1094,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#7-manageengine-endpoint-central-vm-uems01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. ManageEngine Endpoint Central VM (uems01)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1286,6 +1297,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#7-manageengine-endpoint-central-vm-uems01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. ManageEngine Endpoint Central VM (uems01)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1456,7 +1478,20 @@
 <ul>
 <li><strong>Hardware Profile:</strong> 4 vCPU, 8 GiB RAM, host-passthrough CPU topology (<code>timezone: America/New_York</code>).</li>
 <li><strong>Storage Backend:</strong> Dedicated 80 GB iSCSI block LUN (<code>iqn.2026-11.us.lambertlab:pbirs01-boot</code>) on TerraMaster SAN; unattended <code>sysprep-disk</code> (<code>win2025-unattend-secret</code>) and <code>nas-isos-virtio-pvc</code>.</li>
-<li>Baseline generalized image captured to <code>/Volume4/isos-store/win2025-golden.qcow2</code>.</li>
+<li>Baseline generalized image available at <code>/Volume4/images/win2025-golden.qcow2</code>.</li>
+</ul>
+</details>
+<hr />
+<h3 id="7-manageengine-endpoint-central-vm-uems01">7. ManageEngine Endpoint Central VM (<code>uems01</code>)</h3>
+<p><strong>Namespace:</strong> <code>vms</code> (<code>VirtualMachine</code>) · <strong>OS:</strong> Windows Server 2025 · <strong>Wave:</strong> <code>Wave 8</code> · <strong>Static IP:</strong> <code>10.10.0.16</code> · <span class="pill pill-iscsi">iSCSI LUN (80 GiB)</span></p>
+<p>Dedicated VM for the standard on-premises Endpoint Central installation with bundled PostgreSQL. The planned console is <code>https://uems01.ad.lambertlab.us:8383</code> once Windows specialization, AD DNS registration, and Endpoint Central setup are complete.</p>
+<details class="note">
+<summary>Hardware, Storage &amp; First Boot</summary>
+<ul>
+<li><strong>Hardware Profile:</strong> 4 vCPU, 8 GiB RAM, and host-passthrough CPU on <code>workstation</code> (<code>America/New_York</code>).</li>
+<li><strong>Network:</strong> KubeVirt <code>managedTap</code> on <code>ovn-ad-vpc</code>, with MAC <code>52:54:00:12:34:58</code>, default gateway <code>10.10.0.1</code>, and AD DNS <code>10.10.0.10</code>.</li>
+<li><strong>Storage Backend:</strong> Dedicated TerraMaster target <code>iqn.2026-11.us.lambertlab:uems01-boot</code>, LUN <code>0</code>, with a retained PV. The boot disk uses the Windows Server 2025 golden image at <code>/Volume4/images/win2025-golden.qcow2</code>.</li>
+<li><strong>First Boot:</strong> Uses <code>win2025-unattend-secret</code> for Windows specialization and domain join, plus <code>nas-isos-virtio-pvc</code> for drivers. Rename the guest to <code>UEMS01</code> after specialization and verify the server OU and DNS record before configuring the console.</li>
 </ul>
 </details>
 
@@ -1479,7 +1514,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 07:09:12 UTC">December 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 12, 2026 01:08:58 UTC">December 12, 2026</span>
   </span>
 
     
