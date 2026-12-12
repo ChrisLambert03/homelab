@@ -3,29 +3,40 @@
 # Overrides only — anything not listed falls back to chart defaults.
 
 dex:
+  # -- Disable Dex because Argo CD connects directly to Microsoft Entra over OIDC.
   enabled: false
 
 # High Availability (HA) Settings
 redis-ha:
+  # -- Deploy the highly available Redis backend for Argo CD's cache.
   enabled: true
 
 controller:
+  # -- Run one application controller replica to monitor and reconcile Applications.
   replicas: 1
 
 server:
+  # -- Run two API server replicas to serve the web UI and API.
   replicas: 2
 
 repoServer:
+  # -- Run two repo-server replicas to fetch sources and generate manifests.
   replicas: 2
 
 applicationSet:
+  # -- Run two ApplicationSet controller replicas so reconciliation can fail over.
   replicas: 2
 
 configs:
   cm:
+    # -- Set the external Argo CD URL used for links and the OIDC callback.
     url: "https://argocd.lambertlab.us"
+    # -- Disable sign-in with the built-in Argo CD admin account.
     admin.enabled: false
+    # -- Enable the web terminal for users whose Argo CD RBAC grants exec access.
     exec.enabled: true
+    # -- Configure Microsoft Entra as the OIDC provider using a Secret reference for the client secret.
+    # Request identity and group claims for RBAC, and request offline access so ID tokens can refresh five minutes before expiration.
     oidc.config: |
       name: Microsoft
       issuer: https://login.microsoftonline.com/c8e5d5f1-237a-45a1-a913-5908b6042e39/v2.0
@@ -42,14 +53,22 @@ configs:
         - offline_access
 
   params:
+    # -- Compute Application diffs using Kubernetes server-side apply dry runs.
     controller.diff.server.side: "true"
+    # -- Emit structured JSON from the API server.
     server.log.format: "json"
+    # -- Emit structured JSON from the application controller.
     controller.log.format: "json"
+    # -- Emit structured JSON from the repo-server.
     reposerver.log.format: "json"
+    # -- Emit structured JSON from the ApplicationSet controller.
     applicationsetcontroller.log.format: "json"
 
   rbac:
+    # -- Leave the default role empty so sign-in alone grants no Argo CD permissions.
     policy.default: ""
+    # -- Include the groups and email claims when matching Argo CD RBAC policies.
     scopes: '[groups, email]'
+    # -- Grant the Argo CD administrator role to members of the configured Entra group.
     policy.csv: |
       g, "4b93aed7-18bd-4f3d-bdac-2cf2e869d34f", role:admin
