@@ -16,7 +16,7 @@ spec:
       ref: homelab
       path: kubernetes/infrastructure/longhorn
       directory:
-        exclude: 'values.yaml'
+        exclude: '{values.yaml,Chart.yaml}'
     - repoURL: https://charts.longhorn.io
       chart: longhorn
       targetRevision: 1.13.0
