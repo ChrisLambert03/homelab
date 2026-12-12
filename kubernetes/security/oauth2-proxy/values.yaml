@@ -1,29 +1,46 @@
 ---
+# -- Run one OAuth2 Proxy pod.
 replicaCount: 1
 
-# We map our existing secret to the proxy config
 config:
+  # -- Load the OAuth client ID, client secret, and cookie secret from the existing Kubernetes Secret.
   existingSecret: oauth2-proxy-auth
 
-# The official chart passes everything else natively through extraArgs
 extraArgs:
+  # -- Use the generic OpenID Connect provider for Microsoft Entra sign-in.
   provider: "oidc"
+  # -- Discover OIDC endpoints and signing keys for the configured Microsoft Entra tenant.
   oidc-issuer-url: "https://login.microsoftonline.com/c8e5d5f1-237a-45a1-a913-5908b6042e39/v2.0"
+  # -- Use the public OAuth callback URL registered with Microsoft Entra.
   redirect-url: "https://auth.lambertlab.us/oauth2/callback"
+  # -- Accept any email domain from identities authenticated by the configured issuer.
   email-domain: "*"
+  # -- Mark session cookies Secure so browsers send them over HTTPS.
   cookie-secure: "true"
+  # -- Share the authentication cookie across LambertLab subdomains.
   cookie-domain: ".lambertlab.us"
+  # -- Allow post-authentication redirects to LambertLab subdomains.
   whitelist-domain: ".lambertlab.us"
+  # -- Use forwarded request information from the reverse proxy when handling redirects and client requests.
   reverse-proxy: "true"
+  # -- Read group membership from the groups claim returned by the OIDC provider.
   oidc-groups-claim: "groups"
+  # -- Request the OpenID Connect identity, profile, and email scopes.
   scope: "openid profile email"
+  # -- Start the OAuth flow immediately without showing a provider selection page.
   skip-provider-button: "true"
+  # -- Return a static HTTP 202 from the upstream handler for this authentication-only deployment.
   upstream: "static://202"
 
 ingress:
+  # -- Create an Ingress for the shared OAuth2 Proxy endpoints.
   enabled: true
+  # -- Route the Ingress through Traefik.
   className: traefik
+  # -- Serve sign-in, callback, and authentication endpoints under /oauth2.
   path: /oauth2
+  # -- Match the /oauth2 path and its subpaths.
   pathType: Prefix
+  # -- Serve the OAuth endpoints on the shared authentication hostname.
   hosts:
     - auth.lambertlab.us
