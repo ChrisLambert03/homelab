@@ -1,0 +1,5 @@
+---
+# Docs metadata. Argo CD pins the deployed chart version.
+apiVersion: v2
+name: jellyfin
+version: 3.7.0

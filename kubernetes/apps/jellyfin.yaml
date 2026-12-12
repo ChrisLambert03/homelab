@@ -17,7 +17,7 @@ spec:
       ref: homelab
       path: kubernetes/media/jellyfin
       directory:
-        exclude: 'values.yaml'
+        exclude: '{values.yaml,Chart.yaml}'
 
     # 2. Upstream Jellyfin Helm Chart using $homelab values.yaml
     - repoURL: https://jellyfin.github.io/jellyfin-helm
