@@ -1,0 +1,5 @@
+---
+# Docs metadata. Argo CD pins the deployed chart version.
+apiVersion: v2
+name: external-secrets
+version: 2.15.0
