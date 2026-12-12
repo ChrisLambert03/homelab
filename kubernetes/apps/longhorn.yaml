@@ -13,23 +13,17 @@ spec:
   sources:
     - repoURL: git@github.com:ChrisLambert03/homelab.git
       targetRevision: main
+      ref: homelab
       path: kubernetes/infrastructure/longhorn
+      directory:
+        exclude: 'values.yaml'
     - repoURL: https://charts.longhorn.io
       chart: longhorn
       targetRevision: 1.13.0
       helm:
         releaseName: longhorn
-        values: |
-          # Disabling preUpgradeChecker.jobEnabled is required and officially recommended
-          # by Longhorn for GitOps/ArgoCD deployments. ArgoCD does not handle Helm pre-upgrade
-          # hooks sequentially, which causes the check job to fail or hang waiting for RBAC/hooks.
-          # Full version validation and data integrity checks remain active in the longhorn-manager
-          # daemonset via upgradeVersionCheck.
-          # Ref: https://longhorn.io/docs/1.13.0/deploy/install/install-with-argocd/
-          preUpgradeChecker:
-            jobEnabled: false
-          defaultSettings:
-            concurrentAutomaticEngineUpgradePerNodeLimit: 1
+        valueFiles:
+          - $homelab/kubernetes/infrastructure/longhorn/values.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: longhorn-system
