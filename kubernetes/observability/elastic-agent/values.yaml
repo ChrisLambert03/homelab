@@ -1,63 +1,88 @@
 ---
 agent:
   image:
+    # -- Pin the Elastic Agent container image to version 9.5.7.
     tag: "9.5.7"
   fleet:
+    # -- Enroll Elastic Agent in Fleet and receive agent policy from Fleet Server.
     enabled: true
+    # -- Use the Fleet Server URL published through the lab ingress.
     url: "https://fleet.lambertlab.us"
+    # -- Allow HTTPS to Fleet Server without verifying its certificate.
     insecure: true
+    # -- Deploy Fleet-managed agents as a per-node DaemonSet.
     preset: perNode
     tokenFromSecret:
+      # -- Reference the Kubernetes Secret that holds the Fleet enrollment token.
       name: elastic-agent-token
+      # -- Read the enrollment token from this key in the Secret.
       key: token
   presets:
     perNode:
+      # -- Share the host PID namespace so Osquery can match listening ports to the node processes that own them.
       hostPID: true
       securityContext:
+        # -- Run the agent in privileged mode so Osquery can read the host's SMBIOS tables for hardware inventory.
         privileged: true
       resources:
         limits:
+          # -- Cap memory use at 2000 MiB per agent pod.
           memory: 2000Mi
         requests:
+          # -- Request one tenth of a CPU for scheduling each agent pod.
           cpu: 100m
+          # -- Request 400 MiB of memory for scheduling each agent pod.
           memory: 400Mi
       extraVolumes:
+        # -- Provide the node's machine ID so Elastic Entity Store can distinguish hosts by host.id.
         - name: etc-mid
           hostPath:
             path: /etc/machine-id
             type: File
+        # -- Use the real OS release file because /etc/os-release is a symlink on Ubuntu hosts.
         - name: os-release
           hostPath:
             path: /usr/lib/os-release
             type: File
+        # -- Provide the raw SMBIOS tables that Osquery's system_info reads for hardware vendor and model.
         - name: dmi-tables
           hostPath:
             path: /sys/firmware/dmi/tables
             type: Directory
+        # -- Provide the host's dpkg database so Osquery's deb_packages reports packages installed on the node.
         - name: dpkg-db
           hostPath:
             path: /var/lib/dpkg
             type: Directory
+        # -- Provide the host Docker socket for the Fleet Docker integration's logs and metrics.
         - name: docker-sock
           hostPath:
             path: /var/run/docker.sock
             type: Socket
       extraVolumeMounts:
+        # -- Mount the node's machine ID read-only where the agent reads host.id, replacing the shared image ID.
         - name: etc-mid
           mountPath: /etc/machine-id
           readOnly: true
+        # -- Mount release data read-only at /etc/os-release so OS metadata describes the host.
         - name: os-release
           mountPath: /etc/os-release
           readOnly: true
+        # -- Mount the node's DMI tables read-only.
         - name: dmi-tables
           mountPath: /sys/firmware/dmi/tables
           readOnly: true
+        # -- Mount the node's dpkg database read-only.
         - name: dpkg-db
           mountPath: /var/lib/dpkg
           readOnly: true
+        # -- Mount the Docker socket with a read-only filesystem mount.
+        # The socket still carries Docker API permissions granted by the host.
         - name: docker-sock
           mountPath: /var/run/docker.sock
           readOnly: true
 
 system:
+  # -- Enable the chart's System integration for standalone configuration.
+  # Fleet policy determines the active integrations for enrolled agents.
   enabled: true
