@@ -16,7 +16,7 @@ spec:
       ref: homelab
       path: kubernetes/security/trivy-operator
       directory:
-        exclude: 'values.yaml'
+        exclude: '{values.yaml,Chart.yaml}'
     - repoURL: https://aquasecurity.github.io/helm-charts/
       chart: trivy-operator
       targetRevision: 0.38.1
