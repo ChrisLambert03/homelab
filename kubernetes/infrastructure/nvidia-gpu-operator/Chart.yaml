@@ -1,0 +1,5 @@
+---
+# Docs metadata. Argo CD pins the deployed chart version.
+apiVersion: v2
+name: nvidia-gpu-operator
+version: v26.7.3
