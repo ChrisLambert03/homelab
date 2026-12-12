@@ -1,0 +1,3 @@
+---
+# -- Install the custom resource definitions for external secrets and secret stores.
+installCRDs: true
