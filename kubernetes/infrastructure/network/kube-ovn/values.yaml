@@ -1,24 +1,24 @@
 ---
-# Match vanilla kubeadm control-plane labels so ovn-central can schedule
+# -- Match the Kube-OVN master label and the standard kubeadm control-plane label.
 masterNodesLabels:
   kube-ovn/role: master
   node-role.kubernetes.io/control-plane: ""
 
-# Explicit master node IPs for 3-node HA Raft clustering (required for ArgoCD client-side rendering)
+# -- List all three OVN central node IPs for Raft clustering.
+# Argo CD renders the chart without Helm's live node lookup, so the addresses are supplied explicitly.
 masterNodes:
   - "10.0.0.12"
   - "10.0.0.13"
   - "10.0.0.15"
 
 networking:
-  # Move the internal Join Subnet away from 100.64.0.0/16
-  # This prevents Kube-OVN from breaking your Tailscale connection (which uses 100.64.0.0/10)
   join:
     cidr:
+      # -- Keep the internal IPv4 join subnet outside Tailscale's 100.64.0.0/10 range.
       v4: "172.18.0.0/16"
 
 cni:
-  # Tell Kube-OVN to run exclusively as a secondary network (Multus).
-  # This prevents it from hijacking Cilium, which runs your default Kubernetes pods.
+  # -- Run Kube-OVN as a secondary CNI through Multus while Cilium remains the primary CNI.
   nonPrimaryCNI: true
+  # -- Use the 10 prefix so the Kube-OVN configuration sorts after Cilium's 05 configuration.
   configPriority: "10"
