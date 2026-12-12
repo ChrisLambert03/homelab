@@ -1,19 +1,30 @@
 ---
 config:
+  # -- Configure Headlamp to connect to the Kubernetes cluster where it runs.
   inCluster: true
+  # -- Display the in-cluster Kubernetes context under this name in Headlamp.
   inClusterContextName: "homelab-cluster"
+  # -- Reload plugins when their installed files change.
   watchPlugins: true
   oidc:
     secret:
+      # -- Skip creation of a chart-managed OIDC Secret.
       create: false
     externalSecret:
+      # -- Load OIDC settings from an existing Kubernetes Secret.
       enabled: true
+      # -- Reference the Secret populated by External Secrets Operator.
       name: headlamp-oidc-secret
+    # -- Set the public callback URL registered with Microsoft Entra.
     callbackURL: "https://headlamp.lambertlab.us/oidc-callback"
+    # -- Use Proof Key for Code Exchange (PKCE) for the OIDC authorization flow.
     usePKCE: true
 
 pluginsManager:
+  # -- Run the plugin manager sidecar to install and maintain Headlamp plugins.
   enabled: true
+  # -- Install the pinned KubeVirt, Trivy, cert-manager, and Argo CD plugins from Artifact Hub,
+  # with up to two installations running in parallel.
   configContent: |
     plugins:
       - name: kubevirt
@@ -33,12 +44,15 @@ pluginsManager:
       maxConcurrent: 2
 
 clusterRoleBinding:
+  # -- Skip the chart's default cluster-admin binding for the Headlamp pod's service account.
+  # With Entra OIDC, the Kubernetes API applies RBAC using each signed-in user's token and groups.
   create: false
 
 ingress:
+  # -- Use the separately managed ingress.yaml for the Headlamp hostname.
   enabled: false
 
-# Keep Headlamp on Gigabit downstairs nodes alongside kube-apiserver (off workstation powerline)
+# -- Keep Headlamp on the Gigabit-connected nodes alongside the API server.
 affinity:
   nodeAffinity:
     requiredDuringSchedulingIgnoredDuringExecution:
