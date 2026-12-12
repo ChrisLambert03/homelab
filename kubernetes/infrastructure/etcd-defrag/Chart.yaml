@@ -1,0 +1,5 @@
+---
+# Docs metadata. Argo CD pins the deployed chart version.
+apiVersion: v2
+name: etcd-defrag
+version: 1.7.3
