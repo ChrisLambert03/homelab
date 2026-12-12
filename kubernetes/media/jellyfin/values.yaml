@@ -3,34 +3,39 @@
 # Overrides only — anything not listed here falls back to the chart's defaults.
 
 deploymentStrategy:
+  # -- Stop the old Jellyfin pod before starting its replacement.
   type: Recreate
 
 image:
+  # -- Use the LinuxServer.io Jellyfin container image.
   repository: lscr.io/linuxserver/jellyfin
-  tag: "latest"        # pin to a specific version once you're happy with it, e.g. "10.10.7"
+  # -- Follow the current LinuxServer.io release through its latest tag.
+  tag: "latest"
+  # -- Resolve the configured image tag with the registry each time the container starts.
   pullPolicy: Always
 
-# Pin to the node with the GPU
+# -- Pin Jellyfin to the workstation node that provides its NVIDIA GPU and local storage.
 nodeSelector:
   kubernetes.io/hostname: workstation
 
-# Required for GPU Operator's CDI-based runtime on this cluster
-# runtimeClassName: nvidia
-
 resources:
   limits:
+    # -- Allocate one NVIDIA GPU to Jellyfin for hardware transcoding.
     nvidia.com/gpu: 1
 
 jellyfin:
+  # -- Set the LinuxServer.io process UID and GID and the container time zone.
+  # Request all NVIDIA driver capabilities, including video for NVENC/NVDEC hardware transcoding.
+  # Advertise the public URL for discovery and load the OIDC client secret from Kubernetes.
   env:
     - name: PUID
       value: "1000"
     - name: PGID
       value: "1000"
     - name: TZ
-      value: "America/New_York"    # set to your actual timezone
+      value: "America/New_York"
     - name: NVIDIA_DRIVER_CAPABILITIES
-      value: "all"                 # needed for NVENC/NVDEC libraries to be injected
+      value: "all"
     - name: JELLYFIN_PublishedServerUrl
       value: "https://jellyfin.lambertlab.us"
     - name: JELLYFIN_OIDC_SECRET
@@ -41,15 +46,21 @@ jellyfin:
 
 persistence:
   config:
+    # -- Mount persistent storage for Jellyfin configuration and application data.
     enabled: true
-    existingClaim: jellyfin-config-pvc   # chart has no hostPath option for config — PV/PVC bound to
-                                          # /home/chris/services/k3s-jellyfin/config via jellyfin-config-hostpath.yaml
-                                          # (functionally identical to a plain hostPath mount)
+    # -- Use the existing PVC backed by the workstation's Jellyfin config directory.
+    existingClaim: jellyfin-config-pvc
   cache:
+    # -- Mount a separate volume for Jellyfin's cache.
     enabled: true
+    # -- Store the cache in a directory on the node.
     type: hostPath
+    # -- Use the workstation's existing Jellyfin cache directory.
     hostPath: /home/chris/services/k3s-jellyfin/cache
   media:
+    # -- Mount the shared media library in Jellyfin.
     enabled: true
+    # -- Use the existing NFS-backed claim shared with Sonarr and Radarr.
     existingClaim: nas-media-pvc   # same NFS-backed PVC shared with Sonarr/Radarr, mounted at /media
-    readOnly: false                # preserve RWX write access (chart 3.7.0 defaults media.readOnly to true)
+    # -- Keep the shared media mount writable.
+    readOnly: false
