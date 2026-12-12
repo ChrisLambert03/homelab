@@ -1127,17 +1127,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3b-fleetdm-osquery-visibility-cross-platform-mdm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3b. FleetDM (osquery Visibility &amp; Cross-Platform MDM)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#4-centralized-elastic-stack-elastic-agent-siem" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1318,17 +1307,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3b-fleetdm-osquery-visibility-cross-platform-mdm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3b. FleetDM (osquery Visibility &amp; Cross-Platform MDM)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#4-centralized-elastic-stack-elastic-agent-siem" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1468,13 +1446,6 @@
 <td style="text-align: left;"><span class="pill pill-ephemeral">Ephemeral (24h TTL)</span></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>FleetDM (<code>osquery</code> / MDM)</strong></td>
-<td style="text-align: left;"><code>fleetdm</code> (<code>v4.96.0</code>)</td>
-<td style="text-align: left;"><code>Wave 6 / 7</code></td>
-<td style="text-align: left;"><code>https://fleetdm.lambertlab.us</code></td>
-<td style="text-align: left;"><span class="pill pill-iscsi">NAS iSCSI 10 GiB (MySQL)</span> + <span class="pill pill-ephemeral">Ephemeral (Valkey)</span></td>
-</tr>
-<tr>
 <td style="text-align: left;"><strong>Elastic Stack &amp; Agent</strong></td>
 <td style="text-align: left;"><code>observability</code> / <code>kube-system</code></td>
 <td style="text-align: left;"><code>Wave 5–9</code></td>
@@ -1559,19 +1530,6 @@
 <ul>
 <li>Configured with <code>operator.builtInTrivyServer: true</code>, <code>trivy.ignoreUnfixed: true</code>, <code>operator.scanJobsConcurrentLimit: 1</code>, and <code>operator.scannerReportTTL: "24h"</code> to cache <code>trivy-db</code> in-cluster and re-scan running workloads every 24 hours.</li>
 <li>Visualized in Headlamp (<code>https://headlamp.lambertlab.us</code>) via the <code>headlamp_trivy</code> (<code>0.3.2</code>) plugin.</li>
-</ul>
-</details>
-<hr />
-<h3 id="3b-fleetdm-osquery-visibility-cross-platform-mdm">3b. FleetDM (<code>osquery</code> Visibility &amp; Cross-Platform MDM)</h3>
-<p><strong>Namespace:</strong> <code>fleetdm</code> (<code>AppProject: security</code>) · <strong>Version:</strong> Helm <code>v7.0.34</code> (App <code>v4.96.0</code>) · <strong>Waves:</strong> <code>Wave 6</code> (<code>fleetdm-db</code>), <code>Wave 7</code> (<code>fleetdm</code>) · <strong>Endpoint:</strong> <code>https://fleetdm.lambertlab.us</code> · <span class="pill pill-iscsi">NAS iSCSI 10 GiB (MySQL)</span></p>
-<p>Cross-platform endpoint visibility, CVE inventory, compliance policy auditing, and global MDM server.</p>
-<details class="note">
-<summary>Storage, Cache, Secrets &amp; Ingress</summary>
-<ul>
-<li><strong>MySQL 8 Backend:</strong> Dedicated <code>fleet-mysql</code> StatefulSet (<code>mysql:8.0</code>) backed by a static 10 GiB iSCSI LUN (<code>iqn.2026-12.us.lambertlab:fleetdm-mysql</code>) on the NAS (<code>10.0.0.60:3260</code>).</li>
-<li><strong>Cache:</strong> Bundled Valkey (<code>redis.enabled: true</code>) running ephemerally via <code>emptyDir</code>.</li>
-<li><strong>Secrets:</strong> Database credentials (<code>fleetdm_mysql_password</code>, <code>fleetdm_mysql_root_password</code>) and Windows MDM WSTEP identity cert/key (<code>wstep.crt</code>, <code>wstep.key</code>) synced from HashiCorp Vault (<code>secret/data/homelab</code>) via <code>ExternalSecret</code>s (<code>fleet-mysql</code>, <code>fleet</code>).</li>
-<li><strong>Ingress &amp; Security:</strong> Exposed internally via Traefik Ingress (<code>default-https-redirect</code>, <code>default-admin-only-access</code>) with TLS terminated at the ingress and <code>readOnlyRootFilesystem: true</code> enforced on the Fleet server pod.</li>
 </ul>
 </details>
 <hr />
@@ -1706,7 +1664,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 05:58:30 UTC">December 7, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 12, 2026 00:24:49 UTC">December 12, 2026</span>
   </span>
 
     
