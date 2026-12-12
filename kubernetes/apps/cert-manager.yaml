@@ -10,15 +10,17 @@ metadata:
     - resources-finalizer.argocd.argoproj.io
 spec:
   project: infrastructure
-  source:
-    repoURL: https://charts.jetstack.io
-    chart: cert-manager
-    targetRevision: v1.21.3
-    helm:
-      releaseName: cert-manager
-      values: |
-        crds:
-          enabled: true
+  sources:
+    - repoURL: git@github.com:ChrisLambert03/homelab.git
+      targetRevision: main
+      ref: homelab
+    - repoURL: https://charts.jetstack.io
+      chart: cert-manager
+      targetRevision: v1.21.3
+      helm:
+        releaseName: cert-manager
+        valueFiles:
+          - $homelab/kubernetes/config/cert-manager/values.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: cert-manager

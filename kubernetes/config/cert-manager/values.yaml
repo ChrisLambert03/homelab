@@ -1,0 +1,4 @@
+---
+crds:
+  # -- Install the custom resource definitions for cert-manager resources such as Certificates and Issuers.
+  enabled: true
