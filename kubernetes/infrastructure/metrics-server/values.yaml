@@ -1,0 +1,4 @@
+---
+# -- Skip kubelet serving certificate verification when Metrics Server collects node and pod metrics.
+args:
+  - --kubelet-insecure-tls
