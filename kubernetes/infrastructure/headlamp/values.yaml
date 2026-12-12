@@ -15,6 +15,8 @@ config:
       enabled: true
       # -- Reference the Secret populated by External Secrets Operator.
       name: headlamp-oidc-secret
+      # -- Read the OIDC scopes from the Secret so Headlamp can request an Entra refresh token.
+      hasScopes: true
     # -- Set the public callback URL registered with Microsoft Entra.
     callbackURL: "https://headlamp.lambertlab.us/oidc-callback"
     # -- Use Proof Key for Code Exchange (PKCE) for the OIDC authorization flow.

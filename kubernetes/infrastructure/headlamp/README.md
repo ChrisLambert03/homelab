@@ -10,6 +10,7 @@ Settings supplied by LambertLab in [values.yaml](values.yaml).
 | config.inClusterContextName | string | `"homelab-cluster"` | Display the in-cluster Kubernetes context under this name in Headlamp. |
 | config.oidc.callbackURL | string | `"https://headlamp.lambertlab.us/oidc-callback"` | Set the public callback URL registered with Microsoft Entra. |
 | config.oidc.externalSecret.enabled | bool | `true` | Load OIDC settings from an existing Kubernetes Secret. |
+| config.oidc.externalSecret.hasScopes | bool | `true` | Read the OIDC scopes from the Secret so Headlamp can request an Entra refresh token. |
 | config.oidc.externalSecret.name | string | `"headlamp-oidc-secret"` | Reference the Secret populated by External Secrets Operator. |
 | config.oidc.secret.create | bool | `false` | Skip creation of a chart-managed OIDC Secret. |
 | config.oidc.usePKCE | bool | `true` | Use Proof Key for Code Exchange (PKCE) for the OIDC authorization flow. |
