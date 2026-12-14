@@ -80,6 +80,7 @@ Kubernetes-native policy engine (`admissionController`, `backgroundController`, 
 ??? note "Argo CD & Homelab Sizing Configuration"
     * Configured with `config.preserve: false` and `ServerSideDiff=true,IncludeMutationWebhook=true` for clean Argo CD App-of-Apps reconciliation.
     * Sized to 1 replica per controller (`admissionController`, `backgroundController`, `cleanupController`, `reportsController`) with `node-role.kubernetes.io/control-plane` placement.
+    * Enforces baseline `Audit`-only `ValidatingPolicy` rules (`disallow-latest-tag`, `require-resource-limits`) under `kubernetes/security/kyverno/policies/` to populate `PolicyReport` findings without blocking workloads.
 
 ---
 

@@ -17,6 +17,7 @@ spec:
       ref: homelab
       path: kubernetes/security/kyverno
       directory:
+        recurse: true
         exclude: '{values.yaml,Chart.yaml}'
     - repoURL: https://kyverno.github.io/kyverno/
       chart: kyverno
