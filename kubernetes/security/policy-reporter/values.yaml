@@ -1,0 +1,68 @@
+---
+# -- Pin Policy Reporter core pod to the downstairs control-plane nodes.
+nodeSelector:
+  kubernetes.io/os: linux
+  node-role.kubernetes.io/control-plane: ""
+# -- Allow scheduling on control-plane nodes with the NoSchedule taint.
+tolerations:
+  - key: node-role.kubernetes.io/control-plane
+    operator: Exists
+    effect: NoSchedule
+
+rest:
+  # -- Enable the REST API consumed by Policy Reporter UI.
+  enabled: true
+
+ui:
+  # -- Enable the Policy Reporter web dashboard.
+  enabled: true
+  # -- Pin Policy Reporter UI pod to the downstairs control-plane nodes.
+  nodeSelector:
+    kubernetes.io/os: linux
+    node-role.kubernetes.io/control-plane: ""
+  # -- Allow scheduling on control-plane nodes with the NoSchedule taint.
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+  ingress:
+    # -- Expose Policy Reporter UI through Traefik.
+    enabled: true
+    # -- Use the Traefik ingress controller.
+    className: traefik
+    annotations:
+      # -- Route HTTP and HTTPS entrypoints through Traefik.
+      traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+      # -- Enforce HTTPS redirect and Entra OAuth2 admin-only access.
+      traefik.ingress.kubernetes.io/router.middlewares: default-https-redirect@kubernetescrd,default-admin-only-access@kubernetescrd
+    hosts:
+      - host: policy-reporter.lambertlab.us
+        paths:
+          - path: /
+            pathType: ImplementationSpecific
+
+plugin:
+  kyverno:
+    # -- Enable the Kyverno plugin to display policy definitions and details in the UI.
+    enabled: true
+    # -- Pin Kyverno plugin pod to the downstairs control-plane nodes.
+    nodeSelector:
+      kubernetes.io/os: linux
+      node-role.kubernetes.io/control-plane: ""
+    # -- Allow scheduling on control-plane nodes with the NoSchedule taint.
+    tolerations:
+      - key: node-role.kubernetes.io/control-plane
+        operator: Exists
+        effect: NoSchedule
+  trivy:
+    # -- Enable the built-in Trivy plugin to display Trivy Operator reports in the same UI.
+    enabled: true
+    # -- Pin Trivy plugin pod to the downstairs control-plane nodes.
+    nodeSelector:
+      kubernetes.io/os: linux
+      node-role.kubernetes.io/control-plane: ""
+    # -- Allow scheduling on control-plane nodes with the NoSchedule taint.
+    tolerations:
+      - key: node-role.kubernetes.io/control-plane
+        operator: Exists
+        effect: NoSchedule

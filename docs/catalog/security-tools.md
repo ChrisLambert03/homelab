@@ -13,6 +13,7 @@ This section documents secrets orchestration, centralized Security Information a
 | **OAuth2-Proxy** | `security` | `Wave 6` | `https://auth.lambertlab.us` | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **Aqua Trivy Operator** | `trivy-system` (`0.38.1`) | `Wave 6` | Headlamp (`headlamp_trivy`) | <span class="pill pill-ephemeral">Ephemeral (24h TTL)</span> |
 | **Kyverno Policy Engine** | `kyverno` (`3.10.0`) | `Wave 6` | In-Cluster Admission & `PolicyReport` | <span class="pill pill-ephemeral">Ephemeral</span> |
+| **Policy Reporter UI** | `kyverno` (`3.11.2`) | `Wave 7` | `https://policy-reporter.lambertlab.us` | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **Elastic Stack & Agent** | `observability` / `kube-system` | `Wave 5–9` | `https://kibana.lambertlab.us` | <span class="pill pill-nvme">Local NVMe (`workstation`)</span> |
 | **Homarr Dashboard** | `observability` | `Wave 8` | `https://homarr.lambertlab.us` | <span class="pill pill-longhorn">Longhorn 2 GiB</span> |
 | **Ntfy Notifications** | `observability` | `Wave 8` | `https://ntfy.lambertlab.us` | <span class="pill pill-ephemeral">Ephemeral</span> |
@@ -81,6 +82,17 @@ Kubernetes-native policy engine (`admissionController`, `backgroundController`, 
     * Configured with `config.preserve: false` and `ServerSideDiff=true,IncludeMutationWebhook=true` for clean Argo CD App-of-Apps reconciliation.
     * Sized to 1 replica per controller (`admissionController`, `backgroundController`, `cleanupController`, `reportsController`) with `node-role.kubernetes.io/control-plane` placement.
     * Enforces baseline `Audit`-only `ValidatingPolicy` rules (`disallow-latest-tag`, `require-resource-limits`) under `kubernetes/security/kyverno/policies/` to populate `PolicyReport` findings without blocking workloads.
+
+---
+
+### 3c. Policy Reporter UI (Unified Policy & Vulnerability Dashboard)
+**Namespace:** `kyverno` · **Version:** Helm `3.11.2` · **Wave:** `Wave 7` · **Endpoint:** `https://policy-reporter.lambertlab.us` · <span class="pill pill-ephemeral">Ephemeral</span>
+
+Web dashboard aggregating Kyverno `PolicyReport` findings and Trivy Operator vulnerability/config reports in a single portal.
+
+??? note "Plugins & Access Control"
+    * Enables `rest.enabled: true`, `ui.enabled: true`, `plugin.kyverno.enabled: true`, and `plugin.trivy.enabled: true` with all pods pinned to the control-plane nodes.
+    * Exposed through Traefik with `default-https-redirect` and `default-admin-only-access` (`oauth2-proxy` Entra ID SSO).
 
 ---
 
