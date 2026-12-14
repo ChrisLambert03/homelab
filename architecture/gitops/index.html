@@ -620,10 +620,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#automated-drift-pre-merge-validation" class="md-nav__link">
+  <a href="#automated-drift-ci-validation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Automated Drift &amp; Pre-Merge Validation
+        Automated Drift &amp; CI Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#helm-override-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Helm override documentation
       
     </span>
   </a>
@@ -1221,10 +1232,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#automated-drift-pre-merge-validation" class="md-nav__link">
+  <a href="#automated-drift-ci-validation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Automated Drift &amp; Pre-Merge Validation
+        Automated Drift &amp; CI Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#helm-override-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Helm override documentation
       
     </span>
   </a>
@@ -1335,8 +1357,8 @@
 <tr>
 <td style="text-align: center;"><strong><code>6</code></strong></td>
 <td style="text-align: left;"><strong>Configs &amp; Core Stores</strong></td>
-<td style="text-align: left;"><code>traefik-config</code>, <code>cert-manager-config</code>, <code>external-secrets-config</code>, <code>elasticsearch</code>, <code>oauth2-proxy</code>, <code>trivy-operator</code></td>
-<td style="text-align: left;">Wildcard TLS store, <code>ClusterSecretStore</code> (<code>vault-backend</code>), single-node ES engine, continuous CVE scanning</td>
+<td style="text-align: left;"><code>traefik-config</code>, <code>cert-manager-config</code>, <code>external-secrets-config</code>, <code>elasticsearch</code>, <code>oauth2-proxy</code>, <code>trivy-operator</code>, <code>kyverno</code></td>
+<td style="text-align: left;">Wildcard TLS store, <code>ClusterSecretStore</code> (<code>vault-backend</code>), single-node ES engine, continuous CVE scanning &amp; policy engine</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong><code>7</code></strong></td>
@@ -1369,11 +1391,48 @@
 <li><strong>Docker PKI &amp; Centralized Logging:</strong> Generates and deploys mutual TLS daemon certificates and configures cross-node Docker GELF log shipping over Tailscale to Logstash.</li>
 <li><strong>Fleet Maintenance:</strong> Executes coordinated OS patching and administrative CLI/runtime tooling updates across Linux hosts.</li>
 </ul>
-<h3 id="automated-drift-pre-merge-validation">Automated Drift &amp; Pre-Merge Validation</h3>
+<h3 id="automated-drift-ci-validation">Automated Drift &amp; CI Validation</h3>
 <ul>
 <li><strong>Controller-Safe Diffing (<code>ignoreDifferences</code>):</strong> StatefulSet PVC annotations and KubeVirt/CDI runtime status hashes are selectively excluded so ArgoCD never reports false drift while maintaining strict Git authority over desired specs.</li>
-<li><strong>Multi-Layer CI Verification:</strong> Pull requests validate manifests and configurations through <code>yamllint</code>, <code>ansible-lint</code>, <code>terraform validate</code> / <code>tflint</code>, strict <code>mkdocs build --strict</code>, and <strong><code>kubeconform</code></strong> combining upstream Kubernetes OpenAPI specs, Datree's CRD catalog, and version-pinned local cluster CRD schemas.</li>
+<li><strong>Multi-Layer CI Verification:</strong> CI uses <code>yamllint</code>, <code>ansible-lint</code>, <code>terraform validate</code>, <code>tflint</code>, and <code>mkdocs build --strict</code>. Kubernetes manifest validation uses <code>kubeconform</code> with upstream Kubernetes schemas, version-pinned local CRD schemas, and Datree's CRD catalog.</li>
 </ul>
+<h3 id="helm-override-documentation">Helm override documentation</h3>
+<p>Argo CD pins the upstream chart version and passes the repository's <code>values.yaml</code> to Helm. A generated <code>README.md</code> beside each values file shows the overrides used in LambertLab and their descriptions. GitHub displays that table below the directory listing. <a href="https://github.com/ChrisLambert03/homelab/tree/main/kubernetes/infrastructure/etcd-defrag">Example from etcd-defrag</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>values.yaml</code></td>
+<td style="text-align: left;">Helm overrides. Put a <code># --</code> description directly above the setting it describes.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Chart.yaml</code></td>
+<td style="text-align: left;">Discovery metadata for <code>helm-docs</code>. Match its version to the pin in the Argo CD Application when upgrading a chart.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kubernetes/helm-overrides.gotmpl</code></td>
+<td style="text-align: left;">Shared Go template that renders the key, type, configured value, and description. The <strong>Our value</strong> column labels the value set in the repository.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>README.md</code></td>
+<td style="text-align: left;">Generated table. Commit it with the values or template change that produced it.</td>
+</tr>
+</tbody>
+</table>
+<p>Run these commands from the repository root.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Preview the tables</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>helm-docs<span class="w"> </span>--chart-search-root<span class="w"> </span>kubernetes<span class="w"> </span>--template-files<span class="w"> </span>./helm-overrides.gotmpl<span class="w"> </span>--dry-run
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Write the READMEs beside their values files</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>helm-docs<span class="w"> </span>--chart-search-root<span class="w"> </span>kubernetes<span class="w"> </span>--template-files<span class="w"> </span>./helm-overrides.gotmpl
+</span></code></pre></div>
+<p>The Kubernetes CI workflow runs on relevant pushes to <code>main</code> and through manual dispatch. It lints the YAML, previews the tables, and regenerates them in the runner checkout. It fails if Git detects a changed or newly generated README. The workflow has read-only repository permissions. <a href="https://github.com/ChrisLambert03/homelab/blob/main/.github/workflows/kubernetes.yaml">Kubernetes CI workflow</a></p>
+<p>When a chart directory also serves as an Argo CD source for raw manifests, its <code>directory.exclude</code> skips both <code>values.yaml</code> and <code>Chart.yaml</code>. The CI schema filter also skips both files so <code>kubeconform</code> validates the Kubernetes resources in that directory.</p>
 <hr />
 <h2 id="app-of-apps-topology-sync-waves">🔄 App-of-Apps Topology &amp; Sync Waves</h2>
 <div class="panzoom-box" data-key="alt" id="panzoom0" oncontextmenu="return false;">
@@ -1439,7 +1498,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 12, 2026 00:24:49 UTC">December 12, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 03:19:44 UTC">December 14, 2026</span>
   </span>
 
     
