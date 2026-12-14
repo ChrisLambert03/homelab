@@ -1,0 +1,5 @@
+---
+# Docs metadata. Argo CD pins the deployed chart version.
+apiVersion: v2
+name: kyverno
+version: 3.10.0

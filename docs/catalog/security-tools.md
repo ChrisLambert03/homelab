@@ -12,6 +12,7 @@ This section documents secrets orchestration, centralized Security Information a
 | **External Secrets Operator** | `external-secrets` (`v2.15.0`) | `Wave 5 / 6` | In-Cluster API (`vault-backend`) | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **OAuth2-Proxy** | `security` | `Wave 6` | `https://auth.lambertlab.us` | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **Aqua Trivy Operator** | `trivy-system` (`0.38.1`) | `Wave 6` | Headlamp (`headlamp_trivy`) | <span class="pill pill-ephemeral">Ephemeral (24h TTL)</span> |
+| **Kyverno Policy Engine** | `kyverno` (`3.10.0`) | `Wave 6` | In-Cluster Admission & `PolicyReport` | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **Elastic Stack & Agent** | `observability` / `kube-system` | `Wave 5–9` | `https://kibana.lambertlab.us` | <span class="pill pill-nvme">Local NVMe (`workstation`)</span> |
 | **Homarr Dashboard** | `observability` | `Wave 8` | `https://homarr.lambertlab.us` | <span class="pill pill-longhorn">Longhorn 2 GiB</span> |
 | **Ntfy Notifications** | `observability` | `Wave 8` | `https://ntfy.lambertlab.us` | <span class="pill pill-ephemeral">Ephemeral</span> |
@@ -68,6 +69,17 @@ In-cluster continuous vulnerability, configuration audit, exposed secret, and RB
 ??? note "Scanner & Headlamp Integration"
     * Configured with `operator.builtInTrivyServer: true`, `trivy.ignoreUnfixed: true`, `operator.scanJobsConcurrentLimit: 1`, and `operator.scannerReportTTL: "24h"` to cache `trivy-db` in-cluster and re-scan running workloads every 24 hours.
     * Visualized in Headlamp (`https://headlamp.lambertlab.us`) via the `headlamp_trivy` (`0.3.2`) plugin.
+
+---
+
+### 3b. Kyverno (Kubernetes-Native Policy Engine)
+**Namespace:** `kyverno` · **Version:** Helm `3.10.0` (App `v1.20.0`) · **Wave:** `Wave 6` · <span class="pill pill-ephemeral">Ephemeral</span>
+
+Kubernetes-native policy engine (`admissionController`, `backgroundController`, `cleanupController`, `reportsController`) pinned to the control-plane nodes near `kube-apiserver`.
+
+??? note "Argo CD & Homelab Sizing Configuration"
+    * Configured with `config.preserve: false` and `ServerSideDiff=true,IncludeMutationWebhook=true` for clean Argo CD App-of-Apps reconciliation.
+    * Sized to 1 replica per controller (`admissionController`, `backgroundController`, `cleanupController`, `reportsController`) with `node-role.kubernetes.io/control-plane` placement.
 
 ---
 

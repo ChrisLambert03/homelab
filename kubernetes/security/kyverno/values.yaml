@@ -1,0 +1,35 @@
+---
+global:
+  nodeSelector:
+    # -- Restrict Kyverno pods to Linux nodes.
+    kubernetes.io/os: linux
+    # -- Pin Kyverno controllers to the downstairs control-plane nodes near kube-apiserver.
+    node-role.kubernetes.io/control-plane: ""
+  # -- Allow scheduling on control-plane nodes with the NoSchedule taint.
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+
+config:
+  # -- Disable Helm post-delete hook so Argo CD App-of-Apps stays cleanly synced.
+  preserve: false
+  # -- Label Kyverno-managed webhooks for Argo CD ServerSideDiff tracking.
+  webhookLabels:
+    app.kubernetes.io/managed-by: argocd
+
+admissionController:
+  # -- Run a single admission controller replica for homelab scale.
+  replicas: 1
+
+backgroundController:
+  # -- Run a single background controller replica for audit and generate reconciliation.
+  replicas: 1
+
+cleanupController:
+  # -- Run a single cleanup controller replica.
+  replicas: 1
+
+reportsController:
+  # -- Run a single reports controller replica for PolicyReport objects.
+  replicas: 1

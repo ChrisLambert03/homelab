@@ -28,7 +28,7 @@ The `root-apps` orchestrator reconciles **40+ child ArgoCD Applications** sequen
 | **`3`** | **SDN Engine & Storage** | `kube-ovn`, `local-path-provisioner`, `longhorn`, `media-storage` | Kube-OVN secondary CNI engine, distributed block CSI & bulk NFS mounts |
 | **`4`** | **SDN VPCs & DNS** | `kube-ovn-networks`, `coredns` | Isolated `ovn-ad-vpc` (`10.10.0.0/24`), health-checked AD forwarder & split-horizon DNS |
 | **`5`** | **Edge, Secrets & Operators** | `traefik`, `cert-manager`, `external-secrets`, `vault`, `kubevirt`, `cdi`, `gpu-operator`, `eck-operator` | Ingress controller, automated ACME issuer, Vault operator, hypervisor & SIEM CRDs |
-| **`6`** | **Configs & Core Stores** | `traefik-config`, `cert-manager-config`, `external-secrets-config`, `elasticsearch`, `oauth2-proxy`, `trivy-operator` | Wildcard TLS store, `ClusterSecretStore` (`vault-backend`), single-node ES engine, continuous CVE scanning |
+| **`6`** | **Configs & Core Stores** | `traefik-config`, `cert-manager-config`, `external-secrets-config`, `elasticsearch`, `oauth2-proxy`, `trivy-operator`, `kyverno` | Wildcard TLS store, `ClusterSecretStore` (`vault-backend`), single-node ES engine, continuous CVE scanning & policy engine |
 | **`7`** | **Control & Telemetry UIs** | `argocd`, `headlamp`, `tailscale-operator`, `guacamole`, `kibana`, `logstash`, `fleet-server` | Management portals, `ovn-ad-vpc` Tailscale router, HTML5 bastion, SIEM analytics, Elastic Fleet API |
 | **`8`** | **VMs & Applications** | `dc01`, `win11`, `opnsense`, `sql01`, `pbirs01`, ARR media stack, `homarr`, `ntfy`, `palworld` | Enterprise Windows/BSD VMs on `ovn-ad-vpc` + end-user & media applications |
 | **`9`** | **Host Telemetry & Cloud Ops** | `elastic-agent`, `autoops` | Cluster-wide host/container/audit telemetry + Elastic AutoOps Cloud diagnostics |
@@ -45,9 +45,34 @@ The `root-apps` orchestrator reconciles **40+ child ArgoCD Applications** sequen
   * **Docker PKI & Centralized Logging:** Generates and deploys mutual TLS daemon certificates and configures cross-node Docker GELF log shipping over Tailscale to Logstash.
   * **Fleet Maintenance:** Executes coordinated OS patching and administrative CLI/runtime tooling updates across Linux hosts.
 
-### Automated Drift & Pre-Merge Validation
+### Automated Drift & CI Validation
 * **Controller-Safe Diffing (`ignoreDifferences`):** StatefulSet PVC annotations and KubeVirt/CDI runtime status hashes are selectively excluded so ArgoCD never reports false drift while maintaining strict Git authority over desired specs.
-* **Multi-Layer CI Verification:** Pull requests validate manifests and configurations through `yamllint`, `ansible-lint`, `terraform validate` / `tflint`, strict `mkdocs build --strict`, and **`kubeconform`** combining upstream Kubernetes OpenAPI specs, Datree's CRD catalog, and version-pinned local cluster CRD schemas.
+* **Multi-Layer CI Verification:** CI uses `yamllint`, `ansible-lint`, `terraform validate`, `tflint`, and `mkdocs build --strict`. Kubernetes manifest validation uses `kubeconform` with upstream Kubernetes schemas, version-pinned local CRD schemas, and Datree's CRD catalog.
+
+### Helm override documentation
+
+Argo CD pins the upstream chart version and passes the repository's `values.yaml` to Helm. A generated `README.md` beside each values file shows the overrides used in LambertLab and their descriptions. GitHub displays that table below the directory listing. [Example from etcd-defrag](https://github.com/ChrisLambert03/homelab/tree/main/kubernetes/infrastructure/etcd-defrag)
+
+| File | Role |
+| :--- | :--- |
+| `values.yaml` | Helm overrides. Put a `# --` description directly above the setting it describes. |
+| `Chart.yaml` | Discovery metadata for `helm-docs`. Match its version to the pin in the Argo CD Application when upgrading a chart. |
+| `kubernetes/helm-overrides.gotmpl` | Shared Go template that renders the key, type, configured value, and description. The **Our value** column labels the value set in the repository. |
+| `README.md` | Generated table. Commit it with the values or template change that produced it. |
+
+Run these commands from the repository root.
+
+```bash
+# Preview the tables
+helm-docs --chart-search-root kubernetes --template-files ./helm-overrides.gotmpl --dry-run
+
+# Write the READMEs beside their values files
+helm-docs --chart-search-root kubernetes --template-files ./helm-overrides.gotmpl
+```
+
+The Kubernetes CI workflow runs on relevant pushes to `main` and through manual dispatch. It lints the YAML, previews the tables, and regenerates them in the runner checkout. It fails if Git detects a changed or newly generated README. The workflow has read-only repository permissions. [Kubernetes CI workflow](https://github.com/ChrisLambert03/homelab/blob/main/.github/workflows/kubernetes.yaml)
+
+When a chart directory also serves as an Argo CD source for raw manifests, its `directory.exclude` skips both `values.yaml` and `Chart.yaml`. The CI schema filter also skips both files so `kubeconform` validates the Kubernetes resources in that directory.
 
 ---
 
