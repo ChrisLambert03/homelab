@@ -105,4 +105,11 @@ resource "ad_group" "jellyfin_users" {
   description      = "Jellyfin Media Server Standard Users"
 }
 
+resource "ad_group_membership" "jellyfin_users" {
+  group_id = ad_group.jellyfin_users.id
+  group_members = [
+    ad_user.chais.id
+  ]
+}
+
 

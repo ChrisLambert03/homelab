@@ -21,3 +21,9 @@ variable "ad_svc_elastic_password" {
   type        = string
   sensitive   = true
 }
+
+variable "ad_user_chais_password" {
+  description = "Initial password for chais user account"
+  type        = string
+  sensitive   = true
+}
