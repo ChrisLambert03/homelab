@@ -1,6 +1,10 @@
 ---
 # values.yaml for helmforge/guacamole Helm chart
 
+# -- Pin Guacamole and guacd to the workstation node where the target KubeVirt VMs run.
+nodeSelector:
+  kubernetes.io/hostname: workstation
+
 podAnnotations:
   # -- Attach Guacamole to the Kube-OVN Layer 2 AD network through Multus for domain controller access.
   k8s.v1.cni.cncf.io/networks: vms/ovn-ad-vpc
@@ -152,6 +156,9 @@ initDb:
 postgresql:
   # -- Deploy the bundled PostgreSQL instance for Guacamole.
   enabled: true
+  # -- Pin Guacamole PostgreSQL to the workstation node alongside the Guacamole deployment.
+  nodeSelector:
+    kubernetes.io/hostname: workstation
   auth:
     # -- Use the configured PostgreSQL database for Guacamole.
     database: guacamole_db

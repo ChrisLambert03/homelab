@@ -38,6 +38,7 @@ Settings supplied by LambertLab in [values.yaml](values.yaml).
 | ingress.ingressClassName | string | `"traefik"` | Serve the Guacamole Ingress through Traefik. |
 | initDb.enabled | bool | `false` | Skip the schema initialization job because the existing database is already bootstrapped. |
 | networkPolicy.enabled | bool | `false` | Use the centrally managed policy in kubernetes/network-policies/guacamole-default-deny.yaml. |
+| nodeSelector | object | `{"kubernetes.io/hostname":"workstation"}` | Pin Guacamole and guacd to the workstation node where the target KubeVirt VMs run. |
 | oidc.allowedClockSkew | int | `30` | Allow 30 seconds of clock skew when validating token timestamps. |
 | oidc.authorizationEndpoint | string | `"https://login.microsoftonline.com/c8e5d5f1-237a-45a1-a913-5908b6042e39/oauth2/v2.0/authorize"` | Send browser sign-in requests to the Entra authorization endpoint. |
 | oidc.clientId | string | `"5c6ae6d9-02f1-4eab-88cf-017f6f9fbc7a"` | Use the client ID of the Guacamole application registered in Entra. |
@@ -54,6 +55,7 @@ Settings supplied by LambertLab in [values.yaml](values.yaml).
 | postgresql.auth.existingSecret | string | `"guacamole-postgresql-auth"` | Load PostgreSQL credentials from the existing Kubernetes Secret. |
 | postgresql.auth.username | string | `"guacamole_user"` | Connect using Guacamole's PostgreSQL application account. |
 | postgresql.enabled | bool | `true` | Deploy the bundled PostgreSQL instance for Guacamole. |
+| postgresql.nodeSelector | object | `{"kubernetes.io/hostname":"workstation"}` | Pin Guacamole PostgreSQL to the workstation node alongside the Guacamole deployment. |
 | postgresql.standalone.persistence.enabled | bool | `true` | Persist PostgreSQL data across pod replacements. |
 | postgresql.standalone.persistence.size | string | `"6Gi"` | Request 6 GiB for the PostgreSQL data volume. |
 | postgresql.standalone.persistence.storageClass | string | `"longhorn-retain"` | Use the Longhorn storage class with the Retain reclaim policy. |
