@@ -93,7 +93,7 @@ graph TD
 
         ---
 
-        ArgoCD 10-wave dependency orchestration, Terraform/Ansible automation, and pre-merge CI validation.
+        ArgoCD 10-wave orchestration, Terraform and Ansible automation, and CI validation for manifests and [Helm override documentation](architecture/gitops.md#helm-override-documentation).
 
         [:octicons-arrow-right-24: Explore GitOps](architecture/gitops.md)
 
