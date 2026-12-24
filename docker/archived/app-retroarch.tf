@@ -23,7 +23,7 @@ resource "docker_container" "retroarch" {
   # SHARED MEMORY: 2GB for smooth Wayland frames
   shm_size = 2048
 
-  # PORT MAPPING: Moved to 3005 to avoid your local conflict
+  # Host port 3005 avoids a local port conflict.
   ports {
     internal = 3000
     external = 3005
@@ -47,7 +47,7 @@ resource "docker_container" "retroarch" {
     "DRI_NODE=/dev/dri/renderD128"
   ]
 
-  # STORAGE: Pointing to your ~/services/retroarch structure
+  # Bind-mount the RetroArch service directory.
   mounts {
     target = "/config"
     source = "/home/chris/services/retroarch/config"

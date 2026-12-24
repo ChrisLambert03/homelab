@@ -17,7 +17,7 @@ resource "docker_container" "tdarr_server" {
   restart      = "unless-stopped"
   network_mode = "host"
 
-  # Crucial: Use the provider you passed from the root
+  # Use the Docker provider passed by the root module.
 
   env = [
     "PUID=1000",
@@ -52,18 +52,18 @@ resource "docker_container" "tdarr_server" {
 
   mounts {
     target = "/temp"
-    source = "/mnt/transcode_cache" # Your NVMe "Buffer"
+    source = "/mnt/transcode_cache" # NVMe transcode cache
     type   = "bind"
   }
 
   mounts {
     target = "/media"
-    source = "/mnt/black_drive/data" # Your HDD library
+    source = "/mnt/black_drive/data" # Primary media library
     type   = "bind"
   }
   mounts {
     target = "/more_media"
-    source = "/mnt/blue_drive/data" # Your second HDD library
+    source = "/mnt/blue_drive/data" # Secondary media library
     type   = "bind"
   }
 
@@ -122,7 +122,6 @@ resource "docker_container" "tdarr_node" {
     "NVIDIA_DRIVER_CAPABILITIES=all"
   ]
 
-  # Mounts - Keeping your paths consistent
   mounts {
     target = "/app/configs"
     source = "/home/chris/services/tdarr/node/configs"

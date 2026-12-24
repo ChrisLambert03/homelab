@@ -34,7 +34,7 @@ resource "docker_container" "elasticsearch" {
     internal = 9200
     external = 9200
   }
-  # Elasticsearch transport (for clustering - not needed in single-node mode, but we'll expose it anyway)
+  # Publish the Elasticsearch transport port used for node-to-node communication.
   ports {
     internal = 9300
     external = 9300
