@@ -1,0 +1,96 @@
+---
+- name: Configure static LAN IPs via Netplan and NetworkManager
+  hosts: docker_hosts
+  become: true
+  vars:
+    lan_gateway: 10.0.0.1
+    lan_nameservers:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 10.0.0.1
+    node_network:
+      lenovo:
+        ip: 10.0.0.11/24
+        iface: eno1
+      optiplex:
+        ip: 10.0.0.12/24
+        iface: eno1
+      opti74:
+        ip: 10.0.0.13/24
+        iface: enx00e04c68b94d
+      workstation:
+        ip: 10.0.0.14/24
+        iface: enp5s0
+      opti76:
+        ip: 10.0.0.15/24
+        iface: eno1
+
+  tasks:
+    - name: Disable cloud-init network configuration if cloud-init dir exists
+      ansible.builtin.stat:
+        path: /etc/cloud/cloud.cfg.d
+      register: cloud_cfg_dir
+
+    - name: Write cloud-init network disable file
+      ansible.builtin.copy:
+        dest: /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+        mode: '0644'
+        content: |
+          network: {config: disabled}
+      when: cloud_cfg_dir.stat.exists
+
+    - name: Remove stale cloud-init netplan config
+      ansible.builtin.file:
+        path: /etc/netplan/50-cloud-init.yaml
+        state: absent
+      notify: Apply netplan
+
+    - name: Deploy static Netplan configuration for NetworkManager
+      ansible.builtin.copy:
+        dest: /etc/netplan/01-netcfg.yaml
+        mode: '0600'
+        content: |
+          network:
+            version: 2
+            renderer: NetworkManager
+            ethernets:
+              {{ node_network[inventory_hostname].iface }}:
+                dhcp4: false
+                addresses:
+                  - {{ node_network[inventory_hostname].ip }}
+                routes:
+                  - to: default
+                    via: {{ lan_gateway }}
+                nameservers:
+                  addresses:
+          {% for dns in lan_nameservers %}
+                    - {{ dns }}
+          {% endfor %}
+      notify: Apply netplan
+
+    - name: Flush handlers to apply netplan before cleaning up legacy NM profiles
+      ansible.builtin.meta: flush_handlers
+
+    - name: Ensure netplan NetworkManager connection is active
+      ansible.builtin.command:
+        cmd: "nmcli con up netplan-{{ node_network[inventory_hostname].iface }}"
+      register: nmcli_up
+      changed_when: "'Connection successfully activated' in nmcli_up.stdout"
+
+    - name: Check for legacy Wired connection 1 profile
+      ansible.builtin.command:
+        cmd: nmcli -t -f NAME con show
+      register: nm_cons
+      changed_when: false
+
+    - name: Remove legacy Wired connection 1 profile
+      ansible.builtin.command:
+        cmd: nmcli con delete "Wired connection 1"
+      when: "'Wired connection 1' in nm_cons.stdout_lines"
+      changed_when: true
+
+  handlers:
+    - name: Apply netplan
+      ansible.builtin.command:
+        cmd: netplan apply
+      changed_when: true
