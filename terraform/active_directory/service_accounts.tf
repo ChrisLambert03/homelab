@@ -65,3 +65,19 @@ resource "ad_user" "svc_elastic" {
     ignore_changes = [initial_password, cannot_change_password]
   }
 }
+
+# Endpoint Central Active Directory Integration Service Account
+resource "ad_user" "svc_endpointcentral" {
+  display_name           = "ManageEngine Endpoint Central Service Account"
+  principal_name         = "svc_endpointcentral@lambertlab.us"
+  sam_account_name       = "svc_endpointcentral"
+  container              = ad_ou.service_accounts.dn
+  initial_password       = var.ad_svc_endpointcentral_password
+  enabled                = true
+  password_never_expires = true
+  description            = "Read-only directory account for Endpoint Central AD discovery and sync"
+
+  lifecycle {
+    ignore_changes = [initial_password, cannot_change_password]
+  }
+}

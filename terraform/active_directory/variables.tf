@@ -27,3 +27,9 @@ variable "ad_user_chais_password" {
   type        = string
   sensitive   = true
 }
+
+variable "ad_svc_endpointcentral_password" {
+  description = "Password for svc_endpointcentral service account"
+  type        = string
+  sensitive   = true
+}

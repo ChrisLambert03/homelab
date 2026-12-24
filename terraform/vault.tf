@@ -23,11 +23,12 @@ locals {
   # kibana_system_password     = tostring(data.vault_kv_secret_v2.homelab_secrets.data["kibana_system_password"])
   # elastic_password           = tostring(data.vault_kv_secret_v2.homelab_secrets.data["elastic_password"])
   # fleet_server_service_token = tostring(data.vault_kv_secret_v2.homelab_secrets.data["fleet_server_service_token"])
-  ad_svc_terraform_password  = tostring(data.vault_kv_secret_v2.homelab_secrets.data["ad_svc_terraform_password"])
-  ad_svc_guacamole_password  = tostring(data.vault_kv_secret_v2.homelab_secrets.data["ad_svc_guacamole_password"])
-  ad_svc_domainjoin_password = tostring(data.vault_kv_secret_v2.homelab_secrets.data["ad_svc_domainjoin_password"])
-  ad_svc_elastic_password    = tostring(data.vault_kv_secret_v2.homelab_secrets.data["ad_svc_elastic_password"])
-  ad_user_chais_password     = tostring(data.vault_kv_secret_v2.homelab_secrets.data["ad_user_chais_password"])
+  ad_svc_terraform_password       = tostring(data.vault_kv_secret_v2.homelab_secrets.data["ad_svc_terraform_password"])
+  ad_svc_guacamole_password       = tostring(data.vault_kv_secret_v2.homelab_secrets.data["ad_svc_guacamole_password"])
+  ad_svc_domainjoin_password      = tostring(data.vault_kv_secret_v2.homelab_secrets.data["ad_svc_domainjoin_password"])
+  ad_svc_elastic_password         = tostring(data.vault_kv_secret_v2.homelab_secrets.data["ad_svc_elastic_password"])
+  ad_svc_endpointcentral_password = tostring(data.vault_kv_secret_v2.homelab_secrets.data["ad_svc_endpointcentral_password"])
+  ad_user_chais_password          = tostring(data.vault_kv_secret_v2.homelab_secrets.data["ad_user_chais_password"])
 
   # Configuration
   homlab_domain = tostring(data.vault_kv_secret_v2.homelab_secrets.data["homlab_domain"])
