@@ -27,7 +27,7 @@ metadata:
 spec:
   ipAllowList:
     sourceRange:
-      # --- Your Everyday Portable Devices ---
+      # --- Portable devices ---
       - "100.79.4.92/32" # laptop (msi)
       - "100.65.219.6/32" # phone (iphone-15-pro)
       - "127.0.0.1/32" # localhost
@@ -37,7 +37,7 @@ spec:
       # --- End-User IPs (Jellyfin/Media Access) ---
       - "100.69.253.61/32" # end user ip
       - "100.90.167.4/32" # end user ip
-      # --- Personal Assistant AI (Oracle) ---
+      # --- Oracle-hosted services ---
       - "100.77.96.41/32" # muse
 ---
 apiVersion: traefik.io/v1alpha1
@@ -57,6 +57,6 @@ spec:
       - "100.65.219.6/32" # phone
       - "100.124.184.120/32" # pihole container
       - "100.72.112.61/32" # workstation windows
-      - "100.77.96.41/32" # muse (personal assistant AI)
+      - "100.77.96.41/32" # muse
       - "127.0.0.1/32" # localhost (internal cluster traffic)
       - "10.244.0.0/16" # vanilla k8s cluster internal / pod / cni hairpinned loopback traffic
