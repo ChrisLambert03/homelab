@@ -73,6 +73,7 @@ spec:
         labels:
           app.kubernetes.io/name: fleet-server
       spec:
+        hostname: fleet-server
         serviceAccountName: fleet-server
         automountServiceAccountToken: true
         securityContext:
@@ -84,21 +85,6 @@ spec:
               # Use that store for both the internal service and the Traefik endpoint.
               - name: FLEET_SERVER_ELASTICSEARCH_CA
                 value: ""
-            volumeMounts:
-              - name: etc-mid
-                mountPath: /etc/machine-id
-                readOnly: true
-              - name: os-release
-                mountPath: /etc/os-release
-                readOnly: true
         volumes:
           - name: agent-data
             emptyDir: {}
-          - name: etc-mid
-            hostPath:
-              path: /etc/machine-id
-              type: File
-          - name: os-release
-            hostPath:
-              path: /usr/lib/os-release
-              type: File
