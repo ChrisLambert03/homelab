@@ -1492,7 +1492,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
 * <strong>Kernel EDR (<code>Elastic Defend</code>):</strong> Workstations run GPO-deployed Elastic Defend to stream real-time process execution trees, DLL loads, filesystem mutations, and socket-level network attribution directly into Kibana Security detection rules.</p>
 <h3 id="tier-3-tier-4-kubernetes-infrastructure-wireguard-gelf-streaming">Tier 3 &amp; Tier 4: Kubernetes Infrastructure &amp; WireGuard GELF Streaming</h3>
 <ul>
-<li><strong>Cluster &amp; Host Coverage:</strong> A <code>kube-system</code> DaemonSet collects host syslog/auth telemetry, systemd health, container logs, and <code>kube-state-metrics</code> resource telemetry across all 4 nodes. Both <code>agent-pernode-elastic-agent</code> and <code>fleet-server</code> mount the host <code>/etc/machine-id</code> and <code>/usr/lib/os-release</code> → <code>/etc/os-release</code> (<code>readOnly: true</code>) so ECS <code>host.id</code> and <code>host.os.*</code> reflect each underlying Ubuntu node rather than the RHEL-based container image, and <code>agent-pernode-elastic-agent</code> enables <code>hostPID: true</code>, <code>privileged: true</code>, and read-only <code>/sys/firmware/dmi/tables</code> and <code>/var/lib/dpkg</code> mounts so Osquery can inspect host processes, listening sockets, SMBIOS hardware metadata, and installed APT packages.</li>
+<li><strong>Cluster &amp; Host Coverage:</strong> A <code>kube-system</code> DaemonSet collects host syslog/auth telemetry, systemd health, container logs, and <code>kube-state-metrics</code> resource telemetry across all 4 nodes. <code>agent-pernode-elastic-agent</code> mounts the host <code>/etc/machine-id</code> and <code>/usr/lib/os-release</code> → <code>/etc/os-release</code> (<code>readOnly: true</code>) so ECS <code>host.id</code> and <code>host.os.*</code> reflect each underlying Ubuntu node rather than the RHEL-based container image, and enables <code>hostPID: true</code>, <code>privileged: true</code>, and read-only <code>/sys/firmware/dmi/tables</code> and <code>/var/lib/dpkg</code> mounts so Osquery can inspect host processes, listening sockets, SMBIOS hardware metadata, and installed APT packages. <code>fleet-server</code> sets <code>hostname: fleet-server</code> without host identity mounts so it remains distinct from underlying Kubernetes nodes in Elastic Security Entity Store.</li>
 <li><strong>Cross-Node Docker GELF Ingestion:</strong> Logstash binds on <code>hostNetwork</code> port <code>12201</code> on <code>workstation</code> so remote hosts (e.g., <code>lenovo</code>) stream container logs over the encrypted Tailscale mesh without wearing out local host SSDs.</li>
 </ul>
 <hr />
@@ -1554,7 +1554,7 @@ Hold "Alt" / "Option" to enable pan &amp; zoom
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 13:26:30 UTC">December 10, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 24, 2026 06:52:35 UTC">December 24, 2026</span>
   </span>
 
     
