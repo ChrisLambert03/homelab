@@ -1,0 +1,127 @@
+---
+# Baseline host/node-level file hardening for kubeadm Kubernetes nodes.
+# Aligns with Center for Internet Security (CIS) Kubernetes Benchmark and Trivy
+# Aqua Vulnerability Database (AVD) host file permission checks without restarting services.
+- name: Harden Kubernetes node file permissions and ownership
+  hosts: all:!lenovo
+  become: true
+  gather_facts: false
+
+  vars:
+    k8s_kubelet_unit_candidates:
+      - /usr/lib/systemd/system/kubelet.service.d/10-kubeadm.conf
+      - /etc/systemd/system/kubelet.service.d/10-kubeadm.conf
+      - /usr/lib/systemd/system/kubelet.service
+      - /lib/systemd/system/kubelet.service
+      - /etc/systemd/system/kubelet.service
+    k8s_kubeconfig_files:
+      - /etc/kubernetes/admin.conf
+      - /etc/kubernetes/scheduler.conf
+      - /etc/kubernetes/controller-manager.conf
+      - /etc/kubernetes/kubelet.conf
+    k8s_static_pod_manifests:
+      - /etc/kubernetes/manifests/kube-apiserver.yaml
+      - /etc/kubernetes/manifests/kube-controller-manager.yaml
+      - /etc/kubernetes/manifests/kube-scheduler.yaml
+      - /etc/kubernetes/manifests/etcd.yaml
+
+  tasks:
+    - name: Check kubelet config.yaml
+      ansible.builtin.stat:
+        path: /var/lib/kubelet/config.yaml
+      register: kubelet_config_stat
+
+    - name: Enforce 0600 root:root on kubelet config.yaml
+      ansible.builtin.file:
+        path: /var/lib/kubelet/config.yaml
+        owner: root
+        group: root
+        mode: "0600"
+      when: kubelet_config_stat.stat.exists
+
+    - name: Check kubelet systemd service and drop-in files
+      ansible.builtin.stat:
+        path: "{{ item }}"
+      loop: "{{ k8s_kubelet_unit_candidates }}"
+      register: kubelet_unit_stats
+
+    - name: Enforce 0600 root:root on kubelet service files
+      ansible.builtin.file:
+        path: "{{ item.item }}"
+        owner: root
+        group: root
+        mode: "0600"
+      loop: "{{ kubelet_unit_stats.results }}"
+      loop_control:
+        label: "{{ item.item }}"
+      when: item.stat.exists and not item.stat.islnk
+
+    - name: Check Kubernetes kubeconfig files
+      ansible.builtin.stat:
+        path: "{{ item }}"
+      loop: "{{ k8s_kubeconfig_files }}"
+      register: kubeconfig_stats
+
+    - name: Enforce 0600 root:root on kubeconfig files
+      ansible.builtin.file:
+        path: "{{ item.item }}"
+        owner: root
+        group: root
+        mode: "0600"
+      loop: "{{ kubeconfig_stats.results }}"
+      loop_control:
+        label: "{{ item.item }}"
+      when: item.stat.exists
+
+    - name: Check control-plane static pod manifests
+      ansible.builtin.stat:
+        path: "{{ item }}"
+      loop: "{{ k8s_static_pod_manifests }}"
+      register: manifest_stats
+
+    - name: Enforce 0600 root:root on static pod manifests
+      ansible.builtin.file:
+        path: "{{ item.item }}"
+        owner: root
+        group: root
+        mode: "0600"
+      loop: "{{ manifest_stats.results }}"
+      loop_control:
+        label: "{{ item.item }}"
+      when: item.stat.exists
+
+    - name: Find Kubernetes PKI files
+      ansible.builtin.find:
+        paths: /etc/kubernetes/pki
+        recurse: true
+        file_type: file
+        hidden: false
+      register: pki_files
+
+    - name: Enforce 0600 root:root on PKI certs and private keys
+      ansible.builtin.file:
+        path: "{{ item.path }}"
+        owner: root
+        group: root
+        mode: "0600"
+      loop: "{{ pki_files.files }}"
+      loop_control:
+        label: "{{ item.path }}"
+
+    - name: Find CNI configuration files
+      ansible.builtin.find:
+        paths: /etc/cni/net.d
+        recurse: false
+        file_type: file
+        hidden: true
+      register: cni_files
+
+    - name: Enforce 0600 root:root on CNI configuration files
+      ansible.builtin.file:
+        path: "{{ item.path }}"
+        owner: root
+        group: root
+        mode: "0600"
+      loop: "{{ cni_files.files }}"
+      loop_control:
+        label: "{{ item.path }}"

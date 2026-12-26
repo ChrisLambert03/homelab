@@ -31,6 +31,7 @@ Bare-metal provisioning generally follows the order below to satisfy playbook de
 - **`restart-docker.yml`**: Safely restarts daemons after configuration changes.
 
 ### 4. Routine Maintenance
+- **`harden-k8s-nodes.yml`**: Baseline host/node-level file hardening (`0600 root:root`) across all cluster nodes (`all:!lenovo`), aligned with Center for Internet Security (CIS) Kubernetes Benchmark and Trivy Aqua Vulnerability Database (AVD) checks for PKI files, kubelet `config.yaml`, `10-kubeadm.conf`, kubeconfigs, static pod manifests, and CNI configs.
 - **`update.yml`**: Triggers `apt update && apt upgrade` across the fleet.
 - **`prune-crictl-images.yml`**: Prunes unused `containerd` images via `crictl rmi --prune` across all Kubernetes cluster nodes (`all:!lenovo`) and reports before/after root disk usage.
 
