@@ -168,9 +168,9 @@ Standalone node services, containers, and network appliances mapped into Kuberne
 ### 9. Zero-Trust Network Policies
 **Namespace:** Cluster-wide (`kubernetes/network-policies`) · **AppProject:** `security` · **Wave:** `Wave 1` · <span class="pill pill-ephemeral">Ephemeral</span>
 
-Declarative namespace-level network isolation rules enforcing default-deny ingress semantics across `security`, `media`, `observability`, and `gaming` namespaces.
+Declarative namespace-level network isolation rules enforcing default-deny ingress semantics across `security`, `headlamp`, `trivy-system`, `external-secrets`, `guacamole`, `media`, `observability`, and `gaming` namespaces.
 
 ??? note "Policy Rules & Exceptions"
     * Enforces `policyTypes: [Ingress]` across target namespaces to restrict unauthorized lateral pod-to-pod movement while preserving outbound egress and DNS functionality.
-    * Allows cross-namespace ingress exclusively from `traefik` and CoreDNS (`kube-system`).
+    * Allows cross-namespace ingress exclusively from `traefik` and CoreDNS (`kube-system`), with targeted exceptions such as `external-secrets` → `vault:8200/TCP` (`security-vault-allow`).
     * Dedicated gaming policy (`gaming-default-deny`) allows incoming player traffic on ports `8211/UDP`, `25575/TCP`, and `8212/TCP` from `0.0.0.0/0` directly to the Palworld LoadBalancer VIP (`10.0.0.205`).

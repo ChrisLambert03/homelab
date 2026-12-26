@@ -1,0 +1,21 @@
+---
+# Allow External Secrets Operator to reach Vault API for secret syncing.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: security-vault-allow
+  namespace: security
+spec:
+  podSelector:
+    matchLabels:
+      app: vault
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: external-secrets
+      ports:
+        - port: 8200
+          protocol: TCP
