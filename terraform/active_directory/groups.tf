@@ -89,6 +89,24 @@ resource "ad_group" "gpo_elastic_agent_workstations" {
   description      = "Security group for Elastic Agent enrollment and hardening GPO targeting on workstations"
 }
 
+resource "ad_group" "gpo_workstation_security_policy" {
+  name             = "GPO-Workstation-Security-Policy"
+  sam_account_name = "GPO-Workstation-Security-Policy"
+  scope            = "global"
+  category         = "security"
+  container        = ad_ou.groups.dn
+  description      = "Security group for workstation account, UAC, logon, and protocol security GPO targeting"
+}
+
+resource "ad_group" "gpo_workstation_audit_logging" {
+  name             = "GPO-Workstation-Audit-Logging"
+  sam_account_name = "GPO-Workstation-Audit-Logging"
+  scope            = "global"
+  category         = "security"
+  container        = ad_ou.groups.dn
+  description      = "Security group for workstation PowerShell script block and security audit logging GPO targeting"
+}
+
 resource "ad_group" "jellyfin_admins" {
   name             = "Jellyfin-Admins"
   sam_account_name = "Jellyfin-Admins"
