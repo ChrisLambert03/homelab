@@ -30,6 +30,11 @@ spec:
       domain:
         machine:
           type: q35
+        firmware:
+          bootloader:
+            efi:
+              secureBoot: true
+              persistent: true
         cpu:
           sockets: 1
           cores: 4
@@ -45,6 +50,8 @@ spec:
         features:
           acpi: {}
           apic: {}
+          smm:
+            enabled: true
           hyperv:
             relaxed: {}
             vapic: {}
