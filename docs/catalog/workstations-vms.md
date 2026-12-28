@@ -98,7 +98,7 @@ Domain-joined on-premises reporting portal (`OU=Servers`) hosting interactive Po
 ??? note "Hardware, Storage & Golden Image"
     * **Hardware Profile:** 4 vCPU, 8 GiB RAM, host-passthrough CPU topology (`timezone: America/New_York`).
     * **Storage Backend:** Dedicated 80 GB iSCSI block LUN (`iqn.2026-11.us.lambertlab:pbirs01-boot`) on TerraMaster SAN; unattended `sysprep-disk` (`win2025-unattend-secret`) and `nas-isos-virtio-pvc`.
-    * **Published Dashboards:** `Homelab Nodes Overview` (sourced from Elasticsearch ES\|QL `/_query?format=json` via a scoped read-only API key stored in Vault, with hourly scheduled refresh and `Physical Node` vs. `VM Guest` filtering).
+    * **Published Dashboards:** `Homelab Nodes Overview` (`metrics-system.*`) and `AD Identity and Group Explorer` (`logs-entityanalytics_ad.*`, scoped to custom OUs with searchable group/user slicers and EST timestamps), both sourced from Elasticsearch ES\|QL `/_query?format=json` via a scoped read-only API key stored in Vault with hourly scheduled refresh.
     * Baseline generalized image available at `/Volume4/images/win2025-golden.qcow2`.
 
 ---
