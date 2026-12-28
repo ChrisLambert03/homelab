@@ -89,6 +89,15 @@ resource "ad_group" "gpo_elastic_agent_workstations" {
   description      = "Security group for Elastic Agent enrollment and hardening GPO targeting on workstations"
 }
 
+resource "ad_group" "gpo_uems_agent_workstations" {
+  name             = "GPO-UEMS-Agent-Workstations"
+  sam_account_name = "GPO-UEMS-Agent-Workstations"
+  scope            = "global"
+  category         = "security"
+  container        = ad_ou.groups.dn
+  description      = "Security group for ManageEngine Endpoint Central agent enrollment GPO targeting on workstations"
+}
+
 resource "ad_group" "gpo_workstation_security_policy" {
   name             = "GPO-Workstation-Security-Policy"
   sam_account_name = "GPO-Workstation-Security-Policy"
