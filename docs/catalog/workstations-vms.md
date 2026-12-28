@@ -25,7 +25,7 @@ This section documents the virtual machines, edge routing firewalls, and remote 
 Primary Domain Controller providing Active Directory Domain Services (AD DS), DNS, Kerberos authentication, and LDAPS (`:636`).
 
 ??? note "Hardware, Storage & Identity Configuration"
-    * **Hardware Profile:** 4 vCPU, 8 GiB RAM, host-passthrough CPU topology.
+    * **Hardware Profile:** 4 vCPU, 8 GiB RAM, host-passthrough CPU topology, **OVMF UEFI Secure Boot** with persistent EFI NVRAM (`longhorn`) and SMM enabled (`q35`).
     * **Storage Backend:** Dedicated 80 GB raw iSCSI block LUN (`iqn.2026-09.us.lambertlab:dc01-disk`) on TerraMaster SAN.
     * Red Hat VirtIO paravirtualized SCSI storage (`viostor`) and network (`NetKVM`) drivers.
     * VirtIO USB tablet device for pixel-perfect VNC mouse coordination.
@@ -98,6 +98,7 @@ Domain-joined on-premises reporting portal (`OU=Servers`) hosting interactive Po
 ??? note "Hardware, Storage & Golden Image"
     * **Hardware Profile:** 4 vCPU, 8 GiB RAM, host-passthrough CPU topology (`timezone: America/New_York`).
     * **Storage Backend:** Dedicated 80 GB iSCSI block LUN (`iqn.2026-11.us.lambertlab:pbirs01-boot`) on TerraMaster SAN; unattended `sysprep-disk` (`win2025-unattend-secret`) and `nas-isos-virtio-pvc`.
+    * **Published Dashboards:** `Homelab Nodes Overview` (sourced from Elasticsearch ES\|QL `/_query?format=json` via a scoped read-only API key stored in Vault, with hourly scheduled refresh and `Physical Node` vs. `VM Guest` filtering).
     * Baseline generalized image available at `/Volume4/images/win2025-golden.qcow2`.
 
 ---
