@@ -8,6 +8,9 @@ metadata:
     argocd.argoproj.io/sync-wave: "3"
 spec:
   secretName: lambertlab-wildcard-tls
+  privateKey:
+    algorithm: ECDSA
+    rotationPolicy: Always
   issuerRef:
     name: letsencrypt-production
     kind: ClusterIssuer

@@ -14,6 +14,10 @@ spec:
       name: letsencrypt-production-account-key
     solvers:
       - dns01:
+          # Bypass cluster split-horizon CoreDNS for ACME DNS-01 propagation checks.
+          nameservers:
+            - 1.1.1.1:53
+            - 8.8.8.8:53
           cloudflare:
             apiTokenSecretRef:
               name: cloudflare-api-token-secret
