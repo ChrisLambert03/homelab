@@ -17,7 +17,7 @@ This section details the foundational control plane components, software-defined
 | **CoreDNS AD Forwarder** | `kube-system` | Config Patch | `Wave 4` | `ad.lambertlab.us:53` → `10.10.0.10` |
 | **Tailscale Operator & Router** | `tailscale` | Helm `1.106.6` | `Wave 7` | `k8s-ovn-ad-vpc` (`10.10.0.0/24`) |
 | **NVIDIA GPU Operator** | `gpu-operator` | Helm | `Wave 5` | `workstation` RTX A4500 |
-| **Longhorn CSI** | `longhorn-system` | Helm `1.13.0` | `Wave 3` | `https://longhorn.lambertlab.us` |
+| **Longhorn CSI** | `longhorn-system` | Helm `1.13.1` | `Wave 3` | `https://longhorn.lambertlab.us` |
 | **KubeVirt & CDI** | `kubevirt` / `cdi` | `v1.10.0` / `v1.66.1` | `Wave 5 / 6` | `https://cdi.lambertlab.us` |
 | **TerraMaster TOS** | `external` | Appliance OS | `Wave 7` | `https://nas.lambertlab.us` |
 | **ECK Operator** | `observability` | Helm `3.5.0` | `Wave 5` | Elastic CRDs |
@@ -143,7 +143,7 @@ Automates management of NVIDIA software components on GPU worker nodes (`worksta
 ---
 
 ### 9. Longhorn Distributed Block Storage
-**Namespace:** `longhorn-system` · **Version:** Helm `1.13.0` · **Wave:** `Wave 3` · **Endpoint:** `https://longhorn.lambertlab.us` · <span class="pill pill-longhorn">Longhorn CSI</span>
+**Namespace:** `longhorn-system` · **Version:** Helm `1.13.1` · **Wave:** `Wave 3` · **Endpoint:** `https://longhorn.lambertlab.us` · <span class="pill pill-longhorn">Longhorn CSI</span>
 
 Highly available, distributed cloud-native block storage across node SSDs/NVMes.
 
@@ -151,7 +151,7 @@ Highly available, distributed cloud-native block storage across node SSDs/NVMes.
     * Synchronous block replication (2x–3x) across physical node SSDs/NVMes.
     * Custom StorageClass `longhorn-retain` with `reclaimPolicy: Retain` protecting databases and stateful volume claims from accidental deletion.
     * Automated snapshot scheduling and volume backup integration.
-    * Deployed via upstream Helm chart (`longhorn:1.13.0`) with `preUpgradeChecker.jobEnabled: false` per [Longhorn Argo CD guidelines](https://longhorn.io/docs/1.13.0/deploy/install/install-with-argocd/).
+    * Deployed via upstream Helm chart (`longhorn:1.13.1`) with `preUpgradeChecker.jobEnabled: false` per [Longhorn Argo CD guidelines](https://longhorn.io/docs/1.13.1/deploy/install/install-with-argocd/).
 
 ---
 
