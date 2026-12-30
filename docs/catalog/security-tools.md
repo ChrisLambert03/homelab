@@ -9,7 +9,7 @@ This section documents secrets orchestration, centralized Security Information a
 | Service | Namespace / Host | Sync Wave | Endpoint | Storage |
 | :--- | :--- | :--- | :--- | :--- |
 | **HashiCorp Vault** | `security` | `Wave 5` | `https://vault.lambertlab.us` | <span class="pill pill-longhorn">Longhorn 1 GiB</span> |
-| **External Secrets Operator** | `external-secrets` (`v2.15.0`) | `Wave 5 / 6` | In-Cluster API (`vault-backend`) | <span class="pill pill-ephemeral">Ephemeral</span> |
+| **External Secrets Operator** | `external-secrets` (`v3.0.0`) | `Wave 5 / 6` | In-Cluster API (`vault-backend`) | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **OAuth2-Proxy** | `security` | `Wave 6` | `https://auth.lambertlab.us` | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **Aqua Trivy Operator** | `trivy-system` (`0.39.0`) | `Wave 6` | Headlamp (`headlamp_trivy`) | <span class="pill pill-ephemeral">Ephemeral (24h TTL)</span> |
 | **Kyverno Policy Engine** | `kyverno` (`3.10.0`) | `Wave 6` | In-Cluster Admission & `PolicyReport` | <span class="pill pill-ephemeral">Ephemeral</span> |
@@ -38,7 +38,7 @@ Centralized cryptographic secrets engine and identity broker.
 ---
 
 ### 2. External Secrets Operator (ESO)
-**Namespace:** `external-secrets` · **Version:** Helm `v2.15.0` · **Waves:** `Wave 5` (Operator), `Wave 6` (`ClusterSecretStore` & `ExternalSecret`) · <span class="pill pill-ephemeral">Ephemeral</span>
+**Namespace:** `external-secrets` · **Version:** Helm `v3.0.0` · **Waves:** `Wave 5` (Operator), `Wave 6` (`ClusterSecretStore` & `ExternalSecret`) · <span class="pill pill-ephemeral">Ephemeral</span>
 
 Kubernetes operator dynamically synchronizing external secret backends into native Kubernetes Secret objects.
 
