@@ -2,4 +2,4 @@
 # Docs metadata. Argo CD pins the deployed chart version.
 apiVersion: v2
 name: kube-ovn
-version: v1.17.2
+version: v1.17.5

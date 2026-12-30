@@ -12,7 +12,7 @@ This section details the foundational control plane components, software-defined
 | **Headlamp** | `headlamp` | Helm `0.47.0` | `Wave 7` | `https://headlamp.lambertlab.us` |
 | **Traefik Ingress** | `kube-system` | Helm `43.4.0` | `Wave 5 / 6` | Ports `80`, `443` (Edge) |
 | **Cert-Manager** | `cert-manager` | Helm `v1.22.0` | `Wave 5 / 6` | `*.lambertlab.us` ACME DNS-01 |
-| **Kube-OVN** | `kube-system` / `vms` | Helm `v1.17.2` | `Wave 3 / 4` | `ovn-ad-vpc` (`10.10.0.0/24`) |
+| **Kube-OVN** | `kube-system` / `vms` | Helm `v1.17.5` | `Wave 3 / 4` | `ovn-ad-vpc` (`10.10.0.0/24`) |
 | **Multus CNI** | `kube-system` | Helm `v4.3.104` | `Wave 2` | Multi-network NADs |
 | **CoreDNS AD Forwarder** | `kube-system` | Config Patch | `Wave 4` | `ad.lambertlab.us:53` → `10.10.0.10` |
 | **Tailscale Operator & Router** | `tailscale` | Helm `1.106.6` | `Wave 7` | `k8s-ovn-ad-vpc` (`10.10.0.0/24`) |
@@ -79,7 +79,7 @@ Automated TLS x509 certificate management via Let's Encrypt ACME.
 ---
 
 ### 4. Kube-OVN Software-Defined L2 VPC (`ovn-ad-vpc`)
-**Namespaces:** `kube-system` (Engine) & `vms` (Networks) · **Version:** Helm `v1.17.2` · **Waves:** `Wave 3` (Engine), `Wave 4` (Subnets & NADs) · <span class="pill pill-ephemeral">Ephemeral</span>
+**Namespaces:** `kube-system` (Engine) & `vms` (Networks) · **Version:** Helm `v1.17.5` · **Waves:** `Wave 3` (Engine), `Wave 4` (Subnets & NADs) · <span class="pill pill-ephemeral">Ephemeral</span>
 
 Software-Defined Networking (SDN) overlay providing isolated Layer 2 VPCs, embedded IPAM, and Geneve UDP encapsulation.
 
