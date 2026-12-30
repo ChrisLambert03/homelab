@@ -79,7 +79,7 @@
 <meta property="twitter:description" content="Hybrid Cloud, KubeVirt, and GitOps Infrastructure Documentation" />
 <meta property="twitter:image" content="https://docs.lambertlab.us/assets/images/social/catalog/infrastructure.png" />
 <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -1617,7 +1617,7 @@
 <tr>
 <td style="text-align: left;"><strong>Longhorn CSI</strong></td>
 <td style="text-align: left;"><code>longhorn-system</code></td>
-<td style="text-align: left;">Helm <code>1.13.0</code></td>
+<td style="text-align: left;">Helm <code>1.13.1</code></td>
 <td style="text-align: left;"><code>Wave 3</code></td>
 <td style="text-align: left;"><code>https://longhorn.lambertlab.us</code></td>
 </tr>
@@ -1781,7 +1781,7 @@
 </details>
 <hr />
 <h3 id="9-longhorn-distributed-block-storage">9. Longhorn Distributed Block Storage</h3>
-<p><strong>Namespace:</strong> <code>longhorn-system</code> · <strong>Version:</strong> Helm <code>1.13.0</code> · <strong>Wave:</strong> <code>Wave 3</code> · <strong>Endpoint:</strong> <code>https://longhorn.lambertlab.us</code> · <span class="pill pill-longhorn">Longhorn CSI</span></p>
+<p><strong>Namespace:</strong> <code>longhorn-system</code> · <strong>Version:</strong> Helm <code>1.13.1</code> · <strong>Wave:</strong> <code>Wave 3</code> · <strong>Endpoint:</strong> <code>https://longhorn.lambertlab.us</code> · <span class="pill pill-longhorn">Longhorn CSI</span></p>
 <p>Highly available, distributed cloud-native block storage across node SSDs/NVMes.</p>
 <details class="note">
 <summary>Replication, Retain Policy &amp; ArgoCD Config</summary>
@@ -1789,7 +1789,7 @@
 <li>Synchronous block replication (2x–3x) across physical node SSDs/NVMes.</li>
 <li>Custom StorageClass <code>longhorn-retain</code> with <code>reclaimPolicy: Retain</code> protecting databases and stateful volume claims from accidental deletion.</li>
 <li>Automated snapshot scheduling and volume backup integration.</li>
-<li>Deployed via upstream Helm chart (<code>longhorn:1.13.0</code>) with <code>preUpgradeChecker.jobEnabled: false</code> per <a href="https://longhorn.io/docs/1.13.0/deploy/install/install-with-argocd/">Longhorn Argo CD guidelines</a>.</li>
+<li>Deployed via upstream Helm chart (<code>longhorn:1.13.1</code>) with <code>preUpgradeChecker.jobEnabled: false</code> per <a href="https://longhorn.io/docs/1.13.1/deploy/install/install-with-argocd/">Longhorn Argo CD guidelines</a>.</li>
 </ul>
 </details>
 <hr />
@@ -1883,7 +1883,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 06:00:13 UTC">December 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 06:09:15 UTC">December 30, 2026</span>
   </span>
 
     
