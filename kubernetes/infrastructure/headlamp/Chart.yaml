@@ -2,4 +2,4 @@
 # Docs metadata. Argo CD pins the deployed chart version.
 apiVersion: v2
 name: headlamp
-version: 0.46.0
+version: 0.47.0

@@ -9,7 +9,7 @@ This section details the foundational control plane components, software-defined
 | Component | Namespace | Version | Sync Wave | Endpoint / Scope |
 | :--- | :--- | :--- | :--- | :--- |
 | **ArgoCD HA** | `argocd` | Helm HA | `Wave 7` (`0` AppProjects) | `https://argocd.lambertlab.us` |
-| **Headlamp** | `headlamp` | Helm `0.46.0` | `Wave 7` | `https://headlamp.lambertlab.us` |
+| **Headlamp** | `headlamp` | Helm `0.47.0` | `Wave 7` | `https://headlamp.lambertlab.us` |
 | **Traefik Ingress** | `kube-system` | Helm `43.0.0` | `Wave 5 / 6` | Ports `80`, `443` (Edge) |
 | **Cert-Manager** | `cert-manager` | Helm `v1.21.3` | `Wave 5 / 6` | `*.lambertlab.us` ACME DNS-01 |
 | **Kube-OVN** | `kube-system` / `vms` | Helm `v1.17.2` | `Wave 3 / 4` | `ovn-ad-vpc` (`10.10.0.0/24`) |
@@ -43,7 +43,7 @@ GitOps continuous delivery engine reconciling cluster state against `origin/main
 ---
 
 ### 1a. Headlamp Kubernetes Web UI
-**Namespace:** `headlamp` · **Version:** Helm `0.46.0` · **Wave:** `Wave 7` · **Endpoint:** `https://headlamp.lambertlab.us` · <span class="pill pill-ephemeral">Ephemeral</span>
+**Namespace:** `headlamp` · **Version:** Helm `0.47.0` · **Wave:** `Wave 7` · **Endpoint:** `https://headlamp.lambertlab.us` · <span class="pill pill-ephemeral">Ephemeral</span>
 
 Extensible Kubernetes cluster dashboard for inspecting workloads, pods, logs, CRDs, and events.
 
