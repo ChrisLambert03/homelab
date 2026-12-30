@@ -11,7 +11,7 @@ This section documents secrets orchestration, centralized Security Information a
 | **HashiCorp Vault** | `security` | `Wave 5` | `https://vault.lambertlab.us` | <span class="pill pill-longhorn">Longhorn 1 GiB</span> |
 | **External Secrets Operator** | `external-secrets` (`v2.15.0`) | `Wave 5 / 6` | In-Cluster API (`vault-backend`) | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **OAuth2-Proxy** | `security` | `Wave 6` | `https://auth.lambertlab.us` | <span class="pill pill-ephemeral">Ephemeral</span> |
-| **Aqua Trivy Operator** | `trivy-system` (`0.38.1`) | `Wave 6` | Headlamp (`headlamp_trivy`) | <span class="pill pill-ephemeral">Ephemeral (24h TTL)</span> |
+| **Aqua Trivy Operator** | `trivy-system` (`0.39.0`) | `Wave 6` | Headlamp (`headlamp_trivy`) | <span class="pill pill-ephemeral">Ephemeral (24h TTL)</span> |
 | **Kyverno Policy Engine** | `kyverno` (`3.10.0`) | `Wave 6` | In-Cluster Admission & `PolicyReport` | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **Policy Reporter UI** | `kyverno` (`3.11.2`) | `Wave 7` | `https://policy-reporter.lambertlab.us` | <span class="pill pill-ephemeral">Ephemeral</span> |
 | **Elastic Stack & Agent** | `observability` / `kube-system` | `Wave 5–9` | `https://kibana.lambertlab.us` | <span class="pill pill-nvme">Local NVMe (`workstation`)</span> |
@@ -63,7 +63,7 @@ Zero-Trust authentication gateway leveraging Microsoft Entra ID (OIDC) to protec
 ---
 
 ### 3a. Aqua Trivy Operator (Continuous Vulnerability & Config Auditing)
-**Namespace:** `trivy-system` · **Version:** Helm `0.38.1` (App `0.36.1`) · **Wave:** `Wave 6` · <span class="pill pill-ephemeral">Ephemeral (24h TTL)</span>
+**Namespace:** `trivy-system` · **Version:** Helm `0.39.0` (App `0.37.0`) · **Wave:** `Wave 6` · <span class="pill pill-ephemeral">Ephemeral (24h TTL)</span>
 
 In-cluster continuous vulnerability, configuration audit, exposed secret, and RBAC assessment scanner emitting native Kubernetes CRDs (`VulnerabilityReport`, `ConfigAuditReport`, `ExposedSecretReport`, `RbacAssessmentReport`).
 
