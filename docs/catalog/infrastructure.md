@@ -11,7 +11,7 @@ This section details the foundational control plane components, software-defined
 | **ArgoCD HA** | `argocd` | Helm HA | `Wave 7` (`0` AppProjects) | `https://argocd.lambertlab.us` |
 | **Headlamp** | `headlamp` | Helm `0.47.0` | `Wave 7` | `https://headlamp.lambertlab.us` |
 | **Traefik Ingress** | `kube-system` | Helm `43.4.0` | `Wave 5 / 6` | Ports `80`, `443` (Edge) |
-| **Cert-Manager** | `cert-manager` | Helm `v1.21.3` | `Wave 5 / 6` | `*.lambertlab.us` ACME DNS-01 |
+| **Cert-Manager** | `cert-manager` | Helm `v1.22.0` | `Wave 5 / 6` | `*.lambertlab.us` ACME DNS-01 |
 | **Kube-OVN** | `kube-system` / `vms` | Helm `v1.17.2` | `Wave 3 / 4` | `ovn-ad-vpc` (`10.10.0.0/24`) |
 | **Multus CNI** | `kube-system` | Helm `v4.3.104` | `Wave 2` | Multi-network NADs |
 | **CoreDNS AD Forwarder** | `kube-system` | Config Patch | `Wave 4` | `ad.lambertlab.us:53` → `10.10.0.10` |
@@ -67,7 +67,7 @@ Cluster edge reverse proxy terminating external client TLS and enforcing securit
 ---
 
 ### 3. Cert-Manager
-**Namespace:** `cert-manager` · **Version:** Helm `v1.21.3` · **Waves:** `Wave 5` (Operator), `Wave 6` (`ClusterIssuer` & Certificate) · <span class="pill pill-ephemeral">Ephemeral</span>
+**Namespace:** `cert-manager` · **Version:** Helm `v1.22.0` · **Waves:** `Wave 5` (Operator), `Wave 6` (`ClusterIssuer` & Certificate) · <span class="pill pill-ephemeral">Ephemeral</span>
 
 Automated TLS x509 certificate management via Let's Encrypt ACME.
 
