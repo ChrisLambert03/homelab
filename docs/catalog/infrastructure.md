@@ -22,7 +22,7 @@ This section details the foundational control plane components, software-defined
 | **TerraMaster TOS** | `external` | Appliance OS | `Wave 7` | `https://nas.lambertlab.us` |
 | **ECK Operator** | `observability` | Helm `3.5.0` | `Wave 5` | Elastic CRDs |
 | **Metrics Server** | `kube-system` | Helm `3.14.0` | `Wave 2` | `metrics.k8s.io` |
-| **Cilium eBPF CNI** | `kube-system` | Helm `1.20.5` | `Wave 1 / 2` | Primary CNI + L2 LB (`10.0.0.202–215`) |
+| **Cilium eBPF CNI** | `kube-system` | Helm `1.20.6` | `Wave 1 / 2` | Primary CNI + L2 LB (`10.0.0.202–215`) |
 | **etcd-defrag** | `kube-system` | Helm `1.7.3` | `Wave 2` | `0 */12 * * *` CronJob |
 
 ---
@@ -203,7 +203,7 @@ Core metrics aggregator exposing `metrics.k8s.io` for `kubectl top node`, `kubec
 ---
 
 ### 14. Cilium eBPF CNI & L2 Announcement
-**Namespace:** `kube-system` · **Version:** Helm `1.20.5` · **Waves:** `Wave 1` (eBPF CNI), `Wave 2` (L2 Pools) · <span class="pill pill-ephemeral">Ephemeral</span>
+**Namespace:** `kube-system` · **Version:** Helm `1.20.6` · **Waves:** `Wave 1` (eBPF CNI), `Wave 2` (L2 Pools) · <span class="pill pill-ephemeral">Ephemeral</span>
 
 Primary cluster CNI providing eBPF `kube-proxy` replacement, pod IPAM, network policies, and Layer 2 service load balancing.
 
