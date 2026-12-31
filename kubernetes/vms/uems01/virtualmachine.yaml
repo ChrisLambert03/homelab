@@ -69,7 +69,9 @@ spec:
             rtc:
               tickPolicy: catchup
             hyperv: {}
+        ioThreadsPolicy: auto
         devices:
+          autoattachMemBalloon: false
           blockMultiQueue: true
           inputs:
             - type: tablet
@@ -77,15 +79,11 @@ spec:
               name: tablet
           disks:
             - name: boot-disk
+              dedicatedIOThread: true
+              cache: none
               disk:
                 bus: virtio
               bootOrder: 1
-            - name: sysprep-disk
-              cdrom:
-                bus: sata
-            - name: virtio-drivers
-              cdrom:
-                bus: sata
           interfaces:
             - name: lab-lan
               macAddress: 52:54:00:12:34:58
@@ -100,10 +98,3 @@ spec:
         - name: boot-disk
           persistentVolumeClaim:
             claimName: uems01-boot-pvc
-        - name: sysprep-disk
-          sysprep:
-            secret:
-              name: win2025-unattend-secret
-        - name: virtio-drivers
-          persistentVolumeClaim:
-            claimName: nas-isos-virtio-pvc

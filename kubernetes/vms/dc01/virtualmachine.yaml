@@ -42,7 +42,7 @@ spec:
           model: host-passthrough
         resources:
           requests:
-            cpu: "2"
+            cpu: "4"
             memory: 8Gi
           limits:
             cpu: "4"
@@ -76,7 +76,9 @@ spec:
             rtc:
               tickPolicy: catchup
             hyperv: {}
+        ioThreadsPolicy: auto
         devices:
+          autoattachMemBalloon: false
           blockMultiQueue: true
           inputs:
             - type: tablet
@@ -84,6 +86,8 @@ spec:
               name: tablet
           disks:
             - name: boot-disk
+              dedicatedIOThread: true
+              cache: none
               disk:
                 bus: virtio
               bootOrder: 1
