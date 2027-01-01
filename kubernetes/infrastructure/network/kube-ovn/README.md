@@ -4,6 +4,7 @@ Settings supplied by LambertLab in [values.yaml](values.yaml).
 
 | Key | Type | Our value | Description |
 |-----|------|---------|-------------|
+| agent.gatewayNetfilterMode | string | `"iptables"` | Set the gateway netfilter backend explicitly to avoid probing localhost:10249/proxyMode while Cilium replaces kube-proxy. |
 | cni.configPriority | string | `"10"` | Use the 10 prefix so the Kube-OVN configuration sorts after Cilium's 05 configuration. |
 | cni.nonPrimaryCNI | bool | `true` | Run Kube-OVN as a secondary CNI through Multus while Cilium remains the primary CNI. |
 | masterNodes | list | `["10.0.0.12","10.0.0.13","10.0.0.15"]` | List all three OVN central node IPs for Raft clustering. Argo CD renders the chart without Helm's live node lookup, so the addresses are supplied explicitly. |

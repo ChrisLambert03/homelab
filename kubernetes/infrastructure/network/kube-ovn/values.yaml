@@ -22,3 +22,7 @@ cni:
   nonPrimaryCNI: true
   # -- Use the 10 prefix so the Kube-OVN configuration sorts after Cilium's 05 configuration.
   configPriority: "10"
+
+agent:
+  # -- Set the gateway netfilter backend explicitly to avoid probing localhost:10249/proxyMode while Cilium replaces kube-proxy.
+  gatewayNetfilterMode: "iptables"
