@@ -19,8 +19,8 @@ config:
     app.kubernetes.io/managed-by: argocd
 
 admissionController:
-  # -- Run a single admission controller replica for homelab scale.
-  replicas: 1
+  # -- Run two admission controller replicas across control-plane nodes to prevent webhook deadlocks during single-node outages.
+  replicas: 2
 
 backgroundController:
   # -- Run a single background controller replica for audit and generate reconciliation.
